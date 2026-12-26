@@ -2267,6 +2267,18 @@ body #booksContainer .book-author{font-size:11.5px;margin-bottom:0}
 .pt-grid .rec-item-cover,.pt-home .rec-item-cover{border-radius:4px;box-shadow:0 1px 3px rgba(40,20,30,.14)}
 .pt-grid .rec-item-title,.pt-home .rec-item-title{font:500 1.02rem/1.25 var(--font-display)}
 .pt-grid .rec-item-meta,.pt-home .rec-item-meta{display:block;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+#pantallaContainer .rec-hero{margin-bottom:.6rem;padding-bottom:0;border-bottom:0}
+.pt-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;box-sizing:border-box;padding:.8rem;overflow:hidden;background:var(--surface3);color:var(--text);font:500 1.05rem/1.25 var(--font-display);text-align:center;overflow-wrap:anywhere}
+@media (max-width:639px){.pt-ph{padding:.5rem;font-size:.88rem}}
+/* Sagas: una portada con dos cantos finos detrás; al pulsar se abren sus libros debajo */
+.pt-grid{grid-auto-flow:row dense}
+.pt-saga{width:100%;padding:0;border:0;background:none;font:inherit;text-align:left}
+.pt-grid .pt-saga .rec-item-cover{box-shadow:4px -4px 0 -1px var(--surface),4px -4px 0 0 var(--border2),8px -8px 0 -2px var(--surface),8px -8px 0 -1px var(--border2)}
+.pt-saga .rec-item-meta{color:var(--accent2)}
+.pt-saga .rec-item-meta::after{content:'';display:inline-block;width:6px;height:6px;margin:0 0 2px .5rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.pt-saga[aria-expanded="true"] .rec-item-meta::after{margin-bottom:-1px;transform:rotate(-135deg)}
+.pt-saga-open{grid-column:1/-1;padding:1.4rem 0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.pt-saga-open[hidden]{display:none}
 /* Dónde verla (ficha) */
 .pt-where{display:flex;flex-wrap:wrap;gap:.35rem .9rem}
 .pt-where a{color:var(--accent2);text-underline-offset:3px}
@@ -10514,10 +10526,38 @@ function ptDato(b){ // el único dato bajo el título: día de emisión, fecha d
   if(est==='proximo'&&p.estreno) return ptFecha(p.estreno);
   return p.titulo?(ptEsPeli(b)?'Película: ':'Serie: ')+escHtml(p.titulo):escHtml((b.authors||[]).join(', '));
 }
+// Sin portada (o si no carga): el título sobre fondo liso
+const _ptTitulo=t=>'<span class="pt-ph" aria-hidden="true">'+escHtml(t)+'</span>';
+function ptPortada(b,titulo){
+  return '<span class="rec-item-cover">'+(b.cover?'<img src="'+escHtml(b.cover)+'" alt="" data-titulo="'+escHtml(titulo)+'" loading="lazy" decoding="async" onerror="this.outerHTML=_ptTitulo(this.dataset.titulo)">':_ptTitulo(titulo))+'</span>';
+}
 function ptItemsHTML(items){
   return items.map(b=>'<a class="rec-item" href="#libro/'+encodeURIComponent(b.id)+'" onclick="event.preventDefault();openBookPage(\''+String(b.id).replace(/'/g,"\\'")+'\')">'
-    +'<span class="rec-item-cover">'+(b.cover?'<img src="'+escHtml(b.cover)+'" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=rec-item-ph>📖</span>\'">':'<span class="rec-item-ph">📖</span>')+'</span>'
+    +ptPortada(b,b.title)
     +'<span class="rec-item-title" title="'+escHtml(b.title)+'">'+escHtml(b.title)+'</span><span class="rec-item-meta">'+ptDato(b)+'</span></a>').join('');
+}
+// Agrupa por saga (sagaName) y, si no tiene, por título de la serie. Dentro, en el orden de la saga.
+function ptAgrupar(items){
+  const m=new Map();
+  items.forEach(b=>{ const k=(b.sagaName||(b.pantalla||{}).titulo||b.id).toLowerCase(); if(!m.has(k)) m.set(k,[]); m.get(k).push(b); });
+  return [...m.values()].map(g=>g.sort((a,b)=>(a.sagaNum??99)-(b.sagaNum??99)));
+}
+function ptNombreSaga(g){ // la serie si es la misma para todos; el título sin «Vol. N» si coincide; si no, la saga
+  const igual=f=>{ const v=g.map(f); return v[0]&&v.every(x=>x&&x.toLowerCase()===v[0].toLowerCase())?v[0]:''; };
+  return igual(b=>(b.pantalla||{}).titulo)||igual(b=>b.title.replace(/\s*\bvol(ume|\.)?\s*\d.*$/i,''))||g[0].sagaName;
+}
+function ptGridHTML(items){
+  return '<div class="rec-grid pt-grid">'+ptAgrupar(items).map(g=>{
+    if(g.length===1) return ptItemsHTML(g);
+    const nombre=escHtml(ptNombreSaga(g)), b=g.find(x=>x.cover)||g[0];
+    return '<button type="button" class="rec-item pt-saga" aria-expanded="false" onclick="ptAbrirSaga(this)">'+ptPortada(b,ptNombreSaga(g))
+      +'<span class="rec-item-title" title="'+nombre+'">'+nombre+'</span><span class="rec-item-meta">'+recCount(g.length)+'</span></button>'
+      +'<div class="pt-saga-open" role="group" aria-label="'+nombre+'" hidden><div class="rec-grid">'+ptItemsHTML(g)+'</div></div>';
+  }).join('')+'</div>';
+}
+function ptAbrirSaga(btn){
+  const caja=btn.nextElementSibling; caja.hidden=!caja.hidden;
+  btn.setAttribute('aria-expanded',String(!caja.hidden));
 }
 let ptVista='', ptAnio='';
 function ptElegir(tipo,valor){ // pestañas y años: repinta y devuelve el foco al botón pulsado
@@ -10526,7 +10566,7 @@ function ptElegir(tipo,valor){ // pestañas y años: repinta y devuelve el foco 
   document.querySelector('#pantallaContainer [data-pt="'+tipo+'-'+valor+'"]')?.focus({preventScroll:true});
 }
 function renderPantalla(){
-  const g=ptGrupos(), grid=items=>'<div class="rec-grid pt-grid">'+ptItemsHTML(items)+'</div>';
+  const g=ptGrupos(), grid=ptGridHTML;
   const tab=(tipo,valor,txt,on)=>'<button type="button" class="pt-tab" data-pt="'+tipo+'-'+valor+'" aria-pressed="'+on+'" onclick="ptElegir(\''+tipo+'\',\''+valor+'\')">'+txt+'</button>';
   g.otras=g[''];
   const vistas=[['emision','En emisión'],['proximo','Próximos'],['emitida','Ya emitidos'],['otras','Otras']].filter(v=>g[v[0]].length);
@@ -10548,7 +10588,8 @@ function renderPantalla(){
   c.innerHTML=hero+'<div class="pt-tabs" role="group" aria-label="Estado">'+vistas.map(v=>tab('vista',v[0],v[1],v[0]===ptVista)).join('')+'</div>'+html;
 }
 function updateHomePantalla(){ // hasta 6: lo que está en emisión y, al menos, el próximo estreno
-  const g=ptGrupos(), items=g.emision.slice(0,g.proximo.length?5:6).concat(g.proximo).slice(0,6);
+  const g=ptGrupos(), uno=l=>ptAgrupar(l).map(x=>x[0]), prox=uno(g.proximo); // de cada saga, solo el primero
+  const items=uno(g.emision).slice(0,prox.length?5:6).concat(prox).slice(0,6);
   document.getElementById('homePantalla').hidden=!items.length;
   document.getElementById('homePantallaList').innerHTML=ptItemsHTML(items);
 }
