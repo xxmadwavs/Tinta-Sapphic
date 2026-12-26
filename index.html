@@ -3084,7 +3084,7 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
     <div class="filter-bottom">
       <div class="active-filters" id="activeFilters"></div>
       <button class="clear-all-btn" id="clearAllBtn" onclick="clearAllFilters()" style="display:none">✕ Limpiar todo</button>
-      <button type="button" class="cm-toggle" id="cmToggle" onclick="cmToggle()" aria-expanded="false" aria-controls="catMap"><svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/></svg> Ver en el mapa</button>
+      <button type="button" class="cm-toggle" id="cmToggle" onclick="cmToggle()" aria-expanded="false" aria-controls="catMap"><svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/></svg> <span class="cm-lg">Ver en el </span><span class="cm-pal">mapa</span></button>
       <span class="results-count" id="resultsCount"></span>
     </div>
   </div>
@@ -6535,7 +6535,7 @@ function cmToggle(){
   _cmOpen=!_cmOpen;
   const sec=document.getElementById('catMap'), btn=document.getElementById('cmToggle');
   sec.hidden=!_cmOpen; btn.setAttribute('aria-expanded',String(_cmOpen));
-  btn.innerHTML=ICO.mapa+(_cmOpen?' Ocultar mapa':' Ver en el mapa');
+  btn.innerHTML=ICO.mapa+' <span class="cm-lg">'+(_cmOpen?'Ocultar ':'Ver en el ')+'</span><span class="cm-pal">mapa</span>';
   if(_cmOpen) cmEnsure();
 }
 function cmEnsure(){
@@ -6831,7 +6831,7 @@ function applyFilters(resetPage=true){
   const secAll=booksOfSection(activeSection).length;
   const totalPages=Math.max(1,Math.ceil(total/PAGE_SIZE));
   if(currentPage>totalPages) currentPage=totalPages;
-  document.getElementById('resultsCount').textContent=`${total} de ${secAll} libros`;
+  document.getElementById('resultsCount').innerHTML=total===secAll?`${total}<span class="rc-de"> de ${secAll}</span> libros`:`${total} de ${secAll} libros`;
   ddSheetCount(total); // botón «Ver N libros» de las hojas de filtros en el móvil
   const start=(currentPage-1)*PAGE_SIZE;
   renderGrid(books.slice(start,start+PAGE_SIZE), total, totalPages);
@@ -6862,7 +6862,9 @@ function renderGrid(books, total, totalPages){
 
   // Sin sesión: un único aviso encima del catálogo en lugar de «🔒 Regístrate» + «Valorar» en cada tarjeta
   const guestNote=currentUser?'':`<div class="guest-note"><span>${ICO.candado} Inicia sesión para valorar, ver el nivel spicy y guardar libros en tu estantería.</span><button type="button" class="guest-note-btn" onclick="openAuthModal()">Entrar o registrarme</button></div>`;
-  let html=guestNote+`<div class="books-grid">${books.map(b=>{
+  // En móvil el aviso va entre los libros (tras los cuatro primeros), no encima: el CSS muestra solo una de las dos copias
+  const guestNoteIn=guestNote.replace('class="guest-note"','class="guest-note guest-note-in"').replace('el nivel spicy y','el nivel spicy, usar más filtros y'), guestPos=Math.min(3,books.length-1);
+  let html=guestNote+`<div class="books-grid">${books.map((b,i)=>{
     const r=ratingsMap[b.id]||{avg:0,count:0};
     const authorStr=(b.authors||[]).join(', ')||'—';
     const coverEl=b.cover?`<img class="book-cover" src="${b.cover}" alt="${escHtml(b.title)}" data-cover-state="loading" loading="lazy" decoding="async" onload="this.dataset.coverState='loaded';this.parentElement.classList.remove('cover-pending')" onerror="this.parentElement.classList.remove('cover-pending');this.parentElement.classList.add('cover-error');this.outerHTML='<div class=book-cover-ph>✦</div>'">`:`<div class="book-cover-ph book-cover-ph--missing" role="img" aria-label="Portada no disponible"><span aria-hidden="true">✦</span><small>Portada no disponible</small></div>`;
@@ -6879,7 +6881,7 @@ function renderGrid(books, total, totalPages){
         <a class="book-title ts-book-link" href="#libro/${encodeURIComponent(b.id)}" onclick="openBookPage('${b.id}');return false;">${escHtml(b.title)}</a>
         <div class="book-author">${escHtml(authorStr)}</div>
       </div>
-    </div>`;
+    </div>${i===guestPos?guestNoteIn:''}`;
   }).join('')}</div>`;
 
   if(totalPages>1){
@@ -20167,6 +20169,35 @@ body #booksContainer .book-cover-wrap,.rec-item-cover,.similar-item-cover{box-sh
 #bookPage .similar-item{background:none;border:0;border-radius:0;overflow:visible;box-shadow:none}
 #bookPage .similar-item-body{padding:.5rem 0 0}
 .rd-book-row img{border-radius:var(--r-cover)!important}
+</style>
+<style id="filtros-compactos-movil">
+/* Móvil: el catálogo empieza con dos filas. 1) filtros, deslizables a los lados  2) contador · mapa · orden */
+#booksContainer .guest-note-in{display:none}
+@media (max-width:639px){
+  body #panelEstanteria .filter-shell{display:flex;flex-flow:row wrap;align-items:center;column-gap:14px;
+    background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0 0 .7rem;padding:0}
+  body #panelEstanteria .filter-shell::before,#panelEstanteria .filter-top::before,#panelEstanteria .filters-auth-hint{display:none}
+  body #panelEstanteria .filter-shell>.filter-dropdowns{flex:0 0 auto;width:0;min-width:calc(100% + 24px);max-width:none;justify-content:flex-start;display:flex;flex-wrap:nowrap;gap:6px;margin:0 -12px;padding:0 12px;
+    background:none;border:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  #panelEstanteria .filter-dropdowns::-webkit-scrollbar{display:none}
+  #panelEstanteria .filter-dropdowns>*{flex:0 0 auto}
+  #panelEstanteria .filter-dropdowns>#ddMoreFilters{order:-1;margin:0}
+  #panelEstanteria .filter-dropdowns>*>.dd-btn{min-height:40px;white-space:nowrap}
+  #panelEstanteria .filter-shell>.filter-bottom{display:contents}
+  #panelEstanteria .filter-bottom>.results-count{display:block;flex:0 0 auto;line-height:30px;order:1;border:0;background:none;box-shadow:none;padding:0;margin:0;font-size:12px;white-space:nowrap}
+  #panelEstanteria .results-count .rc-de,#panelEstanteria .cm-toggle .cm-lg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #panelEstanteria .filter-bottom>.cm-toggle{position:relative;flex:0 0 auto;order:2;border:0;background:none;padding:0 4px;min-height:40px;font-size:12px}
+  #panelEstanteria .cm-toggle .cm-pal{display:inline-block}
+  #panelEstanteria .cm-toggle .cm-pal::first-letter{text-transform:uppercase}
+  body #panelEstanteria .filter-shell>.filter-top{flex:1 1 90px;order:3;display:block;min-height:0;min-width:0;padding:0;margin:0;background:none;border:0;text-align:right}
+  body #panelEstanteria .filter-top>#sortSel{width:auto;max-width:100%;min-height:40px;margin:0;border:0;background-color:transparent;box-shadow:none;padding:0 22px 0 4px;background-position:right 2px center;font-size:12px;text-overflow:ellipsis}
+  #panelEstanteria .filter-bottom>.active-filters{flex:1 1 calc(100% - 125px);order:4;min-width:0;padding:2px 0}
+  #panelEstanteria .filter-bottom>.active-filters:empty{display:none}
+  #panelEstanteria .filter-bottom>.clear-all-btn{flex:0 0 auto;order:5;align-self:flex-start;margin:2px 0 0}
+  #booksContainer .books-grid:has(>.guest-note-in){grid-auto-rows:auto}
+  #booksContainer>.guest-note{display:none}
+  #booksContainer .guest-note-in{display:flex;grid-column:1/-1;margin:.2rem 0 .4rem;padding:.9rem 0;border:0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);border-radius:0;background:none}
+}
 </style>
 </body>
 </html>
