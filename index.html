@@ -2279,6 +2279,8 @@ body #booksContainer .book-author{font-size:11.5px;margin-bottom:0}
 .pt-saga[aria-expanded="true"] .rec-item-meta::after{margin-bottom:-1px;transform:rotate(-135deg)}
 .pt-saga-open{grid-column:1/-1;padding:1.4rem 0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
 .pt-saga-open[hidden]{display:none}
+/* Ficha: con la 4.ª columna («En pantalla») el dato ancho no debe crear una columna extra que aplaste a los demás */
+#bookPage .bp-ficha-groups:has(.bp-ficha-group:nth-child(4)) .bp-ficha-box .meta-item-wide{grid-column:1/-1}
 /* Dónde verla (ficha) */
 .pt-where{display:flex;flex-wrap:wrap;gap:.35rem .9rem}
 .pt-where a{color:var(--accent2);text-underline-offset:3px}
@@ -2535,7 +2537,7 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
     <!-- trampa para el autocompletado del navegador -->
     <input type="text" style="display:none" name="username" autocomplete="username">
     <input type="password" style="display:none" name="password" autocomplete="current-password">
-    <span class="search-icon">🔍</span>
+    <span class="search-icon"><svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
     <input class="search-input" id="searchInput" type="search" placeholder="Buscar por título o autora…" oninput="globalSearchInput(this)" onkeydown="globalSearchKeydown(event)" onfocus="this.removeAttribute('readonly');globalSearchInput(this)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="q" readonly aria-autocomplete="list" aria-controls="globalSearchResults" aria-expanded="false">
     <div class="global-search-results" id="globalSearchResults" role="listbox" aria-label="Resultados de búsqueda" hidden></div>
   </div>
@@ -2648,7 +2650,7 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
     <h2 id="homeNextDlgTitle">Tu siguiente lectura</h2>
     <p class="home-next-sub">Elige cuál quieres leer después. Aquí salen los libros de tu «Quiero leer».</p>
     <div class="search-wrap home-next-search">
-      <span class="search-icon">🔍</span>
+      <span class="search-icon"><svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
       <input type="search" class="search-input" id="homeNextQ" placeholder="Buscar por título o autora…" autocomplete="off" aria-label="Buscar en Quiero leer">
     </div>
   </div>
@@ -2960,7 +2962,7 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
   <div class="filter-shell">
     <div class="filter-top">
       <select class="sort-select" id="sortSel" onchange="applyFilters()">
-        <option value="nuevo">✨ Recién añadidos</option>
+        <option value="nuevo">Recién añadidos</option>
         <option value="top">🏆 Mejor valorados</option>
         <option value="votes">Más votados</option>
         <option value="az">A → Z</option>
@@ -3076,13 +3078,13 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
           </div>
         </div>
       </div>
-      <span class="filters-auth-hint" id="filtersAuthHint" onclick="openAuthModal()">🔒 Más filtros al <a>registrarte</a></span>
+      <span class="filters-auth-hint" id="filtersAuthHint" onclick="openAuthModal()"><svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Más filtros al <a>registrarte</a></span>
     </div>
     <div class="mf-backdrop" id="mfBackdrop" onclick="closeAllDD()"></div>
     <div class="filter-bottom">
       <div class="active-filters" id="activeFilters"></div>
       <button class="clear-all-btn" id="clearAllBtn" onclick="clearAllFilters()" style="display:none">✕ Limpiar todo</button>
-      <button type="button" class="cm-toggle" id="cmToggle" onclick="cmToggle()" aria-expanded="false" aria-controls="catMap">🗺️ Ver en el mapa</button>
+      <button type="button" class="cm-toggle" id="cmToggle" onclick="cmToggle()" aria-expanded="false" aria-controls="catMap"><svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/></svg> Ver en el mapa</button>
       <span class="results-count" id="resultsCount"></span>
     </div>
   </div>
@@ -3152,7 +3154,7 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
           <div class="sol-form-title">Solicitar un título</div>
           <p class="sol-form-sub">Para enviar una solicitud necesitas tener cuenta.</p>
           <p style="font-size:13px;color:var(--muted);margin-bottom:1.25rem;line-height:1.7">Las solicitudes están vinculadas a tu usuario de Telegram. Inicia sesión o regístrate para poder pedirlas.</p>
-          <button class="sol-submit" onclick="openAuthModal()">Iniciar sesión 🌹</button>
+          <button class="sol-submit" onclick="openAuthModal()">Iniciar sesión</button>
         </div>
 
         <!-- Formulario real (solo con sesión) -->
@@ -3164,7 +3166,7 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
             <div class="sol-field">
               <span class="sol-label">¿Es sáfico? *</span>
               <div class="sol-chips" id="solSaficoChips">
-                <button class="sol-chip" data-val="SI" onclick="selChip('solSaficoChips',this,'single')">Sí, es sáfico 🌹</button>
+                <button class="sol-chip" data-val="SI" onclick="selChip('solSaficoChips',this,'single')">Sí, es sáfico</button>
                 <button class="sol-chip" data-val="NO" onclick="selChip('solSaficoChips',this,'single')">No / No lo sé</button>
               </div>
             </div>
@@ -3211,7 +3213,7 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
               </div>
             </div>
 
-            <button class="sol-submit" onclick="enviarSolicitud()">Enviar solicitud 🌹</button>
+            <button class="sol-submit" onclick="enviarSolicitud()">Enviar solicitud</button>
             <div class="sol-msg" id="solMsg"></div>
           </div>
         </div>
@@ -3929,8 +3931,8 @@ function _dyTotalHint(rows){
   const bp=parseInt(activeBook&&activeBook.pages,10); return (bp>0&&bp<=100000)?bp:null;
 }
 function _dyMiniHTML(bookId){
-  if(diaryState==='loading'||diaryState==='idle') return '<div class="bpm-row"><span class="bpm-ic" aria-hidden="true">📖</span><span class="bpm-nm">Diario</span><span class="bpm-vl"><span class="bpm-empty">Cargando…</span></span></div>';
-  if(diaryState==='error') return '<div class="bpm-row"><span class="bpm-ic" aria-hidden="true">📖</span><span class="bpm-nm">Diario</span><span class="bpm-vl"><span class="dy-err" role="alert">No se ha podido cargar.</span></span><button type="button" class="dy-btn" data-dy="retry">Reintentar</button></div>';
+  if(diaryState==='loading'||diaryState==='idle') return '<div class="bpm-row"><span class="bpm-ic" aria-hidden="true"><svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.6-5-2-8-1.6v13c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6v-13C17 5 14 5.4 12 7zM12 7v13"/></svg></span><span class="bpm-nm">Diario</span><span class="bpm-vl"><span class="bpm-empty">Cargando…</span></span></div>';
+  if(diaryState==='error') return '<div class="bpm-row"><span class="bpm-ic" aria-hidden="true"><svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.6-5-2-8-1.6v13c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6v-13C17 5 14 5.4 12 7zM12 7v13"/></svg></span><span class="bpm-nm">Diario</span><span class="bpm-vl"><span class="dy-err" role="alert">No se ha podido cargar.</span></span><button type="button" class="dy-btn" data-dy="retry">Reintentar</button></div>';
   const rows=_dyBookRows(bookId);
   const lp=rows.find(r=>r.did_read&&(r.last_page!=null||r.progress_pct!=null));
   const tot=lp?(lp.total_pages!=null?lp.total_pages:_dyTotalHint(rows)):null;
@@ -3944,7 +3946,7 @@ function _dyMiniHTML(bookId){
   const line=lp
     ?`<strong class="dy-mini-pct">${pct!=null?_dyFmtPct(pct)+' %':'—'}</strong>${pages?`<span class="dy-mini-pages">${escHtml(pages)}</span>`:''}<span class="dy-mini-when">${escHtml(_dyFmtDateShort(lp.read_date))}</span>`
     :'<span class="dy-mini-empty">Sin progreso registrado</span>';
-  const ico='<span class="bpm-ic" aria-hidden="true">📖</span><span class="bpm-nm">Diario</span>';
+  const ico='<span class="bpm-ic" aria-hidden="true"><svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.6-5-2-8-1.6v13c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6v-13C17 5 14 5.4 12 7zM12 7v13"/></svg></span><span class="bpm-nm">Diario</span>';
   const val=lp
     ?`<strong>${pct!=null?_dyFmtPct(pct)+' %':'—'}</strong><small>${escHtml(pages)}${pages?' · ':''}${escHtml(_dyFmtDateShort(lp.read_date))}</small><span class="dy-bar" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(w)}"><span style="width:${w}%"></span></span>`
     :'<span class="bpm-empty">Sin progreso registrado</span>';
@@ -4667,11 +4669,27 @@ const SUPABASE_KEY = document.querySelector('meta[name="sb-key"]').content;
 const DATA_URL     = 'books_data.json';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+/* Iconos de línea (sustituyen a los emojis). Son HTML: en textos planos (toasts, textContent) no se usan. */
+const _ico=p=>'<svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const ICO={
+  lupa:_ico('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'),
+  candado:_ico('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  mapa:_ico('<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/>'),
+  chile:_ico('<path class="rell" d="M12.6 8.3c1.7-1.8 4.7-1.7 6 .2.8 5.6-4.9 11.3-15.1 12 5.4-2.4 7.4-6 9.1-12.2z"/><path d="M15.8 7.1c-.1-2 .9-3.4 2.7-3.9"/>'),
+  rayo:_ico('<path class="rell" d="M13.2 3 5.5 13.6h5.6L10 21l8-10.8h-5.8z"/>'),
+  nada:_ico('<circle cx="12" cy="12" r="8"/><path d="m6.5 6.5 11 11"/>'),
+  tarta:_ico('<path d="M4 20h16v-6.5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2zM4 16c1.3 1.2 2.7 1.2 4 0s2.7-1.2 4 0 2.7 1.2 4 0 2.7-1.2 4 0M12 11.5V8M12 5v.01"/>'),
+  corazon:_ico('<path d="M12 20S4 15 4 9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.3C20 15 12 20 12 20z"/>'),
+  dado:_ico('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M9 15h.01M15 15h.01M12 12h.01"/>'),
+  duda:_ico('<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.7a2.4 2.4 0 1 1 3.4 2.4c-.8.4-1.1.9-1.1 1.7M12 16.6v.01"/>'),
+  libro:_ico('<path d="M6 4h12v16.5l-6-4-6 4z"/>'),
+  diario:_ico('<path d="M12 7c-2-1.6-5-2-8-1.6v13c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6v-13C17 5 14 5.4 12 7zM12 7v13"/>')
+};
 const SPICY_LABELS = ['0/5 Sin Steam','1/5 Mini Steam','2/5 Soft Steam','3/5 Spicy Light','4/5 Spicy','5/5 Infernal 🔥'];
 const EDAD_LABELS = ['Young Adult (15–18)','New Adult (18–24)','25–39','+40','Inmortal (+100)'];
-const SPICY_ICONS  = ['','🌶','🌶🌶','🌶🌶🌶','🌶🌶🌶🌶','🌶🌶🌶🌶🌶'];
+const SPICY_ICONS  = [0,1,2,3,4,5].map(n=>ICO.chile.repeat(n)); // HTML
 const SPICY_UNKNOWN_LABEL = '? Nivel desconocido';
-const SPICY_UNKNOWN_ICON  = '❓';
+const SPICY_UNKNOWN_ICON  = ICO.duda;
 /* F4 · Rapidez editorial del romance (`rapidez_romance`, 0–5). Etiquetas = las definidas en Admin (F3).
    Solo se lee el campo del registro: nunca se deduce de spicy, género, sinopsis ni otros datos. */
 const RAPIDEZ_LABELS=['Sin romance','Slow burn extremo','Lento','Progresivo','Rápido','Instalove'];
@@ -6517,7 +6535,7 @@ function cmToggle(){
   _cmOpen=!_cmOpen;
   const sec=document.getElementById('catMap'), btn=document.getElementById('cmToggle');
   sec.hidden=!_cmOpen; btn.setAttribute('aria-expanded',String(_cmOpen));
-  btn.textContent=_cmOpen?'🗺️ Ocultar mapa':'🗺️ Ver en el mapa';
+  btn.innerHTML=ICO.mapa+(_cmOpen?' Ocultar mapa':' Ver en el mapa');
   if(_cmOpen) cmEnsure();
 }
 function cmEnsure(){
@@ -6843,7 +6861,7 @@ function renderGrid(books, total, totalPages){
   if(!total){c.innerHTML=`<div class="empty-state"><div class="empty-big">¿Dónde están?</div><p>Ningún libro coincide.</p></div>`;return;}
 
   // Sin sesión: un único aviso encima del catálogo en lugar de «🔒 Regístrate» + «Valorar» en cada tarjeta
-  const guestNote=currentUser?'':`<div class="guest-note"><span>🔒 Inicia sesión para valorar, ver el nivel spicy y guardar libros en tu estantería.</span><button type="button" class="guest-note-btn" onclick="openAuthModal()">Entrar o registrarme</button></div>`;
+  const guestNote=currentUser?'':`<div class="guest-note"><span>${ICO.candado} Inicia sesión para valorar, ver el nivel spicy y guardar libros en tu estantería.</span><button type="button" class="guest-note-btn" onclick="openAuthModal()">Entrar o registrarme</button></div>`;
   let html=guestNote+`<div class="books-grid">${books.map(b=>{
     const r=ratingsMap[b.id]||{avg:0,count:0};
     const authorStr=(b.authors||[]).join(', ')||'—';
@@ -6954,7 +6972,7 @@ function renderBookModal(){
   const tropeTags=buildTopTag('trope','tropes','tag-trope');
   const identidadTags=buildTopTag('identidad','identidades','tag-identidad');
   const characterTags=buildTopTag('character','characters','tag-character');
-  const edadTags=(b.edad||[]).map(e=>`<span class="tag tag-edad tag-clickable" onclick="filterByTagFromModal('edad',decodeURIComponent('${encodeURIComponent(e)}'))">🎂 ${e}</span>`).join('');
+  const edadTags=(b.edad||[]).map(e=>`<span class="tag tag-edad tag-clickable" onclick="filterByTagFromModal('edad',decodeURIComponent('${encodeURIComponent(e)}'))">${ICO.tarta} ${e}</span>`).join('');
   const spicyEff=effectiveSpicy(b);
   const spicyIsUnknown=spicyEff==null;
   const spicyTag=currentUser
@@ -6962,7 +6980,7 @@ function renderBookModal(){
       ?`<span class="tag" style="background:rgba(138,120,152,0.15);color:var(--muted);border:1px solid rgba(138,120,152,0.3)">${SPICY_UNKNOWN_ICON} ${SPICY_UNKNOWN_LABEL}</span>`
       :(spicyEff>0?`<span class="tag" style="background:var(--gold-soft);color:var(--gold);border:1px solid rgba(201,151,90,0.25)">${SPICY_ICONS[spicyEff]} ${SPICY_LABELS[spicyEff]}</span>`
       :`<span class="tag" style="background:var(--gold-soft);color:var(--gold);border:1px solid rgba(201,151,90,0.25)">${SPICY_LABELS[0]}</span>`))
-    :`<span class="tag" style="background:rgba(138,120,152,0.1);color:var(--muted);border:1px dashed rgba(138,120,152,0.3);cursor:pointer" onclick="closeBookModal();openAuthModal()" title="Regístrate para ver el nivel spicy">🔒 Spicy oculto</span>`;
+    :`<span class="tag" style="background:rgba(138,120,152,0.1);color:var(--muted);border:1px dashed rgba(138,120,152,0.3);cursor:pointer" onclick="closeBookModal();openAuthModal()" title="Regístrate para ver el nivel spicy">${ICO.candado} Spicy oculto</span>`;
   const formatoTag=b.formato&&!['Saga','Dúo','Trilogía'].includes(b.formato)?`<span class="tag tag-formato">${b.formato}</span>`:'';
   const adaptTag=b.adaptacion&&b.adaptacion!=='Sin adaptación'?`<span class="tag tag-adaptacion">${b.adaptacion}</span>`:'';
   const sagaName=b.sagaName||(b.formato&&['Saga','Dúo','Trilogía'].includes(b.formato)?getSaga(b):null);
@@ -7027,7 +7045,7 @@ function renderBookModal(){
       ${currentUser
         ? `<div class="rating-section" id="modalRatingSection">${buildRatingHTML()}</div>`
         : `<div class="rating-section" id="modalRatingSection" style="text-align:center;padding:1.4rem">
-            <div style="font-size:1.5rem;margin-bottom:.5rem">🔒</div>
+            <div style="font-size:1.5rem;margin-bottom:.5rem">${ICO.candado}</div>
             <p style="font-size:13px;color:var(--muted);margin-bottom:.75rem;line-height:1.6">Las valoraciones de la comunidad son solo para usuarias registradas.</p>
             <button onclick="closeBookModal();openAuthModal()" style="padding:8px 20px;border-radius:20px;background:var(--accent-soft);border:1px solid rgba(192,111,196,0.35);color:var(--accent2);font-size:12.5px;font-weight:500;cursor:pointer;font-family:var(--font-body)">Entrar para ver valoraciones</button>
            </div>`}
@@ -7467,7 +7485,7 @@ function buildSimilarBooksHTML(book){
     const auth=(sb.authors||[]).join(', ')||'—';
     return '<div class="similar-item" onclick="openBookPage(\''+sb.id+'\')"><div class="similar-item-cover">'+cov+ab+'</div><div class="similar-item-body"><div class="similar-item-title">'+sb.title+'</div><div class="similar-item-author">'+auth+'</div></div></div>';
   }).join('');
-  return '<div class="similar-section"><div class="similar-title">💕 Si te gustó este libro…</div><div class="similar-items">'+cards+'</div></div>';
+  return '<div class="similar-section"><div class="similar-title">'+ICO.corazon+' Si te gustó este libro…</div><div class="similar-items">'+cards+'</div></div>';
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -7651,7 +7669,7 @@ function buildCommunityTagsHTMLReadOnly(b){
   const sectionHTMLs=sections.map(({type,label,emoji,tagClass})=>{
     const {merged}=getEffectiveTags(b,type);
     if(!merged.length) return '';
-    return `<div class="ctags-section"><div class="ctags-section-header">${emoji} ${label}</div><div class="ctags-tag-row">${merged.map(t=>`<span class="tag ${tagClass}">${t}</span>`).join('')}</div></div>`;
+    return `<div class="ctags-section"><div class="ctags-section-header">${label}</div><div class="ctags-tag-row">${merged.map(t=>`<span class="tag ${tagClass}">${t}</span>`).join('')}</div></div>`;
   }).filter(Boolean).join('');
   return sectionHTMLs;
 }
@@ -7783,7 +7801,7 @@ async function rvSubmit(){
   }
   if(!_rvSame(bookId,userId)) return;                             // el voto ya está guardado aunque se haya cambiado de ficha
   rv.saving=false; rv.mine=val; rv.pending=-1; rv.msg='✓ Voto guardado'; rv.msgType='ok';
-  try{ showToast('¡Rapidez guardada! ⚡','success'); }catch(e){}
+  try{ showToast('¡Rapidez guardada!','success'); }catch(e){}
   try{                                                            // solo se relee ESTE libro (no el catálogo)
     const st=await _rvFetchStats(bookId);
     if(_rvSame(bookId,userId)){ rv.avg=st.avg; rv.count=st.count; }
@@ -7828,7 +7846,7 @@ function rvRender(){
   if(m){ m.innerHTML=buildBpRapidezMineHTML(); attachBpRapidezEvents(); m.setAttribute('aria-busy',rv.status==='loading'?'true':'false'); }
   bpmRefresh();
 }
-function _rvBolts(n){ return [1,2,3,4,5].map(i=>`<span class="bp-rp-bolt ${n!==null&&i<=n?'on':'off'}">⚡</span>`).join(''); }
+function _rvBolts(n){ return [1,2,3,4,5].map(i=>`<span class="bp-rp-bolt ${n!==null&&i<=n?'on':'off'}">${ICO.rayo}</span>`).join(''); }
 // El estado rv puede pertenecer aún al libro anterior cuando se pinta la ficha (rvInit lo reinicia justo después): en ese caso, «cargando».
 function _rvFresh(){ const uid=currentUser?currentUser.id:null; return !!activeBook&&rv.bookId===activeBook.id&&rv.userId===uid; }
 
@@ -7888,7 +7906,7 @@ function buildBpRapidezMineHTML(){
   const shown=_rvShown();
   const btns=[0,1,2,3,4,5].map(i=>{
     const on=i===0?shown===0:(shown>0&&i<=shown);
-    return `<button type="button" class="bp-rv-btn${i===0?' bp-rv-zero':''}${on?' selected':''}" data-r="${i}" aria-label="${i}/5 · ${RAPIDEZ_LABELS[i]}" title="${i}/5 · ${RAPIDEZ_LABELS[i]}" aria-pressed="${i===shown?'true':'false'}" ${rv.saving?'disabled':''}>${i===0?'🚫':'⚡'}</button>`;
+    return `<button type="button" class="bp-rv-btn${i===0?' bp-rv-zero':''}${on?' selected':''}" data-r="${i}" aria-label="${i}/5 · ${RAPIDEZ_LABELS[i]}" title="${i}/5 · ${RAPIDEZ_LABELS[i]}" aria-pressed="${i===shown?'true':'false'}" ${rv.saving?'disabled':''}>${i===0?ICO.nada:ICO.rayo}</button>`;
   }).join('');
   const prompt=mine!=null?'Puedes cambiarlo':'¿Qué tan rápido avanza el romance?';
   const dis=rv.saving||!_rvValid(rv.pending)||rv.pending===mine;
@@ -7935,13 +7953,13 @@ function renderBookPage(book){
   const spicyEff=effectiveSpicy(b);
   const spicyIsUnknown=spicyEff==null;
   // F7.4.2 — escala de 5 chiles de solo lectura + etiqueta (mismo nivel, mismo filtro al pulsar).
-  const _spChiles=n=>`<span class="bp-sp-chiles" aria-hidden="true">${[1,2,3,4,5].map(i=>`<span class="bp-sp-chile ${i<=n?'on':'off'}">🌶</span>`).join('')}</span>`;
+  const _spChiles=n=>`<span class="bp-sp-chiles" aria-hidden="true">${[1,2,3,4,5].map(i=>`<span class="bp-sp-chile ${i<=n?'on':'off'}">${ICO.chile}</span>`).join('')}</span>`;
   const spicyGeneralTag=currentUser
     ?(spicyIsUnknown
       ?`<span class="bp-spicy-general is-unknown bp-tag-link" role="button" tabindex="0" data-bpf="spicyUnknown" data-bpv="1">${_spChiles(0)}<span class="bp-sp-text">${SPICY_UNKNOWN_LABEL}</span></span>`
       :(spicyEff>0?`<span class="bp-spicy-general bp-tag-link" role="button" tabindex="0" data-bpf="spicy" data-bpv="${spicyEff}">${_spChiles(spicyEff)}<span class="bp-sp-text">${SPICY_LABELS[spicyEff]}</span></span>`
-      :`<span class="bp-spicy-general is-zero bp-tag-link" role="button" tabindex="0" data-bpf="spicy" data-bpv="0"><span class="bp-sp-zero" aria-hidden="true">🚫</span><span class="bp-sp-text">${SPICY_LABELS[0]}</span></span>`))
-    :`<button type="button" class="bp-spicy-general is-hidden" onclick="openAuthModal()" title="Regístrate para ver el nivel spicy">🔒 Spicy oculto</button>`;
+      :`<span class="bp-spicy-general is-zero bp-tag-link" role="button" tabindex="0" data-bpf="spicy" data-bpv="0"><span class="bp-sp-zero" aria-hidden="true">${ICO.nada}</span><span class="bp-sp-text">${SPICY_LABELS[0]}</span></span>`))
+    :`<button type="button" class="bp-spicy-general is-hidden" onclick="openAuthModal()" title="Regístrate para ver el nivel spicy">${ICO.candado} Spicy oculto</button>`;
   const generalRow=`<div class="bp-general-row">${miniRating}${spicyGeneralTag}<span class="bp-rv-gwrap" id="bpRapidezGeneral">${buildBpRapidezGeneralHTML()}</span></div>`;
 
   // SAGA (cabecera + mapa de orden de lectura reutilizado tal cual)
@@ -8127,7 +8145,7 @@ async function bpPedirRadar(id){
   const b=allBooks.find(x=>x.id===id); if(!b) return;
   const btn=document.getElementById('bpRadarBtn'); if(btn){ btn.disabled=true; btn.textContent='Enviando…'; }
   const {data:dup}=await sb.from('solicitudes').select('id').eq('user_id',currentUser.id).ilike('titulo',b.title).limit(1);
-  if(dup&&dup.length){ _bpRadarPedidoUI(); showToast('Ya lo habías pedido 🌹','success'); return; }
+  if(dup&&dup.length){ _bpRadarPedidoUI(); showToast('Ya lo habías pedido','success'); return; }
   const {error}=await sb.from('solicitudes').insert({
     id:'s_'+Date.now()+'_'+Math.random().toString(36).slice(2,5),
     user_id:currentUser.id,
@@ -8137,7 +8155,7 @@ async function bpPedirRadar(id){
   });
   if(error){ if(btn){ btn.disabled=false; btn.textContent='Pedir que entre en el canal'; } showToast('No se ha podido enviar: '+error.message,'error'); return; }
   _bpRadarPedidoUI();
-  showToast('¡Pedido! Te avisaremos cuando esté en el canal 🌹','success');
+  showToast('¡Pedido! Te avisaremos cuando esté en el canal','success');
   try{ checkNewLogros(); }catch(e){}
 }
 
@@ -8167,7 +8185,7 @@ function bpmSummaryHTML(k){
   if(k==='sp'){
     const n=mySpicy[b.id];
     if(n==null) return empty('Sin votar');
-    const ch=n===0?'<span class="bp-mine-chile on">🚫</span>':[1,2,3,4,5].map(i=>`<span class="bp-mine-chile ${i<=n?'on':'off'}">🌶</span>`).join('');
+    const ch=n===0?'<span class="bp-mine-chile on">'+ICO.nada+'</span>':[1,2,3,4,5].map(i=>`<span class="bp-mine-chile ${i<=n?'on':'off'}">${ICO.chile}</span>`).join('');
     return `<span class="bpm-ico">${ch}</span><small>${SPICY_LABELS[n]}</small>`;
   }
   if(!_rvFresh()||rv.status==='loading'||rv.status==='idle') return empty('Cargando…');
@@ -8178,7 +8196,7 @@ function bpmSummaryHTML(k){
 function bpmRowsHTML(){
   const go='<svg class="bpm-go" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const row=(k,ico,name)=>`<button type="button" class="bpm-row" data-k="${k}" aria-haspopup="dialog"><span class="bpm-ic bpm-ic-${k}" aria-hidden="true">${ico}</span><span class="bpm-nm">${name}</span><span class="bpm-vl" id="bpmV_${k}">${bpmSummaryHTML(k)}</span>${go}</button>`;
-  return row('val','★','Valoración')+row('sp','🌶','Spicy')+row('ra','⚡','Rapidez');
+  return row('val','★','Valoración')+row('sp',ICO.chile,'Spicy')+row('ra',ICO.rayo,'Rapidez');
 }
 
 /* Fila «Leído / Leyendo»: resumen de fechas y ventana con el panel de fechas de siempre (inicio, fin, relecturas). */
@@ -8332,7 +8350,7 @@ const BP_TAG_TYPES=[
   {type:'dinamica',label:'Dinámicas',cls:'tag-dinamica',emoji:'',noun:'dinámica'},
   {type:'character',label:'Personajes',cls:'tag-character',emoji:'',noun:'personaje'},
   {type:'identidad',label:'Identidades',cls:'tag-identidad',emoji:'',noun:'identidad'},
-  {type:'edad',label:'Edad',cls:'tag-edad',emoji:'🎂',noun:'etiqueta de edad'},
+  {type:'edad',label:'Edad',cls:'tag-edad',emoji:ICO.tarta,noun:'etiqueta de edad'},
   {type:'warning',label:'Advertencias',cls:'tag-warning',emoji:'⚠',noun:'advertencia'}
 ];
 const BP_TAG_FILTER_KEY={trope:'tropes',dinamica:'dinamicas',character:'characters',identidad:'identidades',edad:'edad',warning:'warnings'};
@@ -8386,7 +8404,7 @@ function buildBpProtagonistasInner(b){
     };
     const _eNum=parseInt(p.edad,10), _eOk=Number.isFinite(_eNum)&&/^\d{1,4}$/.test(String(p.edad).trim());
     const _eBin=_edadBin(_eNum); // categoría para filtrar al pulsar
-    const edadRow=!_eOk?_protAgeRowHTML(b,p,name):`<div class="bp-prot-row"><span class="bp-prot-lbl">Edad</span><div class="bp-prot-chips"><span class="tag tag-edad bp-tag-link" role="button" tabindex="0" title="Ver libros de ${escHtml(_eBin)}" data-bpf="edad" data-bpv="${escHtml(_eBin)}">${_eNum>=100?'♾️':'🎂'} ${_eNum.toLocaleString('es-ES')} años${_eNum>=100?'<span class="tag-comm-dot"> · inmortal</span>':''}</span></div></div>`;
+    const edadRow=!_eOk?_protAgeRowHTML(b,p,name):`<div class="bp-prot-row"><span class="bp-prot-lbl">Edad</span><div class="bp-prot-chips"><span class="tag tag-edad bp-tag-link" role="button" tabindex="0" title="Ver libros de ${escHtml(_eBin)}" data-bpf="edad" data-bpv="${escHtml(_eBin)}">${_eNum>=100?'♾️':ICO.tarta} ${_eNum.toLocaleString('es-ES')} años${_eNum>=100?'<span class="tag-comm-dot"> · inmortal</span>':''}</span></div></div>`;
     return `<div class="bp-prot-card"><span class="bp-prot-av" aria-hidden="true">${escHtml(name.charAt(0).toUpperCase())}</span><div class="bp-prot-body"><div class="bp-prot-name">${escHtml(name)}</div>${row('Profesión','character','characters','tag-character',p.profesiones,'profesión')}${row('Identidad','identidad','identidades','tag-identidad',p.identidades,'identidad')}${edadRow}</div></div>`;
   }).join('');
 }
@@ -8446,7 +8464,7 @@ function _protAgeRowHTML(b,p,name){
   const pidE=escHtml(p.id), rm=v=>`<button type="button" class="bp-tag-rm" data-pid="${pidE}" data-value="${escHtml(v)}" aria-label="Quitar la edad que pusiste: ${escHtml(v)}" title="Quitar mi edad" onclick="removeMyProtAge(this.dataset.pid,this.dataset.value,event)">×</button>`;
   let chips='';
   if(w){ const bin=_edadBin(w[0]);
-    chips+=`<span class="tag tag-edad tag-comm-added bp-tag-link" role="button" tabindex="0" title="Edad aportada por la comunidad (${w[1]} ${w[1]===1?'voto':'votos'}) · Ver libros de ${escHtml(bin)}" data-bpf="edad" data-bpv="${escHtml(bin)}">${w[0]>=100?'♾️':'🎂'} ${w[0].toLocaleString('es-ES')} años<span class="tag-comm-dot"> · ${w[0]>=100?'inmortal · ':''}comunidad</span>${mine&&+mine===w[0]?rm(mine):''}</span>`; }
+    chips+=`<span class="tag tag-edad tag-comm-added bp-tag-link" role="button" tabindex="0" title="Edad aportada por la comunidad (${w[1]} ${w[1]===1?'voto':'votos'}) · Ver libros de ${escHtml(bin)}" data-bpf="edad" data-bpv="${escHtml(bin)}">${w[0]>=100?'♾️':ICO.tarta} ${w[0].toLocaleString('es-ES')} años<span class="tag-comm-dot"> · ${w[0]>=100?'inmortal · ':''}comunidad</span>${mine&&+mine===w[0]?rm(mine):''}</span>`; }
   if(mine&&(!w||+mine!==w[0])) chips+=`<span class="tag tag-edad tag-comm-added">Tu edad: ${escHtml(mine)}${rm(mine)}</span>`;
   if(currentUser&&!mine) chips+=`<input type="number" inputmode="numeric" min="12" max="9999" class="bp-age-input" data-pid="${pidE}" placeholder="+ Añadir edad" aria-label="Añadir la edad de ${escHtml(name)}" onkeydown="if(event.key==='Enter'){event.preventDefault();addProtAge(this)}" onchange="addProtAge(this)">`;
   return `<div class="bp-prot-row"><span class="bp-prot-lbl">Edad</span><div class="bp-prot-chips">${chips}</div></div>`;
@@ -8507,7 +8525,7 @@ async function toggleTagReport(btn,ev){
   btn.closest('.tag')?.classList.toggle('tag-reported',on);
   btn.setAttribute('aria-pressed',on);
   btn.title=on?'Has propuesto quitarla · pulsa para retirarlo':'¿No encaja? Propón quitar esta etiqueta';
-  if(on) showToast('Gracias, lo revisaremos 🌹','success',{label:'Deshacer',fn:()=>{ if(document.body.contains(btn)&&myTagReports.has(key)) toggleTagReport(btn); }});
+  if(on) showToast('Gracias, lo revisaremos','success',{label:'Deshacer',fn:()=>{ if(document.body.contains(btn)&&myTagReports.has(key)) toggleTagReport(btn); }});
   else showToast('Propuesta retirada','success');
 }
 
@@ -8715,17 +8733,17 @@ function buildBpSpicyHTML(){
   if(!currentUser){
     const shown=myLevel!=null?myLevel:0;
     const readOnly=shown===0
-      ?`<span class="bp-mine-chile on" title="${SPICY_LABELS[0]}">🚫</span>`
-      :[1,2,3,4,5].map(i=>`<span class="bp-mine-chile ${i<=shown?'on':'off'}">🌶</span>`).join('');
+      ?`<span class="bp-mine-chile on" title="${SPICY_LABELS[0]}">${ICO.nada}</span>`
+      :[1,2,3,4,5].map(i=>`<span class="bp-mine-chile ${i<=shown?'on':'off'}">${ICO.chile}</span>`).join('');
     return `${label}<div class="bp-mine-chiles">${readOnly}</div>`;
   }
   const shown=bpPendingSpicy>=0?bpPendingSpicy:(myLevel!=null?myLevel:-1);
-  const btn0=`<button type="button" class="bp-spicy-btn bp-spicy-zero${shown===0?' selected':''}" data-s="0" aria-label="Sin spicy" title="${SPICY_LABELS[0]}" aria-pressed="${shown===0?'true':'false'}">🚫</button>`;
+  const btn0=`<button type="button" class="bp-spicy-btn bp-spicy-zero${shown===0?' selected':''}" data-s="0" aria-label="Sin spicy" title="${SPICY_LABELS[0]}" aria-pressed="${shown===0?'true':'false'}">${ICO.nada}</button>`;
   const chileBtns=[1,2,3,4,5].map(i=>
-    `<button type="button" class="bp-spicy-btn bp-spicy-chile${(shown>0&&i<=shown)?' selected':''}" data-s="${i}" aria-label="Nivel spicy ${i}" title="${SPICY_LABELS[i]}" aria-pressed="${(shown>0&&i<=shown)?'true':'false'}">🌶</button>`
+    `<button type="button" class="bp-spicy-btn bp-spicy-chile${(shown>0&&i<=shown)?' selected':''}" data-s="${i}" aria-label="Nivel spicy ${i}" title="${SPICY_LABELS[i]}" aria-pressed="${(shown>0&&i<=shown)?'true':'false'}">${ICO.chile}</button>`
   ).join('');
   const prompt=myLevel!=null?'Puedes cambiarlo':'¿Qué nivel spicy tiene?';
-  const submitLabel=bpPendingSpicy>=0?`Guardar ${bpPendingSpicy===0?'🚫':SPICY_ICONS[bpPendingSpicy]}`:(myLevel!=null?'Actualizar':'Guardar');
+  const submitLabel=bpPendingSpicy>=0?`Guardar ${bpPendingSpicy}/5`:(myLevel!=null?'Actualizar':'Guardar');
   const deleteBtn=myLevel!=null?`<button type="button" class="vote-delete bp-spicy-delete" id="bpSpicyDeleteBtn" onclick="deleteSpicyVoteBP()">✕ Eliminar spicy</button>`:'';
   return `${label}<div class="bp-spicy-interactive">
     <p class="vote-prompt">${prompt}</p>
@@ -8777,7 +8795,7 @@ function selectSpicyBP(n){
   bpPendingSpicy=n;
   _paintBpChiles(n);
   const btn=document.getElementById('bpSpicyVoteBtn');
-  if(btn){btn.disabled=false;btn.textContent=`Guardar ${n===0?'🚫':SPICY_ICONS[n]}`;}
+  if(btn){btn.disabled=false;btn.textContent=`Guardar ${n}/5`;}
 }
 
 async function submitSpicyVoteBP(){
@@ -8797,7 +8815,7 @@ async function submitSpicyVoteBP(){
   }
   bpSpicyBusy=false;
   bpPendingSpicy=-1;
-  showToast('¡Spicy guardado! 🌶','success');
+  showToast('¡Spicy guardado!','success');
   applyFilters(false);renderBpSpicyBlock();bpmDone('sp');
   checkNewLogros();
 }
@@ -9096,13 +9114,13 @@ function buildSpicySectionHTML(){
   } else {
     const active=pendingSpicy>0?pendingSpicy:(myVote!=null?myVote:-1);
     const chileButtons=
-      `<button class="spicy-vote-btn" data-s="0" title="${SPICY_LABELS[0]}" style="background:transparent;border:none;cursor:pointer;font-size:1.25rem;padding:6px 8px;min-width:44px;min-height:44px;opacity:0.3;transition:opacity .12s">🚫</button>`+
-      [1,2,3,4,5].map(i=>`<button class="spicy-chile-btn" data-s="${i}" title="${SPICY_LABELS[i]}" style="background:transparent;border:none;cursor:pointer;font-size:1.6rem;padding:6px 6px;min-width:44px;min-height:44px;opacity:0.3;transition:opacity .1s;line-height:1">🌶</button>`).join('');
+      `<button class="spicy-vote-btn" data-s="0" title="${SPICY_LABELS[0]}" style="background:transparent;border:none;cursor:pointer;font-size:1.25rem;padding:6px 8px;min-width:44px;min-height:44px;opacity:0.3;transition:opacity .12s">${ICO.nada}</button>`+
+      [1,2,3,4,5].map(i=>`<button class="spicy-chile-btn" data-s="${i}" title="${SPICY_LABELS[i]}" style="background:transparent;border:none;cursor:pointer;font-size:1.6rem;padding:6px 6px;min-width:44px;min-height:44px;opacity:0.3;transition:opacity .1s;line-height:1">${ICO.chile}</button>`).join('');
     voteInput=`<div style="margin-top:.6rem">
       <p style="font-size:11px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;font-weight:600;margin-bottom:.4rem">${myVote!=null?'Tu voto — puedes cambiarlo':'¿Cuál es el nivel spicy?'}</p>
       <div id="spicyChileInput" style="display:flex;align-items:center;gap:4px;margin-bottom:.6rem">${chileButtons}</div>
       <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">
-        <button class="vote-submit" id="spicyVoteBtn" onclick="submitSpicyVote()" ${active<0?'disabled':''} style="font-size:12px;padding:7px 18px">Guardar 🌶</button>
+        <button class="vote-submit" id="spicyVoteBtn" onclick="submitSpicyVote()" ${active<0?'disabled':''} style="font-size:12px;padding:7px 18px">Guardar</button>
         ${myVote!=null?`<button class="vote-delete" id="spicyDeleteBtn" onclick="deleteSpicyVote()" style="font-size:12px;padding:7px 14px">✕ Quitar mi voto</button>`:''}
       </div>
     </div>`;
@@ -9181,7 +9199,7 @@ async function submitSpicyVote(){
   }catch(err){
     showToast('Error al guardar','error');if(btn)btn.disabled=false;return;
   }
-  showToast('¡Spicy guardado! 🌶','success');
+  showToast('¡Spicy guardado!','success');
   applyFilters(false);renderSpicySection();
   checkNewLogros();
 }
@@ -9249,7 +9267,7 @@ function buildCommunityTagsHTML(){
     }).join('');
     const addSection=currentUser?buildTagAdderHTML(b.id,type,merged):'';
     return `<div class="ctags-section">
-      <div class="ctags-section-header">${emoji} ${label}</div>
+      <div class="ctags-section-header">${label}</div>
       <div class="ctags-tag-row">${tagList||`<span style="color:var(--muted);font-size:11.5px;font-style:italic">Sin datos aún</span>`}${addSection}</div>
     </div>`;
   }).filter(Boolean).join('');
@@ -9432,10 +9450,10 @@ async function handleAuth(){
   let error;
   if(authMode==='register'){
     ({error}=await sb.auth.signUp({email,password:pass,options:{data:{telegram_username:tg}}}));
-    if(!error){closeAuthModal();showToast('¡Cuenta creada! Revisa tu email 🌹','success');}
+    if(!error){closeAuthModal();showToast('¡Cuenta creada! Revisa tu email','success');}
   }else{
     ({error}=await sb.auth.signInWithPassword({email,password:pass}));
-    if(!error){await Promise.all([loadMyRatings(),loadMyReadingStatus()]);closeAuthModal();showToast('¡Bienvenida de vuelta! 🌹','success');applyFilters();}
+    if(!error){await Promise.all([loadMyRatings(),loadMyReadingStatus()]);closeAuthModal();showToast('¡Bienvenida de vuelta!','success');applyFilters();}
   }
   if(error) setAuthError(error.message==='Invalid login credentials'?'Email o contraseña incorrectos.':error.message);
   btn.disabled=false;btn.textContent=authMode==='register'?'Registrarse':'Entrar';
@@ -9450,7 +9468,7 @@ function setAuthError(msg){
     const w=i.closest('.tg-input-wrap')||i;w.classList.toggle('field-invalid',bad);
   });
 }
-async function logout(){await sb.auth.signOut();diaryReset();myRatings={};myReadingStatus={};myReadingReadAt={};myReadingLog={};myNextReadId='';showToast('Hasta pronto 🌹','success');applyFilters();}
+async function logout(){await sb.auth.signOut();diaryReset();myRatings={};myReadingStatus={};myReadingReadAt={};myReadingLog={};myNextReadId='';showToast('Hasta pronto','success');applyFilters();}
 
 function toggleUserDropdown(){
   try{wrappedSyncEntry(true);}catch(e){}
@@ -9523,7 +9541,7 @@ async function handleResetPassword(){
   }else{
     err.textContent='';
     closeResetModal();
-    showToast('¡Contraseña actualizada! 🌹','success');
+    showToast('¡Contraseña actualizada!','success');
   }
 }
 document.getElementById('resetModal').addEventListener('click',e=>{if(e.target.id==='resetModal')closeResetModal();});
@@ -9929,7 +9947,7 @@ async function handleChangeEmail(){
       showToast('Te hemos enviado un enlace de confirmación a '+e1,'success');
     }else{
       await accRefreshUser();
-      showToast('¡Email actualizado! 🌹','success');
+      showToast('¡Email actualizado!','success');
     }
     closeAccountModal();
   }finally{
@@ -9949,7 +9967,7 @@ async function handleChangePassword(){
     const {error}=await sb.auth.updateUser({password:p1});
     if(error){msg.textContent=accErrorText(error);return;}
     closeAccountModal();
-    showToast('¡Contraseña actualizada! 🌹','success');
+    showToast('¡Contraseña actualizada!','success');
   }finally{
     btn.disabled=false;btn.textContent='Cambiar contraseña';
   }
@@ -10377,12 +10395,11 @@ function updateHomeStats(){
     safiBooks.forEach(b=>(b.safi_categories||['Sin categoría']).forEach(c=>{
       catMap.set(c,(catMap.get(c)||0)+1);
     }));
-    const ICONS=['🌹','📖','⭐','🔖','✨','💜','🌸'];
     catsEl.innerHTML=catMap.size===0
-      ?`<div class="hv-safi-cat-row" style="opacity:.8"><span>🌹</span><span class="hv-safi-cat-name">Aún sin lecturas del club</span></div>`
+      ?`<div class="hv-safi-cat-row" style="opacity:.8"><span>${ICO.libro}</span><span class="hv-safi-cat-name">Aún sin lecturas del club</span></div>`
       :[...catMap.entries()].map(([cat,count],i)=>`
         <div class="hv-safi-cat-row">
-          <span>${ICONS[i%ICONS.length]}</span>
+          <span>${ICO.libro}</span>
           <span class="hv-safi-cat-name">${cat}</span>
           <span class="hv-safi-cat-count">${count} libro${count!==1?'s':''}</span>
         </div>`).join('');
@@ -10410,12 +10427,11 @@ function updateHomeThaiClub(){
     thaiBooks.forEach(b=>(b.thai_categories||['Sin categoría']).forEach(c=>{
       catMap.set(c,(catMap.get(c)||0)+1);
     }));
-    const ICONS=['🌺','📖','⭐','🔖','✨','🌸'];
     catsEl.innerHTML=catMap.size===0
-      ?`<div class="hv-safi-cat-row" style="opacity:.8"><span>🌺</span><span class="hv-safi-cat-name">Aún sin lecturas del club</span></div>`
+      ?`<div class="hv-safi-cat-row" style="opacity:.8"><span>${ICO.libro}</span><span class="hv-safi-cat-name">Aún sin lecturas del club</span></div>`
       :[...catMap.entries()].map(([cat,count],i)=>`
         <div class="hv-safi-cat-row">
-          <span>${ICONS[i%ICONS.length]}</span>
+          <span>${ICO.libro}</span>
           <span class="hv-safi-cat-name">${escHtml(cat)}</span>
           <span class="hv-safi-cat-count">${count} libro${count!==1?'s':''}</span>
         </div>`).join('');
@@ -10617,7 +10633,7 @@ function renderSafi(){
   if(!safiData.length){
     c.innerHTML=hero+(HALLOWEEN_THEME
       ?`<div class="safi-empty">El aquelarre aún no tiene libros reunidos. 🕯️<br><br>Edítalos desde el admin para añadirlos.</div>`
-      :`<div class="safi-empty">Aún no hay libros en el SafiClub. 🌹<br><br>Edítalos desde el admin para añadirlos.</div>`);
+      :`<div class="safi-empty">Aún no hay libros en el SafiClub.<br><br>Edítalos desde el admin para añadirlos.</div>`);
     return;
   }
   c.innerHTML=hero+recGroupsHTML(recCatMap(safiData,'safi_categories'));
@@ -10758,7 +10774,7 @@ function renderTop10(){
   // C = media global de todos los libros Thais con votos
   const thaisRated=[...allBooks].filter(b=>b.source==='thais' && ratingsMap[b.id]?.count>0);
   if(!thaisRated.length){
-    c.innerHTML=`<div class="top10-empty">Aún no hay valoraciones. ¡Sé la primera en votar! 🌹</div>`;
+    c.innerHTML=`<div class="top10-empty">Aún no hay valoraciones. ¡Sé la primera en votar!</div>`;
     return;
   }
   // Calcular C (media global) y m (mínimo de votos)
@@ -10929,12 +10945,12 @@ async function enviarSolicitud(){
     fecha_disponible: fechaDisp
   });
 
-  btnSub.disabled=false; btnSub.textContent='Enviar solicitud 🌹';
+  btnSub.disabled=false; btnSub.textContent='Enviar solicitud';
 
   if(error){msg.className='sol-msg err';msg.textContent='Error al enviar: '+error.message;return;}
 
   msg.className='sol-msg ok';
-  msg.textContent='¡Solicitud enviada! Te avisaremos cuando esté disponible 🌹';
+  msg.textContent='¡Solicitud enviada! Te avisaremos cuando esté disponible';
   document.getElementById('solTitulo').value='';
   document.getElementById('solAutor').value='';
   document.getElementById('solOtroIdioma').value='';
@@ -11020,7 +11036,7 @@ function renderKanbanPage(tipo){
   if(!panel) return;
 
   function cardHtml(s){
-    const saficoTag = s.safico==='SI' ? '<span class="sol-card-tag safico">Sáfico 🌹</span>' : '';
+    const saficoTag = s.safico==='SI' ? '<span class="sol-card-tag safico">Sáfico</span>' : '';
     const autorStr = s.autor ? '<div class="sol-card-author">'+escHtml(s.autor)+'</div>' : '';
     const votosTag = s.votos>1 ? '<span class="sol-card-tag votos">+'+s.votos+' la piden</span>' : '';
     const fechaVentaStr = s.fecha_disponible
@@ -11076,7 +11092,7 @@ function renderMisSolicitudes(lista, userId){
   const nuevasSubidas = mias.filter(s=>s.subido==='SI' && !yaVistas.includes(s.id));
   if(nuevasSubidas.length){
     const titulos = nuevasSubidas.map(s=>s.titulo).join(', ');
-    showToast('¡'+nuevasSubidas.length+' solicitud'+(nuevasSubidas.length>1?'es':'')+(nuevasSubidas.length>1?' están':' está')+' subida'+(nuevasSubidas.length>1?'s':'')+': '+titulos+' 🌹', 'success');
+    showToast('¡'+nuevasSubidas.length+' solicitud'+(nuevasSubidas.length>1?'es':'')+(nuevasSubidas.length>1?' están':' está')+' subida'+(nuevasSubidas.length>1?'s':'')+': '+titulos+'', 'success');
     // marcar todas las subidas como vistas
     const todasSubidas = mias.filter(s=>s.subido==='SI').map(s=>s.id);
     localStorage.setItem(NOTIF_KEY, JSON.stringify(todasSubidas));
@@ -11263,7 +11279,7 @@ async function checkSolicitudesNotif(){
   const nuevasSubidas = lista.filter(s=>s.subido==='SI' && !yaVistas.includes(s.id));
   if(nuevasSubidas.length){
     const titulos = nuevasSubidas.map(s=>escHtml(s.titulo)).join(', ');
-    showToast('¡'+nuevasSubidas.length+' solicitud'+(nuevasSubidas.length>1?'es están':' está')+' subida'+(nuevasSubidas.length>1?'s':'')+': '+titulos+' 🌹','success');
+    showToast('¡'+nuevasSubidas.length+' solicitud'+(nuevasSubidas.length>1?'es están':' está')+' subida'+(nuevasSubidas.length>1?'s':'')+': '+titulos+'','success');
     const todasSubidas = lista.filter(s=>s.subido==='SI').map(s=>s.id);
     localStorage.setItem(NOTIF_KEY, JSON.stringify(todasSubidas));
   }
@@ -11362,7 +11378,7 @@ const INFO_CONTENT = {
       </div>
       <div class="info-section">
         <h3>Sobre el contenido adulto</h3>
-        <p>Algunos libros de nuestro catálogo contienen contenido explícito para adultos. Este contenido está debidamente etiquetado con nuestro sistema de clasificación de picante 🌶. Eres responsable de filtrar el contenido según tu preferencia.</p>
+        <p>Algunos libros de nuestro catálogo contienen contenido explícito para adultos. Este contenido está debidamente etiquetado con nuestro sistema de clasificación de picante. Eres responsable de filtrar el contenido según tu preferencia.</p>
       </div>
     `
   },
@@ -11785,7 +11801,7 @@ function ruletaUpdateUI() {
       pills.push(`<span class="af-pill">${labelMap[key]}: ${display}</span>`);
     });
   });
-  if (filters.q) pills.push(`<span class="af-pill">🔍 "${filters.q}"</span>`);
+  if (filters.q) pills.push(`<span class="af-pill">${ICO.lupa} "${filters.q}"</span>`);
   if (filters.adaptacion === 'serie') pills.push(`<span class="af-pill">📺 Con serie</span>`);
   Object.keys(RF).forEach(k => { const t = rfPillText(k); if (t) pills.push(`<span class="af-pill">${t}</span>`); });
   if (filters.spicyUnknown && !filters.ranges.spicy) pills.push(`<span class="af-pill">Spicy: desconocido</span>`);
@@ -12689,8 +12705,8 @@ function renderReadDoneModal(){
   const coverHtml=book.cover?`<img src="${book.cover}" alt="">`:'<div style="width:56px;height:82px;border-radius:6px;background:var(--surface3)"></div>';
   const starBtns=ratingInputHTML('rdStarInput',rdStar,{clearable:true});
   const chileBtns=
-    `<button class="rd-chile-btn" data-s="0" title="${SPICY_LABELS[0]}" onclick="rdSelectSpicy(0)" style="background:transparent;border:none;cursor:pointer;font-size:1.15rem;padding:6px 7px;min-width:40px;min-height:40px;opacity:${rdSpicy===0?'1':'.3'};transition:opacity .12s">🚫</button>`+
-    [1,2,3,4,5].map(i=>`<button class="rd-chile-btn" data-s="${i}" title="${SPICY_LABELS[i]}" onclick="rdSelectSpicy(${i})" style="background:transparent;border:none;cursor:pointer;font-size:1.4rem;padding:6px 5px;min-width:40px;min-height:40px;opacity:${i<=rdSpicy?'1':'.3'};transition:opacity .1s;line-height:1">🌶</button>`).join('');
+    `<button class="rd-chile-btn" data-s="0" title="${SPICY_LABELS[0]}" onclick="rdSelectSpicy(0)" style="background:transparent;border:none;cursor:pointer;font-size:1.15rem;padding:6px 7px;min-width:40px;min-height:40px;opacity:${rdSpicy===0?'1':'.3'};transition:opacity .12s">${ICO.nada}</button>`+
+    [1,2,3,4,5].map(i=>`<button class="rd-chile-btn" data-s="${i}" title="${SPICY_LABELS[i]}" onclick="rdSelectSpicy(${i})" style="background:transparent;border:none;cursor:pointer;font-size:1.4rem;padding:6px 5px;min-width:40px;min-height:40px;opacity:${i<=rdSpicy?'1':'.3'};transition:opacity .1s;line-height:1">${ICO.chile}</button>`).join('');
   body.innerHTML=`
     <div class="rd-eyebrow">He terminado de leer</div>
     <div class="rd-book-row">
@@ -13145,7 +13161,7 @@ function _shelfRenderGrid(pageBooks){
           const rv=myRatings[b.id], sv=mySpicy[b.id];
           const rN=(rv>=0.25&&rv<=5)?rv:0; // F6: incluye 0,25–0,75 y conserva el cuarto exacto
           const sN=(sv!=null&&sv>=1&&sv<=5)?Math.round(sv):0;
-          meta=(rN||sN)?`<div class="shelf-book-meta"><span class="shelf-book-sr">${[rN?`Mi valoración ${fmtRating(rN)} de 5`:'',sN?`${rN?'spicy':'Mi spicy'} ${sN} de 5`:''].filter(Boolean).join(', ')}</span>${rN?`<span class="shelf-book-stars" aria-hidden="true">${ratingStarsHTML(rN)}</span>`:''}${sN?`<span class="shelf-book-spicy" aria-hidden="true">🌶 ${sN}</span>`:''}</div>`:'';
+          meta=(rN||sN)?`<div class="shelf-book-meta"><span class="shelf-book-sr">${[rN?`Mi valoración ${fmtRating(rN)} de 5`:'',sN?`${rN?'spicy':'Mi spicy'} ${sN} de 5`:''].filter(Boolean).join(', ')}</span>${rN?`<span class="shelf-book-stars" aria-hidden="true">${ratingStarsHTML(rN)}</span>`:''}${sN?`<span class="shelf-book-spicy" aria-hidden="true">${ICO.chile} ${sN}</span>`:''}</div>`:'';
           // FASE E6.3/E6.3.1 — fecha corta de la ÚLTIMA lectura completada, tomada de bookReadingTime (modelo E2/E3; sin lógica de fechas propia). Respeta la precisión (día / mes / año); sin fecha → sin línea.
           const rt=bookReadingTime(b.id);
           const _rx=_shelfReadExtras(b.id); // F8.4.2: «en N días» y «N lecturas» en tooltip y texto accesible; sin fecha → «Leído · sin fecha»
@@ -13568,10 +13584,10 @@ function _renderShelfBooks(){
 
   if(!books.length){
     if(hadBooksBeforeFilters){
-      container.innerHTML=`<div class="shelf-empty"><span class="shelf-empty-icon">🔍</span><p>Ningún libro coincide con tu búsqueda o filtro.</p></div>`;
+      container.innerHTML=`<div class="shelf-empty"><span class="shelf-empty-icon">${ICO.lupa}</span><p>Ningún libro coincide con tu búsqueda o filtro.</p></div>`;
     } else {
       const msgs={all:'Tu estantería está vacía. ¡Añade libros desde el catálogo!',want:'Aún no tienes libros en «Quiero leer».',reading:'Aún no tienes libros marcados como «Leyendo».',read:'Aún no has marcado ningún libro como leído.',dnf:'No has dejado ningún libro a medias (¡bien por ti! 🌸).'};
-      container.innerHTML=`<div class="shelf-empty"><span class="shelf-empty-icon">${shelfFilter==='read'?'✨':shelfFilter==='dnf'?'✕':'📖'}</span><p>${msgs[shelfFilter]}</p></div>`;
+      container.innerHTML=`<div class="shelf-empty"><span class="shelf-empty-icon">${shelfFilter==='dnf'?'✕':ICO.libro}</span><p>${msgs[shelfFilter]}</p></div>`;
     }
     _shelfInfoSync(); // FASE E20.2
     return;
@@ -13829,7 +13845,7 @@ async function bingoInit(){
     return;
   }
   if(bingoChallenges.length===0){
-    wrap.innerHTML='<div class="bingo-empty">Aún no hay ningún bingo activo. ¡Vuelve pronto! 🎲</div>';
+    wrap.innerHTML='<div class="bingo-empty">Aún no hay ningún bingo activo. ¡Vuelve pronto!</div>';
     return;
   }
   if(!bingoActiveChallengeId || !bingoChallenges.find(c=>c.id===bingoActiveChallengeId)){
@@ -13912,7 +13928,7 @@ async function bingoTryClaimHito(challengeId,tipo){
 const HITO_CONFIG={
   linea:{
     img:'assets/logros/sticker-linea.png',
-    ribbon:'✨ ¡Primera línea!',
+    ribbon:'¡Primera línea!',
     title:'Línea completada',
     subtitle:'Has completado una fila, columna o diagonal'
   },
@@ -15174,8 +15190,8 @@ function wrappedSlides(w){
   if(w.spicy){
     const sp=w.spicy,l=[];
     if(sp.withData<sp.of) l.push(`${sp.withData} de ${sp.of} libros con dato`);
-    add({id:'spicy',eyebrow:'Tu spicy medio',big:f1(sp.avg),bigLabel:SPICY_ICONS[Math.min(5,Math.max(0,Math.round(sp.avg)))],countTo:+sp.avg.toFixed(1),decimals:1,lines:l,
-      books:sp.hottest?sp.hottest.books.slice(0,3).map(b=>bookRef(b,{role:'El más spicy',note:SPICY_ICONS[Math.min(5,Math.round(sp.hottest.value))]})):[]});
+    add({id:'spicy',eyebrow:'Tu spicy medio',big:f1(sp.avg),bigLabel:'de 5',countTo:+sp.avg.toFixed(1),decimals:1,lines:l,
+      books:sp.hottest?sp.hottest.books.slice(0,3).map(b=>bookRef(b,{role:'El más spicy',note:`${Math.min(5,Math.round(sp.hottest.value))}/5`})):[]});
   }
 
   // 14 · Personalidad lectora: solo si el modelo la trae (≥5 libros); con su razón y, si la hay, la segunda más fuerte
@@ -16291,7 +16307,7 @@ function wsProgressHTML(key,n){
   const pct=Math.min(100,n/tot*100);
   return `<div class="ws-prog"><div class="ws-prog-bar" role="progressbar" aria-label="Países descubiertos" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${n}"><i style="width:${pct.toFixed(1)}%"></i></div>`+
     `<span class="ws-prog-txt">${n} de ${tot} países y territorios · ${Math.round(pct)} %</span>`+
-    `<button type="button" class="ws-rand" data-ws-rand="${key}">🎲 País sin descubrir</button>`+
+    `<button type="button" class="ws-rand" data-ws-rand="${key}">${ICO.dado} País sin descubrir</button>`+
     `<button type="button" class="ws-rand" data-ws-png="${key}">⬇ Imagen PNG</button></div>`;
 }
 // Resalta un país en el mapa `key` (como al fijarlo con un clic) y escribe la ficha; no toca el zoom
@@ -17484,10 +17500,10 @@ function bingoRender(){
     }
     wrap.innerHTML=selectorHtml+`
       <div class="bingo-login-card">
-        <div style="font-size:2rem;margin-bottom:.5rem">🎲</div>
+        <div style="font-size:2rem;margin-bottom:.5rem">${ICO.dado}</div>
         <div class="bingo-title" style="font-size:1.3rem">${escHtml(challenge.nombre)}</div>
         <p>Inicia sesión para empezar a marcar casillas y seguir tu progreso en este bingo de lectura.</p>
-        <button class="sol-submit" onclick="openAuthModal()">Iniciar sesión 🌹</button>
+        <button class="sol-submit" onclick="openAuthModal()">Iniciar sesión</button>
       </div>`;
     return;
   }
@@ -17522,7 +17538,7 @@ function bingoRender(){
       </div>
       <div class="bingo-progress-bar"><div class="bingo-progress-fill" style="width:${pct}%"></div></div>
       <div class="bingo-line-badge ${hasBingo?'show':''}" style="${hasBingo?'background:var(--gold-soft);border-color:rgba(201,151,90,0.5);color:var(--gold)':''}">🎉 ¡BINGO! Cartón completo</div>
-      <div class="bingo-line-badge ${(hasLine&&!hasBingo)?'show':''}">✨ ¡Línea completada!</div>
+      <div class="bingo-line-badge ${(hasLine&&!hasBingo)?'show':''}">¡Línea completada!</div>
     </div>`;
 
   const sizeClass=total===16?'size-16':'';
@@ -17763,7 +17779,7 @@ async function bingoSaveCell(){
   if(markedIdxNow.size===challenge.casillas.length) await bingoTryClaimHito(challenge.id,'bingo');
   closeBingoCellModal();
   bingoRender();
-  showToast('¡Casilla marcada! 🎲','success');
+  showToast('¡Casilla marcada!','success');
 }
 
 async function bingoUnmarkCell(){
@@ -20126,6 +20142,31 @@ html body .book-locations text.book-loc-halo{fill:none;stroke-width:2.5px;stroke
 #wrInvite button:focus-visible{outline:3px solid #FFD23F;outline-offset:2px}
 @media(min-width:900px){#wrInvite{bottom:24px;left:auto;right:24px;margin:0}}
 @media(prefers-reduced-motion:no-preference){#wrInvite{animation:wriIn .5s cubic-bezier(.2,.8,.2,1) both}@keyframes wriIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}}
+</style>
+<style id="ficha-iconos-portadas">
+/* 1 · Iconos de línea: heredan tamaño y color del texto */
+.ico-l{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.search-icon .ico-l{width:16px;height:16px;vertical-align:middle}
+/* Chiles y rayos: relleno = marcado, solo contorno = sin marcar */
+.bp-sp-chile.on .rell,.bp-mine-chile.on .rell,.bp-rp-bolt.on .rell,.bp-spicy-btn.selected .rell,.bp-rv-btn.selected .rell,.spicy-badge .rell,.tag .rell,.shelf-book-spicy .rell,.spicy-chile-btn .rell,.rd-chile-btn .rell,.mystat-ico .rell{fill:currentColor}
+.spicy-vote-btn,.spicy-chile-btn,.rd-chile-btn,.shelf-book-spicy,.mystat-ico{color:var(--rose)}
+.spicy-badge{color:#f3b7a8}
+#bookPage .bp-sp-chile,#bookPage .bp-sp-zero,#bookPage .bp-mine-chile,#bookPage #bpSpicyInput .bp-spicy-btn,#bookPage .bpm-ic-sp{color:var(--rose)}
+#bookPage .bp-rp-bolt,#bookPage #bpRapidezInput .bp-rv-btn,#bookPage .bpm-ic-ra{color:var(--gold)}
+#bookPage .bp-sp-chile.off,#bookPage .bp-mine-chile:not(.on),#bookPage .bp-rp-bolt.off,#bookPage .bp-rapidez-general .bp-rp-bolt.off,#bookPage .bp-rv-readonly .bp-rp-bolt.off,body.theme-halloween #bookPage .bp-rp-bolts .bp-rp-bolt.off,#bookPage #bpSpicyInput .bp-spicy-btn:not(.selected),#bookPage #bpRapidezInput .bp-rv-btn:not(.selected){filter:none;color:var(--muted);opacity:.65}
+/* 2 · Ficha: sin cajas; una línea fina entre secciones */
+#bookPage .bp-wrap>.bp-section{background:none;border:0;border-top:1px solid var(--border2);border-radius:0;box-shadow:none;margin:0;padding:1.5rem 0}
+#bookPage .bp-wrap>.bp-section:last-child{padding-bottom:0}
+#bookPage .book-locations{background:none;border:0;border-top:1px solid var(--border2);border-radius:0;box-shadow:none;margin:0;padding:1.5rem 0}
+#bookPage .bp-ficha-box{background:none}
+#bookPage .bp-prot-card{background:none;border:0;border-radius:0;padding:.2rem 0}
+/* 3 · Portadas: mismo estilo en toda la web (la Estantería física y las miniaturas redondas no cambian) */
+:root{--r-cover:4px}
+body #booksContainer .book-cover-wrap,.rec-item-cover,.safi-item-cover,.similar-item-cover,.bp-cover,.bp-cover-ph,#shelfView .shelf-book .shelf-book-cover,#shelfView .shelf-list-cover,#shelfView .shelf-list-cover-ph,.t10-cover,.t10-cover-ph,.hv-safi-cover,.hv-safi-cover-ph,.ruleta-cover-btn,.ruleta-result-cover,.ruleta-result-cover-ph,.home-journey-cover,.home-explore-monthly-cover,.home-explore-monthly-cover-ph,.home-next-cover,.tbr-res-cover,.hp-covers img,.cm-book-cover,.rn-cover,#ppFicha .pp-f-cover,#ppFicha .pp-f-ph{border-radius:var(--r-cover)!important}
+body #booksContainer .book-cover-wrap,.rec-item-cover,.similar-item-cover{box-shadow:0 1px 3px rgba(40,20,30,.14)}
+#bookPage .similar-item{background:none;border:0;border-radius:0;overflow:visible;box-shadow:none}
+#bookPage .similar-item-body{padding:.5rem 0 0}
+.rd-book-row img{border-radius:var(--r-cover)!important}
 </style>
 </body>
 </html>
