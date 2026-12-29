@@ -19,7 +19,7 @@
 <script>/* el tema se pone antes de pintar, para que no parpadee */
 try{ if(localStorage.getItem('ts_tema')==='oscuro') document.documentElement.classList.add('noche'); }catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="stylesheet" href="estilos.css?v=2">
+<link rel="stylesheet" href="estilos.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -146,7 +146,13 @@ function pintaCuenta(){
   const d=[cu.libro,cu.comic].filter(x=>x.user);
   if(!d.length){ $('cuenta').innerHTML='<button type="button" class="cta" data-entrar>Entrar</button>'; return; }
   const n=nombre(d[0].user).replace(/^@/,'');
-  $('cuenta').innerHTML=`<button type="button" class="yo" aria-expanded="false" aria-label="Mi cuenta: ${esc(n)}">${esc(n.slice(0,2))}</button><div class="pan der" hidden>${[cu.libro,cu.comic].map(x=>`<b>${x.nombre}</b>`+(x.user?enl(x.base,x.est,'Mi estantería')+enl(x.base,'','Abrir '+x.nombre):'<button type="button" data-entrar>Entrar en '+x.nombre+'</button>')).join('')}<b>Cuenta</b><button type="button" data-salir>Cerrar sesión</button></div>`;
+  const l=cu.libro.user, c=cu.comic.user, dos=l&&c, L_=(q,t)=>l?enl(LIB,q,t):'', C_=(q,t)=>c?enl(GLP,q,t):'';
+  $('cuenta').innerHTML=`<button type="button" class="yo" aria-expanded="false" aria-label="Mi cuenta: ${esc(n)}">${esc(n.slice(0,2))}</button><div class="pan der" hidden>
+  <div class="quien"><span aria-hidden="true">${esc(n.slice(0,2))}</span><div><strong>@${esc(n)}</strong><small>${esc(d[0].user.email||'')}</small></div></div>
+  <b>Mi lectura</b>${L_('?myshelf=all','Mi estantería de libros')}${C_('?view=shelf&tab=all','Mi estantería de historias gráficas')}${L_('?view=anio','Mi año sapphic')}<button type="button" id="wraM" data-wrapped hidden></button>${L_('?view=recorrido','Mi recorrido sapphic')}${C_('?panel=calendar','Calendario de historias gráficas')}
+  <b>Mi progreso</b>${L_('?view=logros',dos?'Mis logros de libros':'Mis logros')}${C_('?panel=logros',dos?'Mis logros de historias gráficas':'Mis logros')}${L_('?view=stats','Mis estadísticas')}${L_('?view=mundo','Mi mundo sapphic')}${L_('?view=cartas','Cartas de autora')}
+  <b>Cuenta</b>${L_('?view=cuenta','Ajustes de cuenta')}${faltan().map(x=>`<button type="button" data-entrar>Entrar en ${x.nombre}</button>`).join('')}<button type="button" data-salir>Cerrar sesión</button></div>`;
+  pintaWrapped();
 }
 const faltan=()=>[cu.libro,cu.comic].filter(x=>x.sb&&!x.user), nombres=v=>v.map(x=>x.nombre).join(' y ');
 let paso=null; // solo mientras la ventana está abierta: correo y contraseña con los que se acaba de entrar en una de las dos
@@ -301,7 +307,7 @@ function anioWr(){ const d=new Date(); return String(d.getMonth()===11?d.getFull
 const conAnio=()=>[['libro',cu.libro],['comic',cu.comic]].filter(([t,x])=>x.user&&x.lec&&x.lec.anio&&ve(t));
 function pintaWrapped(){
   const m=new Date().getMonth(), d=conAnio(), si=(m===11||m===0)&&d.length>0;
-  $('wra').hidden=!si; if(!si) return;
+  $('wra').hidden=!si; if($('wraM')){ $('wraM').hidden=!si; $('wraM').textContent='Mi Wrapped '+anioWr(); } if(!si) return;
   $('wraT').textContent='Tu Wrapped '+anioWr(); $('wraS').textContent=d.length>1?'Tus libros y tus historias gráficas, juntos':d[0][0]==='libro'?'Tu año de libros':'Tu año de historias gráficas';
 }
 const MESES_W=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -569,6 +575,7 @@ document.addEventListener('click',e=>{
   else if('instalar' in t.dataset){ cierra(); instala(); }
   else if('crea1' in t.dataset) crea1(t);
   else if('otra' in t.dataset){ paso.otro=true; entrar(false,paso.email); }
+  else if('wrapped' in t.dataset){ cierra(); abreWrapped(); }
   else if('salir' in t.dataset){ cierra(); salir(); }
   else if('cerrar' in t.dataset||e.target===$('dlg')) $('dlg').close();
   else if(t.dataset.post) abrePost(posts[t.dataset.post]);

@@ -323,3 +323,8 @@ dialog:has(.fo){width:min(470px,calc(100vw - 28px))}
 
 /* ── App ── */
 .pan [hidden]{display:none}
+#cuenta .pan{width:300px;max-width:calc(100vw - 28px);max-height:calc(100dvh - 80px)}
+@media (max-width:760px){#cuenta .pan{max-height:calc(100dvh - 140px - env(safe-area-inset-bottom))}#cuenta .pan a,#cuenta .pan button{font-size:15px}}
+.quien{display:flex;align-items:center;gap:12px;padding:8px 12px 12px;border-bottom:1px solid var(--b)}
+.quien>span{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--a);color:var(--on);font-weight:600;font-size:13px;text-transform:uppercase}
+.quien div{min-width:0}.quien strong,.quien small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.quien strong{font-weight:600;font-size:14px}.quien small{font-size:12.5px;color:var(--m)}
