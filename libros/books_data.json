@@ -20306,29 +20306,141 @@
     "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1403182793i/104740.jpg",
     "synopsis": "Kate y su compañero, Al Hawkin, son llamados a la escena de un asesinato cuidadosamente ejecutado: la víctima es un hombre musculoso, esposado y estrangulado, con una leve quemadura de una pistola eléctrica en el pecho y caramelos en el bolsillo. La persona que probablemente lo desearía muerto, su esposa, a menudo maltratada, es dócil y frágil, y tiene una coartada irrefutable. Kate y Al están perplejos, hasta que aparece un segundo cuerpo, también electrocutado, esposado y estrangulado... y con una barra de chocolate en la mano. Esta víctima: un violador convicto. Mientras los titulares de los periódicos especulan sobre asesinatos por venganza, una tercera muerte arrastra a Kate y Al a una red de destrucción despiadada que se extiende mucho más allá de San Francisco, una lista negra moderna con raíces estremecedoras.",
     "pages": 386,
-    "isbn": null,
+    "isbn": "9780553578256",
+    "wattpad": null,
+    "ship": [],
     "genres": [
       "Misterio",
-      "Thriller"
+      "Thriller",
+      "Acción",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
+    "subgenres": [
+      "Crimen",
+      "Familia",
+      "Feminismo",
+      "Autodescubrimiento",
+      "Queer",
+      "Coming Out",
+      "Segunda Oportunidad"
+    ],
+    "identidades": [
+      "Lesbiana"
+    ],
+    "characters": [
+      "Detective",
+      "Psicóloga",
+      "Escritora"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy94f3nfd2v",
+        "nombre": "Kate Martinelli",
+        "profesiones": [
+          "Detective"
+        ],
+        "identidades": [
+          "Lesbiana"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmy94f3nflor",
+        "nombre": "Lee Cooper",
+        "profesiones": [
+          "Psicóloga"
+        ],
+        "identidades": [],
+        "edad": null
+      }
+    ],
     "dinamicas": [],
-    "tropes": [],
+    "tropes": [
+      "Hurt/Comfort"
+    ],
+    "edad": [],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "California",
+        "ciudad": "San Francisco",
+        "localidad": null,
+        "lugares": [
+          "Palacio de Justicia de San Francisco",
+          "Dependencias de la Policía de San Francisco",
+          "Cementerio militar",
+          "Casa de Kate",
+          "Casa de los Larsen",
+          "Refugio para mujeres y niños",
+          "Centro para adolescentes",
+          "Oficinas y domicilios de sospechosos",
+          "Restaurante Dimitri's",
+          "Supermercado Safeway",
+          "Aeropuerto de San José",
+          "Instalaciones policiales de San José",
+          "Universidad de Berkeley"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Ciudad",
+      "Oficina",
+      "Viaje",
+      "Hospital",
+      "Instituto",
+      "Universidad",
+      "Restaurante",
+      "Palacio"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Aborto",
+      "Abuso de Poder",
+      "Abuso Emocional / Gaslighting",
+      "Abuso Sexual",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Conflictos Familiares",
+      "Drogas / Consumo de Sustancias",
+      "Infidelidad",
+      "Lesbofobia",
+      "Maltrato Físico",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "PTSD / Trauma",
+      "Secuestro / Cautiverio",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 1,
+    "rapidez_romance": 3,
     "formato": "Saga",
     "adaptacion": null,
     "sagaName": "Kate Martinelli",
     "sagaNum": 4,
     "source": "other",
+    "traduccion": null,
     "editions": [],
-    "pais_origen": [
-      "Estados Unidos"
-    ],
-    "spine_color": "#302613",
-    "ubicaciones": null
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "spine_color": "#302613"
   },
   {
     "id": "b_1777799035713_urk12",
@@ -37723,29 +37835,126 @@
     "synopsis": "Ocho años después, estaba de nuevo en esa casa, rodeada de la enorme y ruidosa familia de su mejor amiga.\nEn Navidad. ¿Habría una época más insoportable en el año?\nY, para colmo, Laura. La hermana de su amiga, una mocosa que las molestaba constantemente cuando jugaban, era ahora una mujer que, a pesar de los años, seguía sin dirigirle la palabra. Ahí estaba: la Navidad hecha persona, cantando, llevando jerséis de luces, haciendo bizcochos y siendo simpática y alegre hasta la exasperación.\nInsoportablemente guapa.\nAparentemente, Laura y Daniela son como el agua y el aceite. La noche y el día. Hace años que no se hablan, pero esta Navidad, muchos años después, se darán cuenta de que no son tan incompatibles.\n\nGracias Drukis por la contribución",
     "pages": 336,
     "isbn": null,
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Comedia Romántica",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
+    "subgenres": [
+      "Navidad",
+      "Familia",
+      "Coming Out"
+    ],
+    "identidades": [
+      "Lesbiana"
+    ],
+    "characters": [
+      "Reportera / Periodista",
+      "Artista"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy94caj6qeq",
+        "nombre": "Daniela «Dani»",
+        "profesiones": [
+          "Reportera / Periodista"
+        ],
+        "identidades": [
+          "Lesbiana"
+        ],
+        "edad": 28
+      },
+      {
+        "id": "pmy94caj6wt2",
+        "nombre": "Laura",
+        "profesiones": [
+          "Artista"
+        ],
+        "identidades": [],
+        "edad": 22
+      }
+    ],
+    "dinamicas": [
+      "Grumpy × Sunshine"
+    ],
+    "tropes": [
+      "Opposites Attract",
+      "Coming Out tardío",
+      "Sex Toys / Juguetes Sexuales"
+    ],
+    "edad": [
+      "25–39",
+      "New Adult (18–24)"
+    ],
+    "pais_cultura": [
+      "España"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "España",
+        "region": "Asturias",
+        "ciudad": "Gijón",
+        "localidad": null,
+        "lugares": [
+          "Casa familiar de Rosa y Alfonso en las afueras de Gijón",
+          "Oficina y redacción donde trabaja Dani en Madrid",
+          "Habitaciones y zonas comunes de la casa familiar",
+          "Jardín y porche",
+          "Cabaña de la finca",
+          "Playa y zona de costa",
+          "Bares y locales de ocio",
+          "Restaurante y pizzería",
+          "Estación desde la que Dani se marcha de Gijón. El EPUB no proporciona nombres concretos para la mayoría de estos lugares"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Ciudad",
+      "Oficina",
+      "Campo",
+      "Viaje",
+      "Restaurante"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Bullying",
+      "Conflictos Familiares",
+      "Distanciamiento Familiar / Rechazo",
+      "Homofobia",
+      "Outing (revelar orientación sin consentimiento)",
+      "Contenido Adulto (R18)"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 4,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#ffe09f",
-    "ubicaciones": null
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "spine_color": "#ffe09f"
   },
   {
     "id": "b_1778317919366_7ragi",
@@ -45828,22 +46037,118 @@
     "synopsis": "Malena y Rebecca se conocieron hace seis años por casualidad y, desde entonces, nunca se separaron. Ambas kinesiólogas, abrieron un centro de rehabilitación que fortaleció su amistad, hasta que una noche todo cambió. Malena no podrá controlar su deseo por Rebecca, mientras que esta última intenta recuperar lo que sienten como una amistad perdida. El destino las pondrá a prueba cuando el pasado amenace su presente.",
     "pages": 423,
     "isbn": "9786310068695",
+    "wattpad": null,
+    "ship": [],
     "genres": [
       "Comedia Romántica",
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Familia"
+    ],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Fisioterapeuta"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy947y0wvox",
+        "nombre": "Rebecca",
+        "profesiones": [
+          "Fisioterapeuta"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 34
+      },
+      {
+        "id": "pmy947y0w5wd",
+        "nombre": "Malena",
+        "profesiones": [
+          "Fisioterapeuta"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 33
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Feroz × Tierna"
+    ],
+    "tropes": [
+      "Friends to Lovers",
+      "Workplace Romance",
+      "Forced Proximity",
+      "Love Triangle"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Argentina"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Argentina",
+        "region": null,
+        "ciudad": "La capital argentina",
+        "localidad": null,
+        "lugares": [
+          "Clínica privada de kinesiología",
+          "Hospital privado donde Malena trabajaba anteriormente",
+          "Casa de Rebecca",
+          "Casa de Malena",
+          "Casa de los padres de Malena en el sur del país",
+          "Cabaña donde pasan tiempo juntas",
+          "Local de ocio nocturno",
+          "Piscina"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Empresa",
+      "Hospital",
+      "Ciudad",
+      "Viaje"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "Argentina"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Accidente de Tráfico y Lesiones Graves",
+      "Hospitalización",
+      "Amnesia",
+      "Ansiedad / Ataques de Pánico",
+      "Alcohol",
+      "Infidelidad",
+      "Conflictos Familiares",
+      "Abuso Emocional / Gaslighting",
+      "Manipulación Psicológica",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Contenido Adulto (R18)"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 4,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -45854,8 +46159,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
-    "spine_color": "#fcfcfb",
-    "ubicaciones": null
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "spine_color": "#fcfcfb"
   },
   {
     "id": "b_1778488724303_dspi7",
@@ -45863,36 +46174,135 @@
     "authors": [
       "Irene Balboa"
     ],
-    "year": 2026,
+    "year": 2025,
     "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1736862811i/223622659.jpg",
     "synopsis": "¿Pueden el amor y la superación vencer cualquier obstáculo?\nEmily lo tenía medallas olímpicas, una prometedora carrera en el esquí y una relación estable. Pero un trágico accidente lo cambió todo. Ahora, retirada de las pistas y con el corazón roto, ha perdido la confianza en sí misma.\n\nRuby, una fisioterapeuta apasionada, llega a la vida de Emily para ayudarla a recuperar algo más que su movilidad. Entre sesiones de rehabilitación y confesiones inesperadas, surge una conexión que pone a prueba los miedos y las barreras de ambas.\n\nEn las montañas nevadas, entre risas, caídas y segundas oportunidades, Emily y Ruby descubrirán que a veces, lo más difícil no es esquiar cuesta abajo, sino arriesgarse a amar.",
     "pages": 245,
     "isbn": null,
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
     "subgenres": [
-      "Deporte"
+      "Deporte",
+      "Autodescubrimiento",
+      "Familia"
     ],
-    "identidades": [],
-    "characters": [],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Deportista",
+      "Fisioterapeuta"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy948awxwae",
+        "nombre": "Emily Carter",
+        "profesiones": [
+          "Deportista"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmy948awywun",
+        "nombre": "Ruby Lawson",
+        "profesiones": [
+          "Fisioterapeuta"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      }
+    ],
     "dinamicas": [],
-    "tropes": [],
+    "tropes": [
+      "Strangers to Lovers",
+      "Opposites Attract",
+      "Hurt/Comfort",
+      "Love Triangle"
+    ],
+    "edad": [],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Colorado",
+        "ciudad": "Aspen",
+        "localidad": null,
+        "lugares": [
+          "Estación de esquí",
+          "Pistas de entrenamiento",
+          "Circuito de slalom",
+          "Gimnasio local",
+          "Hospital donde atienden a Emily tras el accidente",
+          "Cabaña de Emily",
+          "Cabaña aislada en las montañas donde Emily y Ruby pasan tiempo juntas",
+          "Apartamento de Chloe",
+          "Cafetería próxima a la estación de esquí",
+          "Hotel donde se celebra una reunión",
+          "Bar del hotel",
+          "Instalaciones de competición y área de recuperación"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Hospital",
+      "Ciudad",
+      "Viaje",
+      "Empresa",
+      "Campo",
+      "Oficina",
+      "Cafetería"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Accidente de Tráfico",
+      "Maltrato Físico",
+      "Hospitalización",
+      "Ansiedad / Ataques de Pánico",
+      "Conflictos Familiares",
+      "Alcohol",
+      "Infidelidad",
+      "Muerte",
+      "Enfermedad Mental",
+      "Contenido Adulto (R18) no confirmado"
+    ],
+    "spicy": 1,
+    "rapidez_romance": 3,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#a5c9d7",
-    "ubicaciones": null
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "spine_color": "#a5c9d7"
   },
   {
     "id": "b_1778488864459_cq5bk",
@@ -45904,32 +46314,136 @@
     "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1593609204i/48656848.jpg",
     "synopsis": "Ash Persaud está a punto de convertirse en una segadora en el más allá, pero está decidida a volver a ver a su primer amor, Poppy Morgan. Lo único que las separa es la muerte.\n\nFaros de un coche.\n\nLo último que Ash oye es el crujido del cristal al romperse cuando el parabrisas la golpea y se rompe en un millón de pedazos como estrellas.\n\nPero lo logró, sigue aquí. ¿O no?\n\nEsta Nochevieja, Ash recibe una invitación del más allá que no puede rechazar: unirse a un clan de feroces segadoras que se llevan las almas de los muertos de la ciudad para esperar su destino.\n\nPero Ash no puede olvidar a su primer amor, Poppy, y hará lo que sea por volver a verla... aunque eso signifique que solo puedan estar juntos unos días más. Vivas o muertas...",
     "pages": 389,
-    "isbn": null,
+    "isbn": "9788408277941",
+    "wattpad": null,
+    "ship": [],
     "genres": [
       "Fantasía",
       "Fantasía Urbana",
-      "Romance"
+      "Romance",
+      "YA",
+      "Paranormal",
+      "Drama",
+      "Contemporánea"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
+    "subgenres": [
+      "Coming of Age",
+      "Coming Out",
+      "Autodescubrimiento",
+      "Sobrenatural",
+      "Familia"
+    ],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Estudiante"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy948jruwyj",
+        "nombre": "Ashana Persaud",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [],
+        "edad": 16
+      },
+      {
+        "id": "pmy948jru47o",
+        "nombre": "Poppy Morgan",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 16
+      }
+    ],
     "dinamicas": [],
-    "tropes": [],
+    "tropes": [
+      "Strangers to Lovers",
+      "Hurt/Comfort",
+      "Opposites Attract"
+    ],
+    "edad": [
+      "Young Adult (15–18)"
+    ],
+    "pais_cultura": [
+      "Reino Unido"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Reino Unido",
+        "region": "Inglaterra",
+        "ciudad": "Brighton",
+        "localidad": null,
+        "lugares": [
+          "Brighton Marina (lugar de la excursión escolar donde se conocen)",
+          "Estación de Brighton",
+          "Puente próximo a la estación donde se dan su primer beso",
+          "Toy and Model Museum",
+          "Tate Modern en Londres",
+          "Playa de Brighton",
+          "Acantilados de Saltdean",
+          "Cementerio",
+          "Cafetería habitual de las protagonistas",
+          "Casa familiar de Ashana",
+          "Casa de Poppy",
+          "Internado Roedean",
+          "Librería de Deborah",
+          "Lugar de espera de las almas",
+          "Barca de Caronte"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista con elementos sobrenaturales",
+    "entornos": [
+      "Instituto",
+      "Librería",
+      "Ciudad",
+      "Campo",
+      "Cafetería"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Reino Unido"
+    ],
     "ambientacion": [],
-    "spicy": 1,
+    "content_warnings": [
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Conflictos Familiares",
+      "Homofobia",
+      "Racismo",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Ideación Suicida",
+      "Suicidio / Intento de Suicidio",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 2,
+    "rapidez_romance": 4,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
-    "pais_origen": [
-      "Reino Unido"
-    ],
-    "spine_color": "#73146b",
-    "ubicaciones": null
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "spine_color": "#73146b"
   },
   {
     "id": "b_1778488899925_wc274",
@@ -49144,40 +49658,149 @@
     "authors": [
       "Tiana Warner"
     ],
-    "year": 2014,
+    "year": 2016,
     "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1744257937i/231235488.jpg",
     "synopsis": "En esta trepidante secuela de Caza de sirenas, Meela tiene una sola oportunidad para salvar a su isla… y al amor de su vida.\n\nDespués de perder a Lysi, Meela se embarca en una misión para liberar un arma ancestral capaz de derrotar al rey Adaro. Pero desatar ese poder podría destruirlo todo.\n\nMientras tanto, Lysi, prisionera del enemigo, debe arriesgarlo todo aliándose con rebeldes que podrían matarla por traición.\n\nCon la guerra acercándose y sus corazones divididos, Meela y Lysi deberán decidir: ¿el deber o el amor?\nGracias Shiznat por la contribución",
     "pages": 365,
     "isbn": null,
+    "wattpad": null,
+    "ship": [],
     "genres": [
       "Fantasía",
       "Fantasía Urbana",
-      "Romance"
+      "Romance",
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Juvenil",
+      "YA"
     ],
-    "subgenres": [],
+    "subgenres": [
+      "Mitología",
+      "Sobrenatural",
+      "Magia",
+      "Familia",
+      "Coming of Age",
+      "Autodescubrimiento",
+      "Coming Out"
+    ],
     "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
+    "characters": [
+      "Cazadora",
+      "Militar"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy94erls6hm",
+        "nombre": "Meela",
+        "profesiones": [
+          "Cazadora"
+        ],
+        "identidades": [],
+        "edad": 18
+      },
+      {
+        "id": "pmy94erls6ue",
+        "nombre": "Lysithea, conocida como Lysi",
+        "profesiones": [
+          "Militar"
+        ],
+        "identidades": [],
+        "edad": null
+      }
+    ],
+    "dinamicas": [
+      "Cazadora × Monstruo"
+    ],
+    "tropes": [
+      "Childhood Friends",
+      "Friends to Lovers",
+      "Forbidden Love",
+      "Love Triangle"
+    ],
+    "edad": [
+      "Young Adult (15–18)"
+    ],
+    "pais_cultura": [
+      "Mundo fantástico"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Mundo fantástico",
+        "region": "Eriana Kwai",
+        "ciudad": null,
+        "localidad": null,
+        "lugares": [
+          "Casa familiar de Meela",
+          "Bosque de Eriana Kwai",
+          "Base de Entrenamiento Seguro",
+          "Cabañas de entrenamiento",
+          "Escuela de Eriana Kwai",
+          "Playa Skaaw",
+          "Acantilados y costa de la isla",
+          "Antiguo barco Enticer",
+          "Muelles",
+          "Biblioteca",
+          "Patio de la escuela",
+          "Centro cultural",
+          "Mina",
+          "Cuevas submarinas",
+          "Base militar de la Ciudad sin Luna",
+          "Cañón submarino",
+          "Océano Pacífico",
+          "Reino de Adaro",
+          "Prisión de Lysi",
+          "Cripta de Eriana",
+          "Cueva donde descansa el Huésped",
+          "Playa donde se produce la batalla final"
+        ]
+      }
+    ],
+    "epoca": null,
+    "periodo": null,
+    "tipo_mundo": "Fantasía",
+    "entornos": [
+      "Ciudad",
+      "Campo",
+      "Isla",
+      "Viaje"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Canadá"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Abuso de Poder",
+      "Ansiedad / Ataques de Pánico",
+      "Conflictos Familiares",
+      "Guerra / Conflicto Armado",
+      "Maltrato Físico",
+      "Muerte",
+      "PTSD / Trauma",
+      "Secuestro / Cautiverio",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 1,
+    "rapidez_romance": 3,
     "formato": "Saga",
     "adaptacion": null,
     "sagaName": "Las sirenas de Eriana Kwai",
     "sagaNum": 2,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "Canadá"
-    ],
-    "spine_color": "#072d2e",
-    "ubicaciones": null
+    "spine_color": "#072d2e"
   },
   {
     "id": "b_1778532849175_op5nc",
@@ -50421,7 +51044,7 @@
   },
   {
     "id": "b_1778571242051_ut9m3",
-    "title": "12700 km",
+    "title": "12 700 km",
     "authors": [
       "Cris Ginsey"
     ],
@@ -50430,21 +51053,126 @@
     "synopsis": "Gina lleva dos años escribiendo relatos fanfiction online, con alto contenido erótico entre mujeres. Es la primera vez que recibe un comentario negativo en una de sus publicaciones, por lo que envía un mensaje en respuesta que da paso a una conversación no muy amigable que, a pesar de todo, despierta su curiosidad en torno a la tal \"A_Sìthiche\". El interés en descubrir nuevos detalles acerca de su crítica lectora termina convirtiéndose en la distracción perfecta para el mal momento que vive a nivel personal. A medida que pasan los días, la relación entre ambas crece en intensidad y Gina empieza a pelearse a diario con una importante pregunta: \"¿Es posible sentirte así por alguien a quien no has visto nunca?\".",
     "pages": 472,
     "isbn": "9788417829117",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama",
+      "New Adult"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Familia",
+      "Deporte"
+    ],
+    "identidades": [
+      "Lesbiana",
+      "Femme"
+    ],
+    "characters": [
+      "Estudiante",
+      "Deportista",
+      "Panadera"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy94ee69j60",
+        "nombre": "Gina Bowen",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [
+          "Lesbiana"
+        ],
+        "edad": 22
+      },
+      {
+        "id": "pmy94ee69eqk",
+        "nombre": "Amanda Simpson",
+        "profesiones": [
+          "Panadera"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 20
+      }
+    ],
+    "dinamicas": [
+      "Introvertida × Extrovertida"
+    ],
+    "tropes": [
+      "Strangers to Lovers",
+      "Opposites Attract",
+      "Lesbian Awakening",
+      "Friends with Benefits",
+      "Hurt/Comfort"
+    ],
+    "edad": [
+      "New Adult (18–24)"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "California",
+        "ciudad": "San Francisco",
+        "localidad": null,
+        "lugares": [
+          "Universidad de San Francisco y su campus",
+          "Instalaciones deportivas y pabellones donde Gina entrena y juega al voleibol",
+          "Piso compartido de Gina con Tom y Jerry",
+          "Casa familiar de Gina",
+          "Casa de Patrice",
+          "Parque cercano al campus",
+          "Residencia de Amanda en Melbourne",
+          "Panadería familiar de Amanda",
+          "Karaoke próximo al campus de Melbourne",
+          "Aeropuerto y aviones utilizados en los desplazamientos internacionales",
+          "Hoteles y alojamientos de Sídney y Melbourne",
+          "Casa de la familia de Richard en Nevada",
+          "Hostal donde se alojan Gina y Amanda",
+          "Valle del Fuego y sus senderos",
+          "Zonas de observación del paisaje y lugares donde el grupo realiza excursiones"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": "2014",
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Universidad",
+      "Ciudad",
+      "Viaje",
+      "Restaurante"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": null,
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Conflictos Familiares",
+      "Distanciamiento Familiar / Rechazo",
+      "Drogas / Consumo de Sustancias",
+      "Enfermedad Terminal",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Trauma Mental",
+      "Contenido Adulto (R18)",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 3,
     "formato": "Dúo",
     "adaptacion": null,
     "sagaName": "12 700 km",
     "sagaNum": 1,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -50455,12 +51183,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "spine_color": "#2c2a37",
-    "ubicaciones": null
+    "spine_color": "#2c2a37"
   },
   {
     "id": "b_1778571274307_vtvmt",
@@ -50951,23 +51681,147 @@
     "synopsis": "Marion Shaw creció en los suburbios, rodeada de carencias y anhelos. Su deseo de huir de la ciudad parece imposible, hasta que un extraño anuncio en el periódico cambia su destino: buscan una criada de sangre para servir en el norte, donde los nobles viven con lujo y se alimentan de la sangre de sus sirvientes.\n\nPoco después, Marion entra al servicio de la infame Casa del Hambre. Allí descubre un mundo decadente, dominado por la enigmática condesa Lisavet, quien pronto fija su atención en ella.\n\nMarion está decidida a complacerla, pero los oscuros secretos de la casa la arrastran a un peligroso juego. Si no aprende rápido las reglas, su nuevo hogar podría convertirse en su tumba.",
     "pages": 320,
     "isbn": "9788419413062",
+    "wattpad": null,
+    "ship": [],
     "genres": [
       "Fantasía",
       "Fantasía Urbana",
-      "Horror"
+      "Horror",
+      "Gótico",
+      "Paranormal",
+      "Romance",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
+    "subgenres": [
+      "Dark Romance",
+      "Sobrenatural",
+      "Crimen",
+      "Autodescubrimiento"
+    ],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Empleada doméstica",
+      "Realeza"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy94dvgb4la",
+        "nombre": "Marion Shaw",
+        "profesiones": [
+          "Empleada doméstica"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 20
+      },
+      {
+        "id": "pmy94dvgbiwr",
+        "nombre": "Lisavet Bathory",
+        "profesiones": [
+          "Realeza"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      }
+    ],
+    "dinamicas": [
+      "Boss × Employee",
+      "Vampira × Humana"
+    ],
+    "tropes": [
+      "Found Family",
+      "Rich / Poor Romance",
+      "Strangers to Lovers",
+      "Workplace Romance"
+    ],
+    "edad": [
+      "New Adult (18–24)"
+    ],
+    "pais_cultura": [
+      "Mundo fantástico"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Mundo fantástico",
+        "region": "Norte",
+        "ciudad": "Prane",
+        "localidad": null,
+        "lugares": [
+          "Casa de Marion",
+          "Casa señorial de la señora Gertrude",
+          "Corrales y mercados de carne",
+          "Calle Crooks",
+          "Barrio de Groveshire",
+          "Parque Magnolia",
+          "Estación del tren nocturno de Prane",
+          "Tren nocturno",
+          "Estación septentrional",
+          "Muelle y embarcadero",
+          "Marisma norteña",
+          "Costa y océano",
+          "Casa del Hambre",
+          "Aposentos privados de Lisavet",
+          "Habitaciones de las criadas de sangre",
+          "Salón de baile",
+          "Comedor principal y comedor privado",
+          "Salón de sangrado",
+          "Biblioteca",
+          "Invernadero y jardín",
+          "Establos",
+          "Páramos",
+          "Bosque y zonas de caza",
+          "Mausoleo",
+          "Manantiales de aguas rojas",
+          "Pasadizos secretos y galerías de servicio",
+          "Cámaras y cuevas subterráneas donde se ocultan los horrores de la Casa"
+        ]
+      }
+    ],
+    "epoca": "Victoriana",
+    "periodo": null,
+    "tipo_mundo": "Fantasía",
+    "entornos": [
+      "Ciudad",
+      "Campo",
+      "Viaje"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Abuso de Poder",
+      "Abuso Emocional / Gaslighting",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Clasismo",
+      "Conflictos Familiares",
+      "Contenido Adulto (R18)",
+      "Drogas / Consumo de Sustancias",
+      "Enfermedad Terminal",
+      "Maltrato Físico",
+      "Maltrato / Muerte de Animal",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Manipulación Psicológica",
+      "Relación Tóxica",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 3,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -50978,15 +51832,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "Estados Unidos"
-    ],
-    "spine_color": "#4e2e15",
-    "ubicaciones": null
+    "spine_color": "#4e2e15"
   },
   {
     "id": "b_1778571477666_lein3",
@@ -172455,7 +173308,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#933030"
   },
   {
     "id": "b_1796677920815_kpg7b",
@@ -172568,7 +173422,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#6f514b"
   },
   {
     "id": "b_1796677995515_kbjsx",
@@ -172712,7 +173567,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#351913"
   },
   {
     "id": "b_1796678199131_ka0n0",
@@ -172921,7 +173777,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#d7c7b4"
   },
   {
     "id": "b_1796678405268_jirw3",
@@ -173078,7 +173935,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#132f4e"
   },
   {
     "id": "b_1796678508691_2n3wi",
@@ -173198,7 +174056,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#4d172d"
   },
   {
     "id": "b_1796678625741_2yotz",
@@ -173365,7 +174224,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#0c0a08"
   },
   {
     "id": "b_1796679038975_7142b",
@@ -173524,7 +174384,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#31182b"
   },
   {
     "id": "b_1796679249973_2uwia",
@@ -173675,7 +174536,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#c9b8a8"
   },
   {
     "id": "b_1796680107372_40m5i",
@@ -173845,7 +174707,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#a6cde8"
   },
   {
     "id": "b_1796680233916_1hufv",
@@ -173972,7 +174835,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#f4eda4"
   },
   {
     "id": "b_1796730769710_xxcro",
@@ -174220,7 +175084,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#fdf698"
   },
   {
     "id": "b_1796730964612_bxcnx",
@@ -174423,7 +175288,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#fb3116"
   },
   {
     "id": "b_1796731257088_bt5ft",
@@ -174628,7 +175494,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#b0679a"
   },
   {
     "id": "b_1796731559855_71asm",
@@ -174800,7 +175667,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#fcfbb5"
   },
   {
     "id": "b_1796731713976_s4az8",
@@ -174921,7 +175789,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#fdf49c"
   },
   {
     "id": "b_1796732308077_ytnej",
@@ -175052,7 +175921,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#afb0b0"
   },
   {
     "id": "b_1796732529505_70t45",
@@ -175216,7 +176086,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#edeeeb"
   },
   {
     "id": "b_1796735971949_grix7",
@@ -175369,7 +176240,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#dda319"
   },
   {
     "id": "b_1796736321555_peiec",
@@ -175541,7 +176413,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#93978d"
   },
   {
     "id": "b_1796736415414_427ha",
@@ -175702,7 +176575,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#95054d"
   },
   {
     "id": "b_1796736565593_qp22x",
@@ -175896,7 +176770,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#18241b"
   },
   {
     "id": "b_1796736649235_brnzo",
@@ -176002,7 +176877,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#064823"
   },
   {
     "id": "b_1796927136374_k8lbd",
@@ -176152,7 +177028,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#090804"
   },
   {
     "id": "b_1796927401961_akljn",
@@ -176278,7 +177155,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#382f27"
   },
   {
     "id": "b_1796927792382_syy8e",
@@ -176419,7 +177297,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#1f1b18"
   },
   {
     "id": "b_1796927881215_h2rdr",
@@ -176527,7 +177406,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#4e372e"
   },
   {
     "id": "b_1796927968273_bhnug",
@@ -176642,7 +177522,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#ebeded"
   },
   {
     "id": "b_1796928033152_uj3bo",
@@ -176779,7 +177660,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#2e3133"
   },
   {
     "id": "b_1796928093745_i5x56",
@@ -176916,7 +177798,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#e7504d"
   },
   {
     "id": "b_1796928158599_z3438",
@@ -177070,7 +177953,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#f2f1ee"
   },
   {
     "id": "b_1796928240906_43ltx",
@@ -177245,7 +178129,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#f6f7ef"
   },
   {
     "id": "b_1796928443863_3fu2i",
@@ -177395,7 +178280,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#93b2ac"
   },
   {
     "id": "b_1796928532336_ni6pi",
@@ -177504,7 +178390,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#071417"
   },
   {
     "id": "b_1796928721780_azhnl",
@@ -177627,7 +178514,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#5d65b7"
   },
   {
     "id": "b_1796928823042_wn31l",
@@ -177767,7 +178655,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#ccb3b2"
   },
   {
     "id": "b_1796928975549_s2ru0",
@@ -177915,7 +178804,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#082a55"
   },
   {
     "id": "b_1796929093597_vn75z",
@@ -178073,7 +178963,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#b0aead"
   },
   {
     "id": "b_1796929196192_s0u4c",
@@ -178210,7 +179101,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#0d0b10"
   },
   {
     "id": "b_1796929272818_ght2o",
@@ -178330,7 +179222,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#292828"
   },
   {
     "id": "b_1796929326425_58udo",
@@ -178469,7 +179362,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#2d2d2d"
   },
   {
     "id": "b_1796929776862_au3r9",
@@ -178624,7 +179518,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#f9f9f9"
   },
   {
     "id": "b_1797175146450_qnphg",
@@ -178772,7 +179667,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#4974ae"
   },
   {
     "id": "b_1797175239802_6t1fi",
@@ -178919,7 +179815,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#e7ad90"
   },
   {
     "id": "b_1793448424095_2grd9",
@@ -179312,7 +180209,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#2f74b3"
   },
   {
     "id": "b_1797284486228_8oa3u",
@@ -179414,7 +180312,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#090a0a"
   },
   {
     "id": "b_1797284684853_reb61",
@@ -179524,7 +180423,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#8e0213"
   },
   {
     "id": "b_1797284795165_wguii",
@@ -179612,7 +180512,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#6a7774"
   },
   {
     "id": "b_1797340038071_gbwep",
@@ -179729,7 +180630,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#ecedf1"
   },
   {
     "id": "b_1797340102842_e0tig",
@@ -179831,7 +180733,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#f3032e"
   },
   {
     "id": "b_1797340694807_wer37",
@@ -179967,7 +180870,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#30302f"
   },
   {
     "id": "b_1797340735225_3axmn",
@@ -180097,7 +181001,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#fdecdd"
   },
   {
     "id": "b_1797340802656_ue5wi",
@@ -180225,7 +181130,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#751c26"
   },
   {
     "id": "b_1797341031596_fabev",
@@ -180357,7 +181263,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#32b646"
   },
   {
     "id": "b_1797341155798_rosc1",
@@ -180535,7 +181442,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#314bae"
   },
   {
     "id": "b_1797341231754_hlher",
@@ -180645,7 +181553,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#ce9270"
   },
   {
     "id": "b_1793631184822_podjn",
@@ -182217,7 +183126,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#ccd3f0"
   },
   {
     "id": "b_1795799250571_hz769",
@@ -182661,7 +183571,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#a5cdc8"
   },
   {
     "id": "b_1797534806530_4cz1w",
@@ -182734,7 +183645,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#514e50"
   },
   {
     "id": "b_1797538447515_n9wb7",
@@ -182888,7 +183800,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#37282c"
   },
   {
     "id": "b_1797538840735_lpchx",
@@ -183060,7 +183973,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#151216"
   },
   {
     "id": "b_1797539067375_idgdd",
@@ -183376,7 +184290,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#e6dbca"
   },
   {
     "id": "b_1797539149159_ot4wo",
@@ -183564,7 +184479,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#f8f6f3"
   },
   {
     "id": "b_1797539298440_c64gg",
@@ -183716,7 +184632,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#251919"
   },
   {
     "id": "b_1797539345593_7qkpy",
@@ -183899,7 +184816,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#f6f8f8"
   },
   {
     "id": "b_1797539425835_6zi3t",
@@ -184084,7 +185002,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#0c74b8"
   },
   {
     "id": "b_1797539478483_ashrl",
@@ -184227,7 +185146,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#2897a5"
   },
   {
     "id": "b_1797539620526_kwtr5",
@@ -184378,7 +185298,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#0c0507"
   },
   {
     "id": "b_1797539686438_j0rpf",
@@ -184453,7 +185374,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#f8f8f8"
   },
   {
     "id": "b_1797539737964_5z54e",
@@ -184618,7 +185540,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#050e0c"
   },
   {
     "id": "b_1797539884274_eyh8c",
@@ -184689,7 +185612,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#1b7673"
   },
   {
     "id": "b_1797539966981_rrlz5",
@@ -184772,7 +185696,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#efefec"
   },
   {
     "id": "b_1797540026492_ab0y4",
@@ -184844,7 +185769,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#d6b671"
   },
   {
     "id": "b_1797540062338_huqee",
@@ -184911,7 +185837,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#f52c1d"
   },
   {
     "id": "b_1797540113814_9qhch",
@@ -184964,7 +185891,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#e5d9c9"
   },
   {
     "id": "b_1797540207030_u5dud",
@@ -185123,7 +186051,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#cdd3d7"
   },
   {
     "id": "b_1797540278518_yo8gt",
@@ -185293,7 +186222,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#ced5f9"
   },
   {
     "id": "b_1797540421892_zg22a",
@@ -185468,7 +186398,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#50342e"
   },
   {
     "id": "b_1797540882384_l22px",
@@ -185618,7 +186549,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#9391b1"
   },
   {
     "id": "b_1797541088520_sfkva",
@@ -185774,7 +186706,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#16110d"
   },
   {
     "id": "b_1797541168198_iyk4x",
@@ -185957,7 +186890,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#1c1912"
   },
   {
     "id": "b_1797541248110_kas09",
@@ -186192,7 +187126,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#a64d4d"
   },
   {
     "id": "b_1797541291899_kzw32",
@@ -186361,7 +187296,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#ebd8ce"
   },
   {
     "id": "b_1797541484154_0ueg1",
@@ -186505,7 +187441,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#ceb6af"
   },
   {
     "id": "b_1797542897580_aalkp",
@@ -186660,7 +187597,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#e9d7cc"
   },
   {
     "id": "b_1797542956579_7ww5r",
@@ -186793,7 +187731,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#f7d7d3"
   },
   {
     "id": "b_1797543005866_01wf2",
@@ -186956,7 +187895,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#af906f"
   },
   {
     "id": "b_1793792680910_fvfmn",
@@ -187222,7 +188162,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#937052"
   },
   {
     "id": "b_1797580750797_ylqvf",
@@ -187324,7 +188265,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#534f4e"
   },
   {
     "id": "b_1797580944515_csp30",
@@ -187469,7 +188411,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#372c4f"
   },
   {
     "id": "b_1797581042188_1qf04",
@@ -187556,7 +188499,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#d6d3cd"
   },
   {
     "id": "b_1797635010585_luwub",
@@ -187873,7 +188817,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#726d52"
   },
   {
     "id": "b_1797702078327_fowor",
@@ -188036,7 +188981,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#4c524b"
   },
   {
     "id": "b_1797702079327_eot5b",
@@ -188190,7 +189136,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#fcfcfc"
   },
   {
     "id": "b_1797702080327_wdyrr",
@@ -188374,7 +189321,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#111316"
   },
   {
     "id": "b_1797702081327_aysm3",
@@ -188577,7 +189525,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#4b332d"
   },
   {
     "id": "b_1797702082327_hkf0q",
@@ -188747,7 +189696,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#d1aa74"
   },
   {
     "id": "b_1797702462870_44e18",
@@ -188913,7 +189863,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#ced0d3"
   },
   {
     "id": "b_1797703334670_r37cj",
@@ -189128,7 +190079,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#6c4634"
   },
   {
     "id": "b_1797703335670_lmhdm",
@@ -189278,7 +190230,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#917568"
   },
   {
     "id": "b_1797703337670_0agg0",
@@ -189441,7 +190394,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#eeafb1"
   },
   {
     "id": "b_1797762672244_4a4iv",
@@ -189556,7 +190510,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#d19271"
   },
   {
     "id": "b_1797762730377_j1hg6",
@@ -189780,7 +190735,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#efb28c"
   },
   {
     "id": "b_1797762814588_xos7x",
@@ -189922,7 +190878,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#351713"
   },
   {
     "id": "b_1793555189875_0t0os",
@@ -190742,7 +191699,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#08546e"
   },
   {
     "id": "b_1797172749400_fi193",
@@ -190880,7 +191838,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#f2f2f2"
   },
   {
     "id": "b_1797172827738_viomx",
@@ -191033,7 +191992,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#f0edef"
   },
   {
     "id": "b_1797172939616_4phsx",
@@ -191160,7 +192120,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#781b23"
   },
   {
     "id": "b_1797173113849_amc8n",
@@ -191263,7 +192224,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#39709b"
   },
   {
     "id": "b_1797173211492_d13np",
@@ -191425,7 +192387,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#eedbc8"
   },
   {
     "id": "b_1797173943272_9becu",
@@ -191579,7 +192542,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#2e2c2b"
   },
   {
     "id": "b_1797175049249_p9uqq",
@@ -191688,7 +192652,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#2f4d45"
   },
   {
     "id": "b_1798316458074_upb89",
@@ -191820,7 +192785,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#a93974"
   },
   {
     "id": "b_1798316535378_yhnv4",
@@ -191976,7 +192942,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#2b2728"
   },
   {
     "id": "b_1798316577917_7up5o",
@@ -192146,7 +193113,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#2b2b2b"
   },
   {
     "id": "b_1798316614005_u6tnb",
@@ -192309,7 +193277,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#2e2c2c"
   },
   {
     "id": "b_1798363304009_lx7ih",
@@ -192404,7 +193373,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#edd7d1"
   },
   {
     "id": "b_1798363415749_mo08m",
@@ -192537,7 +193507,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#506696"
   },
   {
     "id": "b_1798363969479_cqv14",
@@ -192644,7 +193615,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#717290"
   },
   {
     "id": "b_1798364016913_274wa",
@@ -192775,7 +193747,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#f9ebcf"
   },
   {
     "id": "b_1792053659651_exg67",
@@ -193102,7 +194075,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#48332d"
   },
   {
     "id": "b_1798571230533_gbr22",
@@ -193248,7 +194222,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#131131"
   },
   {
     "id": "b_1798571348600_9i6eg",
@@ -193414,7 +194389,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#1e1e42"
   },
   {
     "id": "b_1798571440879_qcptx",
@@ -193574,7 +194550,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#f2cfae"
   },
   {
     "id": "b_1798571487396_28tes",
@@ -193721,7 +194698,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#b0cbe5"
   },
   {
     "id": "b_1798571543231_d1o69",
@@ -193890,7 +194868,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#73999c"
   },
   {
     "id": "b_1798571595296_cwn63",
@@ -194038,7 +195017,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#4ea886"
   },
   {
     "id": "b_1798571635126_93gsy",
@@ -194202,7 +195182,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#9d77cb"
   },
   {
     "id": "b_1798571682473_7uuv3",
@@ -194360,7 +195341,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#174c89"
   },
   {
     "id": "b_1798571702968_a7qkt",
@@ -194497,7 +195479,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#060302"
   },
   {
     "id": "b_1798571757421_bxppj",
@@ -194639,7 +195622,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#0a0102"
   },
   {
     "id": "b_1798571774752_havex",
@@ -194780,7 +195764,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#0a0205"
   },
   {
     "id": "b_1798571794381_9vian",
@@ -194931,7 +195916,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#070305"
   },
   {
     "id": "b_1798571805124_tkacg",
@@ -195088,7 +196074,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#040710"
   },
   {
     "id": "b_1798571814824_zxk7w",
@@ -195212,7 +196199,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#1b1648"
   },
   {
     "id": "b_1798571832277_ielaa",
@@ -195331,7 +196319,8 @@
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
-    "my_rec_categories": []
+    "my_rec_categories": [],
+    "spine_color": "#1c1917"
   },
   {
     "id": "b_1798571858387_zsngp",
@@ -195465,6 +196454,165 @@
     "adaptacion": null,
     "sagaName": "Midnight Hunters",
     "sagaNum": 9,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "spine_color": "#090606"
+  },
+  {
+    "id": "b_1798574327561_ih5ng",
+    "title": "HONORÉ",
+    "authors": [
+      "Lorcana"
+    ],
+    "year": 2026,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1788519332i/258357777.jpg",
+    "synopsis": "Simone Honoré pasó un año en prisión por asesinar a su marido. Solo hay un ella no lo mató.\n\nLas pistas de Black Phantom podrían revelar quién lo hizo. Para seguirlas tendrá que confiar en Addison Groves, una hacker brillante.\n\nConfiar en ella será difícil. Ignorar lo que provoca, todavía más.\n\nJuntas destapan crímenes y secretos que alguien busca borrar.\n\nHONORÉ es un thriller lésbico de suspense con investigación criminal, romance sáfico al estilo enemies to lovers, erotismo adulto y BDSM consensuado.\n\nAlgunas verdades pueden devolverte la libertad. O destruir todo lo que te queda.\n\nSi crees que la verdad siempre libera, esta historia tiene algo que contarte.",
+    "pages": 359,
+    "isbn": null,
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Acción",
+      "Thriller",
+      "Misterio",
+      "Drama",
+      "Contemporánea"
+    ],
+    "subgenres": [
+      "Crimen",
+      "Familia",
+      "Erótica",
+      "Feminismo"
+    ],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Hacker",
+      "Contable / Financiera",
+      "Ejecutiva / Directiva",
+      "Ingeniera / Informática"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy94pjjccde",
+        "nombre": "Simone Honoré",
+        "profesiones": [
+          "Ejecutiva / Directiva"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmy94pjjddna",
+        "nombre": "Addison Groves",
+        "profesiones": [
+          "Ingeniera / Informática",
+          "Hacker"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Dominante × Sumisa",
+      "Switch × Switch"
+    ],
+    "tropes": [
+      "Workplace Romance",
+      "Opposites Attract",
+      "Strangers to Lovers",
+      "Only One Bed",
+      "Friends to Lovers",
+      "Slow Burn"
+    ],
+    "edad": [],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Luisiana",
+        "ciudad": "Nueva Orleans",
+        "localidad": null,
+        "lugares": [
+          "Comisaría de Nueva Orleans",
+          "Instalaciones de BG",
+          "Bondage Club",
+          "Mansión de los Honoré",
+          "Instalaciones y propiedades vinculadas a SOMET\\&ME",
+          "Barcos y puertos"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": "2018",
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Oficina",
+      "Empresa",
+      "Ciudad",
+      "Cafetería",
+      "Mundo criminal",
+      "Viaje"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": null,
+    "ambientacion": [],
+    "content_warnings": [
+      "Abandono",
+      "Abuso de Poder",
+      "Abuso Emocional / Gaslighting",
+      "Abuso Sexual",
+      "Acoso / Hostigamiento",
+      "Acoso Sexual",
+      "Alcohol",
+      "Conflictos Familiares",
+      "Consentimiento Dudoso (Dub-Con)",
+      "Contenido Adulto (R18)",
+      "Crímenes de Odio",
+      "Drogado sin Consentimiento",
+      "Drogas / Consumo de Sustancias",
+      "Esclavitud Sexual",
+      "Guerra / Conflicto Armado",
+      "Homofobia",
+      "Lesbofobia",
+      "Manipulación Psicológica",
+      "Matrimonio Forzado",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Misoginia",
+      "Racismo",
+      "Secuestro / Cautiverio",
+      "Sin Consentimiento (Non-Con)",
+      "Stalking",
+      "Violación",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 4,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "SOMET&ME",
+    "sagaNum": 1,
     "source": "radar",
     "traduccion": null,
     "editions": [],
