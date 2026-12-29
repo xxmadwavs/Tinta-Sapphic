@@ -10,7 +10,7 @@
    - NO toca nada más: Supabase, autenticación, Google Fonts, CDN, admin.html,
      peticiones POST/Range... pasan directas a la red sin pasar por la caché.
    - Nunca borra datos del usuario: solo gestiona sus propias cachés (prefijo del scope). */
-const VERSION = '1.2.8';
+const VERSION = '1.2.9';
 
 const SCOPE  = self.registration.scope;       // p. ej. https://xxmadwavs.github.io/Tinta-Sapphic-La-Estanteria/
 const PREFIX = 'ts::' + SCOPE + '::';         // distinto en cada despliegue
@@ -20,7 +20,7 @@ const INDEX_PATH = 'index.html';
 const INDEX_URL  = new URL(INDEX_PATH, SCOPE).href;
 
 const CSS_PATH = 'estilos.css';
-const CSS_URL  = CSS_PATH + '?v=7';           // mismo ?v= que en el <link> de index.html
+const CSS_URL  = CSS_PATH + '?v=8';           // mismo ?v= que en el <link> de index.html
 
 const REQUIRED = [INDEX_PATH, CSS_URL];       // si falla, la instalación se reintenta
 const SHELL    = ['../manifest.webmanifest', '../icons/icon-192.png']; // best-effort
@@ -31,6 +31,19 @@ const STATIC_FILES    = [];
 
 const NET_TIMEOUT_MS = 5000;                  // red lenta: si hay copia guardada, se usa tras este tiempo
 const MAX_ASSETS     = 40;                    // tope de imágenes de assets/ guardadas en ejecución
+
+/* ── Lo comprobado hace menos de 10 minutos se sirve al momento, sin volver a preguntar a la red.
+   Al refrescar la página se comprueba todo otra vez, y los admins reciben siempre lo último. ── */
+const FRESCO = 6e5, VISTO = CACHE + ':visto', visto = new Map();
+const selloDe = req => 'https://visto.local/?u=' + encodeURIComponent(req.mode === 'navigate' ? new URL(req.url).pathname : req.url);
+async function apunta(req) { const k = selloDe(req), t = Date.now(); visto.set(k, t); await (await caches.open(VISTO)).put(k, new Response(String(t))); }
+async function reciente(req) {
+  if (/admin/.test(req.referrer)) return false;
+  if (req.mode === 'navigate' && (req.cache === 'no-cache' || req.cache === 'reload')) { visto.clear(); await caches.delete(VISTO); return false; }
+  const k = selloDe(req); let t = visto.get(k);
+  if (!t) { const r = await (await caches.open(VISTO)).match(k); t = r ? +await r.text() : 0; }
+  return Date.now() - t < FRESCO;
+}
 
 /* ───────────── ciclo de vida ───────────── */
 self.addEventListener('install', event => {
@@ -88,9 +101,10 @@ async function networkFirst(event, path) {
   const key = new URL(path, SCOPE).href;
   const cache = await caches.open(CACHE);
   const cached = await cache.match(key, { ignoreSearch: true });
+  if (await reciente(event.request) && cached) return cached;
 
   const net = fetch(key, { cache: 'no-cache' }).then(res => {
-    if (isCacheable(res)) keepAlive(event, cache.put(key, res.clone()));
+    if (isCacheable(res)) keepAlive(event, cache.put(key, res.clone()).then(() => apunta(event.request)));
     return res;
   });
   net.catch(() => {});                        // evita rechazos sin gestionar si perdemos la carrera

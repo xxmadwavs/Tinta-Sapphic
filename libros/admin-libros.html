@@ -3375,12 +3375,22 @@ function onCoverUrlInput(url){
   previewCover(url);
 }
 
+/* La portada subida se guarda dentro de books_data.json: se reduce a 420 px de ancho para que la web no tarde en cargar */
+async function encogePortada(url){
+  try{
+    const i=new Image(); i.src=url; await i.decode();
+    const w=Math.min(420,i.naturalWidth), c=document.createElement('canvas'); c.width=w; c.height=Math.round(i.naturalHeight*w/i.naturalWidth);
+    const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(i,0,0,c.width,c.height);
+    const r=c.toDataURL('image/webp',.8); return r.length<url.length?r:url;
+  }catch(e){ return url; }
+}
+
 function onCoverFileChange(input){
   const file=input.files[0];
   if(!file) return;
   const reader=new FileReader();
-  reader.onload=function(e){
-    const dataUrl=e.target.result;
+  reader.onload=async function(e){
+    const dataUrl=await encogePortada(e.target.result);
     // Store base64 in the URL field so it gets saved normally
     document.getElementById('fCover').value=dataUrl;
     const img=document.getElementById('coverPreview');
