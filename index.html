@@ -19,7 +19,7 @@
 <script>/* el tema se pone antes de pintar, para que no parpadee */
 try{ if(localStorage.getItem('ts_tema')==='oscuro') document.documentElement.classList.add('noche'); }catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="estilos.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -84,7 +84,7 @@ try{ if(localStorage.getItem('ts_tema')==='oscuro') document.documentElement.cla
 /* ══ TINTA SAPPHIC · INICIO COMÚN ══
    Lee los catálogos y las sesiones de las dos webs, que siguen funcionando por separado.
    Esta página NO escribe nada en ningún Supabase: solo consulta. */
-const LIB='https://xxmadwavs.github.io/Tinta-Sapphic-La-Estanteria/';   // web de libros
+const LIB='https://xxmadwavs.github.io/Tinta-Sapphic-La-Estanter-a-2.0/';   // web de libros
 const GLP='https://xxmadwavs.github.io/TINTA-SAPPHIC-GL-PANELS-2.0/';   // web de historias gráficas
 const SB_LIB=['https://fteitflirsmabcasmwij.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ0ZWl0ZmxpcnNtYWJjYXNtd2lqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxMjM3MzIsImV4cCI6MjA5MjY5OTczMn0.n46OnfB74J8DN_dcDgTc-UmhZYO5SnKUQ69Gz90ybbA'];
 const SB_GLP=['https://zspzauuebkmrxqwzxuut.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpzcHphdXVlYmttcnhxd3p4dXV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5MTQyMTcsImV4cCI6MjA5MzQ5MDIxN30.bJpUwhZs2Z9-h8pzT1ZmzjOG4ldXRHR8i8n_mK8ZcWM'];

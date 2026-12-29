@@ -8,7 +8,7 @@
 const VERSION = '1';
 const RAIZ = new URL('./', self.location).href, RUTA = new URL(RAIZ).pathname;
 const PREFIJO = 'tsi:' + RUTA + ':', CACHE = PREFIJO + VERSION;
-const CATALOGOS = ['/Tinta-Sapphic-La-Estanteria/books_data.json', '/TINTA-SAPPHIC-GL-PANELS-2.0/manga_data.json'];
+const CATALOGOS = ['/Tinta-Sapphic-La-Estanter-a-2.0/books_data.json', '/TINTA-SAPPHIC-GL-PANELS-2.0/manga_data.json'];
 const FIJOS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
