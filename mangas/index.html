@@ -5,8 +5,10 @@
 <script>/* modo claro u oscuro y parte de la web, antes de pintar */
 (function(h){ h.classList.add('en-mangas'); try{ if(localStorage.getItem('ts_tema')==='oscuro') h.classList.add('noche'); }catch(e){}
 if((!location.search||location.search==='?view=home')&&(!location.hash||location.hash==='#')) location.replace('../'); // solo hay un Inicio
+// «todo el catálogo» lleva siempre su dirección: sin ella, al refrescar se iría al Inicio
+else if(location.hash!=='#siguiente') ['pushState','replaceState'].forEach(function(k){ var f=history[k]; history[k]=function(a,b,u){ if(u!=null){ var x=new URL(u,location.href); if(x.pathname===location.pathname&&!x.search&&!x.hash) u='?sec=all'; } return f.call(history,a,b,u); }; });
 h.classList.add('monta'); setTimeout(function(){ h.classList.remove('monta'); },5000); // hasta que está puesta la cabecera, para que no se vea la página a medio montar
-if(/^#libro\/./.test(location.hash)||/[?&](manga|view|myshelf|panel)=/.test(location.search)) h.classList.add('abre'); // mientras se abre, no se ve el catálogo de detrás
+if(/^#libro\/./.test(location.hash)||/[?&](manga|view|myshelf|panel|tab|ir)=|sec=ink_club/.test(location.search)) h.classList.add('abre'); // mientras se abre, no se ve el catálogo de detrás
 if(location.hash==='#siguiente'){ h.classList.add('elige'); try{ sessionStorage.setItem('ts_active_tab','home'); }catch(e){} }
 })(document.documentElement);</script>
 
@@ -5413,7 +5415,7 @@ a:is(.home-journey-book,.home-cover-btn,.home-new-item,.tt-item){color:inherit;t
 .home-rate-msg{font-size:.78rem;color:var(--gl-text-muted)}.home-rate-msg:empty{display:none}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../comun.css?v=7">
+<link rel="stylesheet" href="../comun.css?v=9">
 </head>
 <body>
 <div id="tsCarga" role="status"><div><span></span><p>Abriendo…</p></div></div>
@@ -5712,7 +5714,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
       <span class="snl">Terminados</span><span class="shelf-nav-count" id="snc-read">0</span>
     </button>
     </div>
-    <button class="shelf-back-btn" onclick="closeShelf()">← Volver al catálogo</button>
+    <button class="shelf-back-btn" onclick="closeShelf()">← Volver</button>
   </aside>
   <div class="shelf-main">
     <div class="shelf-main-head">
@@ -7587,7 +7589,7 @@ function renderShelfView() {
 }
 
 const DATA = 'manga_data.json';
-const PORTADAS_EN = '/TINTA-SAPPHIC-GL-PANELS/';
+const PORTADAS_EN = 'https://xxmadwavs.github.io/TINTA-SAPPHIC-GL-PANELS/';
 
 const SECTION_ORDER = ['Manhwa','Manga','Manhua','Webtoon','Sin Clasificación','Cómic','Novela Gráfica'];
 
@@ -8154,7 +8156,7 @@ async function init() {
     const [dataResp] = await _catalogPublicPromise;
     allData = await dataResp.json();
     // Las portadas se suben una sola vez, a la web oficial; la 2.0 las toma de ahí.
-    if (location.hostname.endsWith('.github.io') && !location.pathname.startsWith(PORTADAS_EN))
+    if (location.protocol === 'https:') // en cualquier dirección que tenga la web
       allData.forEach(e => { if (/^portadas\//.test(e.imagen || '')) e.imagen = PORTADAS_EN + e.imagen; });
     normalizeAllTags();
   } catch(e) {
@@ -11516,6 +11518,6 @@ document.addEventListener('keydown', function(e) {
   });
 })();
 </script>
-<script src="../comun.js?v=7"></script>
+<script src="../comun.js?v=9"></script>
 </body>
 </html>
