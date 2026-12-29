@@ -5,7 +5,7 @@
    Todo lo demás (Supabase, portadas, admins y las páginas de las otras dos webs) va directo a la red.
    Sube VERSION solo si cambias este archivo. */
 'use strict';
-const VERSION = '4';
+const VERSION = '5';
 const RAIZ = new URL('./', self.location).href, RUTA = new URL(RAIZ).pathname;
 const PREFIJO = 'tsi:' + RUTA + ':', CACHE = PREFIJO + VERSION;
 const CATALOGOS = [RUTA + 'libros/books_data.json', RUTA + 'mangas/manga_data.json'];

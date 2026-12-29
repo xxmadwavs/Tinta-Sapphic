@@ -49,9 +49,8 @@
 .en-mangas .card:not(.card-skel)>:is(.card-cover,.card-gen){position:relative;inset:auto;width:100%;height:auto;aspect-ratio:2/3;border-radius:5px;overflow:hidden}
 .en-mangas .card-overlay{display:none}
 .en-mangas .card:not(.card-skel) .card-info{position:static;transform:none;padding:9px 0 0!important}
-.en-mangas .card .card-title{color:var(--t);font:600 14px/1.3 var(--ui);text-shadow:none;margin-bottom:6px}
+.en-mangas .card .card-title{color:var(--t);font:600 14px/1.3 var(--ui);text-shadow:none;margin:0}
 .en-mangas .card:hover .card-title{color:var(--a)}
-.en-mangas .card .ctag{border:1px solid var(--b);background:var(--s2);color:var(--m);font-size:12px;text-shadow:none}
 .en-mangas .card>:is(.card-avg,.card-spicy){bottom:auto;top:calc(150cqw - 32px)}
 .en-mangas .card :is(.card-estado,.adult-chip,.card-avg,.card-spicy){background:rgba(17,17,24,.86);border-color:rgba(245,240,232,.22);color:#f5f0e8;text-shadow:none}
 .en-mangas .card .adult-chip{background:#c2186f;color:#fff}
@@ -77,3 +76,35 @@
 .en-mangas :is(.ink-fila,.ink-filas,.ink-tabs){min-width:0;max-width:100%}
 .en-mangas .ink-grid{gap:22px 16px}
 .en-mangas .adult-btn #adultLbl{display:inline!important}
+.en-mangas .card-sub{margin-top:3px;color:var(--m);font-size:13px;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.en-mangas .card .card-shelf-badge{margin:7px 0 0;color:var(--t)}
+/* estados: verde, granate, ocre y rojo que se lean bien en claro y en oscuro */
+.en-mangas body{--st-fin:#1F6B4A;--st-cont:var(--a);--st-hiatus:#79551F;--st-cancel:#A12E43;--cmp-adapt:#625078;--cr-erotica:#A12E5B}
+.en-mangas.noche body{--st-fin:#8fd5a9;--st-hiatus:#f2c879;--st-cancel:#ff9baa;--cmp-adapt:#c4aee8;--cr-erotica:#ff7dbd}
+.en-mangas .fp :is(.mb-fin,.mb-cont,.mb-hiatus,.mb-cancel){color:var(--bd-c)!important;font-weight:600}
+.en-mangas .pwa-bar button{color:inherit}.en-mangas .pwa-bar button:first-of-type{color:var(--on)!important}
+/* encabezado del catálogo: título y número, sin raya ni mayúsculas */
+.en-mangas .explore-head{align-items:flex-end;margin-bottom:22px}
+.en-mangas .explore-head .section-title-wrap{padding:0;border:0!important}
+.en-mangas .explore-head .section-title{font-size:clamp(32px,3.4vw,44px);line-height:1.1}
+.en-mangas .explore-head .section-meta{margin-top:4px;color:var(--m);font:400 15px/1.5 var(--ui);letter-spacing:0;text-transform:none}
+.en-mangas .explore-head .explore-cat-chip{padding:0;border:0;background:none;color:var(--a);font:600 14px/44px var(--ui);text-decoration:underline;text-underline-offset:3px}
+.en-mangas #filterCount{display:none}
+.en-mangas .filter-strip .adult-btn{margin-left:auto}
+/* mientras carga */
+.monta body>:not(#tsCab):not(#tsCarga){visibility:hidden!important}
+.monta body::after{content:''!important;display:block!important;position:fixed;inset:0 0 auto;height:63px;z-index:16;background:var(--s)!important;border-bottom:1px solid var(--b)}
+#tsCarga{display:none}
+.abre body>:not(#tsCab):not(#tsCarga){visibility:hidden!important}
+.abre body{overflow:hidden}
+.abre #tsCarga{display:grid;place-items:center;position:fixed;inset:0;z-index:15;padding:70px 20px;background:var(--bg);color:var(--t);text-align:center}
+#tsCarga>div{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:420px}
+#tsCarga img{width:170px;aspect-ratio:2/3;object-fit:cover;border-radius:5px;background:var(--s2)}
+#tsCarga strong{font:var(--w) 30px/1.1 var(--f)}#tsCarga p{margin:0;color:var(--m);font:400 15px var(--ui)}
+#tsCarga span{width:34px;height:34px;border:3px solid var(--s2);border-top-color:var(--a);border-radius:50%;animation:tsGira .8s linear infinite}
+@keyframes tsGira{to{transform:rotate(1turn)}}
+.ts-esq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(168px,44%),1fr));gap:24px 20px}
+.ts-esq i{aspect-ratio:2/3;border-radius:5px;background:var(--s2);animation:tsLate 1.4s ease-in-out infinite alternate}
+@keyframes tsLate{to{opacity:.45}}
+.en-libros body:has(.ts-esq) .filter-shell{pointer-events:none}
+@media (prefers-reduced-motion:reduce){#tsCarga span,.ts-esq i{animation:none}}

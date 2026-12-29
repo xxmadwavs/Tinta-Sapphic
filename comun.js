@@ -21,7 +21,8 @@ const CAB=`<header class="top">
 let R=document; // donde vive la cabecera: en «libros» y «mangas» va aislada, para que sus estilos y los de la página no se mezclen
 if(SITIO){
   const e=document.createElement('div'); e.id='tsCab'; document.body.prepend(e); R=e.attachShadow({mode:'open'});
-  R.innerHTML=`<style>:host{display:contents}.top{visibility:hidden;min-height:63px}</style><link rel="stylesheet" href="${BASE}estilos.css?v=6"><style>.top{visibility:visible;z-index:310}</style>${CAB}<dialog id="wr"></dialog>`;
+  R.innerHTML=`<style>:host{display:contents}.top{visibility:hidden;min-height:63px}</style><link rel="stylesheet" href="${BASE}estilos.css?v=7"><style>.top{visibility:visible;z-index:310}</style>${CAB}<dialog id="wr"></dialog>`;
+  R.querySelector('link').onload=R.querySelector('link').onerror=()=>document.documentElement.classList.remove('monta');
 }else document.getElementById('cab').outerHTML=CAB;
 const SB_LIB=['https://fteitflirsmabcasmwij.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ0ZWl0ZmxpcnNtYWJjYXNtd2lqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxMjM3MzIsImV4cCI6MjA5MjY5OTczMn0.n46OnfB74J8DN_dcDgTc-UmhZYO5SnKUQ69Gz90ybbA'];
 const SB_GLP=['https://zspzauuebkmrxqwzxuut.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpzcHphdXVlYmttcnhxd3p4dXV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5MTQyMTcsImV4cCI6MjA5MzQ5MDIxN30.bJpUwhZs2Z9-h8pzT1ZmzjOG4ldXRHR8i8n_mK8ZcWM'];
@@ -44,6 +45,11 @@ const comic=e=>({id:String(e.id),tipo:'comic',t:e.titulo||'Sin título',a:[].con
 function cov(i,perezosa=true){
   return `<span class="cov">${i.c?`<img src="${esc(i.c)}" alt="" data-t="${esc(i.t)}" referrerpolicy="no-referrer"${perezosa?' loading="lazy"':''} decoding="async">`:`<span class="sin" aria-hidden="true">${esc(i.t)}</span>`}${i.x?'<span class="m18">+18</span>':''}</span>`;
 }
+// al pulsar una obra se recuerdan su portada y su título, para enseñarlos al momento en la página siguiente
+document.addEventListener('click',e=>{
+  const a=e.composedPath().find(n=>n.tagName==='A'&&/#libro\/|[?&]manga=/.test(n.href||'')); if(!a||SITIO&&!R.contains(a)) return;
+  const i=[...L,...C].find(x=>x.u===a.href); if(i) try{ sessionStorage.setItem('ts_ir',JSON.stringify({u:i.u,t:i.t,c:i.c})); }catch(x){}
+},true);
 R.addEventListener('error',e=>{
   const im=e.target; if(im.tagName!=='IMG'||!('t' in im.dataset||'wi' in im.dataset)) return;
   if(/^https?:/.test(im.src)&&!im.dataset.p){ im.dataset.p=1; im.src='https://wsrv.nl/?w=400&output=webp&url='+encodeURIComponent(im.src); return; }
@@ -55,14 +61,17 @@ const tarjeta=(i,d)=>`<a class="it" href="${esc(i.u)}">${cov(i)}<span><strong>${
 /* ── Menús ── */
 const SEC_L=[['Libros Thais','thais'],['Libros Occidentales','other'],['Libros en Español','spanish'],['Baihee','baihee'],['Asiáticas','asian'],['Africanas','african'],['Wattpad','wattpad']];
 const SEC_C=['Manhwa','Manga','Manhua','Webtoon','Cómic','Novela Gráfica'];
-const COM=[['Top 10 Thais','top10'],['SafiClub','safi'],['Thai Club','thaiclub'],['Recomendaciones del Canal','canal'],['Mis Recomendaciones','myrec'],['Del libro a la pantalla','pantalla'],['Solicitudes','solicitudes'],['Ruleta','ruleta'],['Bingo','bingo']];
+const COM=[['Clubes de lectura',[[LIB,'?tab=safi','SafiClub'],[LIB,'?tab=thaiclub','Thai Club'],[GLP,'?sec=ink_club','Ink Club']]],
+  ['Recomendaciones',[[LIB,'?tab=canal','Del canal'],[LIB,'?tab=myrec','Mis recomendaciones'],[LIB,'?tab=pantalla','Del libro a la pantalla']]],
+  ['Rankings',[[LIB,'?tab=top10','Top 10 Thais'],[GLP,'?sec=all&ir=top10','Top 10 historias gráficas'],[GLP,'?sec=all&sort=rating','Historias más valoradas'],[GLP,'?sec=all&sort=spicy','Historias más spicy']]],
+  ['Juegos',[[LIB,'?tab=bingo','Bingo'],[LIB,'?tab=ruleta','Ruleta de libros'],[GLP,'?sec=all&ir=ruleta','Ruleta de historias']]]];
 const gru=(t,h)=>`<button type="button" class="gr" aria-expanded="false">${t}</button><div class="sub" hidden>${h}</div>`;
 const enl=(b,q,t)=>`<a href="${b}${esc(q)}">${esc(t)}</a>`;
 const ic=d=>`<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`; // iconos de la barra del móvil
 $('nav').innerHTML=`<a href="${I||'./'}"${SITIO?'':' aria-current="page"'}>${ic("M4 11.5 12 4l8 7.5M6 10.3V20h12v-9.7")}Inicio</a><button type="button" class="mo" data-buscar>${ic("M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM15.5 15.5 20 20")}Buscar</button><a class="pc" href="${I}#explorar">Explorar</a>
   <div class="dd"><button type="button" aria-expanded="false">${ic("M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z")}Categorías</button><div class="pan" hidden>${gru('Libros',enl(LIB,'?section=all','Todos los libros')+SEC_L.map(([t,s])=>enl(LIB,'?section='+s,t)).join(''))}${gru('Historias gráficas',enl(GLP,'?sec=all','Todas las historias')+SEC_C.map(s=>enl(GLP,'?sec='+encodeURIComponent(s),s)).join(''))}${gru('En el radar',enl(LIB,'?section=radar&sub=thai','Libros GL Thai')+enl(LIB,'?section=radar&sub=otras','Otros libros')+'<a href="'+I+'#radar">Historias gráficas</a>')}</div></div>
   <a class="pc" href="${LIB}?tab=myrec">Recomendaciones</a>
-  <div class="dd"><button type="button" aria-expanded="false">${ic("M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM4.5 20c.6-4 3.4-6 7.5-6s6.9 2 7.5 6")}Comunidad</button><div class="pan der" hidden><b>Libros</b>${COM.map(([t,s])=>enl(LIB,'?tab='+s,t)).join('')}<b>Historias gráficas</b>${enl(GLP,'?sec=ink_club','Ink Club')}${enl(GLP,'?sec=all&sort=rating','Más valoradas')}${enl(GLP,'?sec=all&sort=spicy','Más spicy')}<b data-app hidden>App</b><button type="button" data-app data-instalar hidden>Instalar la app</button></div></div>`;
+  <div class="dd"><button type="button" aria-expanded="false">${ic("M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM4.5 20c.6-4 3.4-6 7.5-6s6.9 2 7.5 6")}Comunidad</button><div class="pan der" hidden>${COM.map(([t,v])=>gru(t,v.map(x=>enl(...x)).join(''))).join('')}${enl(LIB,'?tab=solicitudes','Solicitudes')}<button type="button" data-app data-instalar hidden>Instalar la app</button></div></div>`;
 R.querySelectorAll('[data-l]').forEach(a=>a.href=LIB+a.dataset.l);
 R.querySelectorAll('[data-g]').forEach(a=>a.href=GLP+a.dataset.g);
 const cierra=menos=>R.querySelectorAll('.pan').forEach(p=>{ if(p!==menos&&!p.hidden){ p.hidden=true; p.previousElementSibling.setAttribute('aria-expanded','false'); } });
@@ -612,6 +621,16 @@ if(SITIO){
   if(window.openWrapped){ const w=window.openWrapped; window.openWrapped=(...a)=>a[0]&&String(a[0])!==anioWr()?w(...a):location.href=BASE+'#wrapped'; } // un solo Wrapped, con libros e historias
   if(!elige) window.showHome=()=>location.replace(BASE); // solo hay un Inicio
   if(new URLSearchParams(location.search).has('recuperar')&&olvido) olvido();
+  // «Abriendo…» se quita en cuanto está lo que se pidió (o, si no existe, cuando ya se ve el catálogo)
+  const h=document.documentElement, q=x=>document.querySelector(x), t0=Date.now();
+  if(h.classList.contains('abre')){ const r=setInterval(()=>{
+    const hay=q('#bookPage.active,#modalWrap.open,#logrosModalWrap.open,#shelfView.active,#statsView.active,#mundoView.active,#recorridoView.active,#anioView.active,#logrosView.active,#cartasView.active,.modal-bg.open,.info-modal-bg.open');
+    const cat=!q('.ts-esq,.card-skel')&&q('.book-card,.card'); if(hay) h.classList.remove('abre'); else if(cat) cat.dataset.n=+(cat.dataset.n||0)+1;
+    if(hay||(cat&&cat.dataset.n>25)||Date.now()-t0>20000){ h.classList.remove('abre'); clearInterval(r); }
+  },60); }
+  // el Top 10 y la Ruleta de historias gráficas no tienen dirección propia: se abren cuando ya está el catálogo
+  const ir={top10:window.navTop10,ruleta:window.navRuleta}[new URLSearchParams(location.search).get('ir')];
+  if(ir){ const r=setInterval(()=>{ if(!q('.card-skel')&&q('.card')){ clearInterval(r); ir(); } },80); setTimeout(()=>clearInterval(r),30000); }
   // la altura real de la cabecera, para lo que se queda fijo debajo
   const top=R.querySelector('.top'), mide=()=>document.documentElement.style.setProperty('--cab',(getComputedStyle(top).position==='sticky'?top.offsetHeight:0)+'px');
   new ResizeObserver(mide).observe(top); addEventListener('resize',mide); mide();
