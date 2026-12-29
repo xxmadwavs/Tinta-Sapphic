@@ -1,11 +1,11 @@
 /* Tinta Sapphic · Inicio común · service worker
    Está por encima de las carpetas «libros» y «mangas», que tienen el suyo, así que solo atiende lo del Inicio:
-   · index.html, estilos.css y los dos catálogos: siempre lo nuevo; la copia guardada es solo para cuando no hay conexión.
+   · index.html, estilos.css, comun.css, comun.js y los dos catálogos: siempre lo nuevo; la copia guardada es solo para cuando no hay conexión.
    · iconos, letra y la librería de Supabase: copia guardada, que se renueva por detrás.
    Todo lo demás (Supabase, portadas, admins y las páginas de las otras dos webs) va directo a la red.
    Sube VERSION solo si cambias este archivo. */
 'use strict';
-const VERSION = '3';
+const VERSION = '4';
 const RAIZ = new URL('./', self.location).href, RUTA = new URL(RAIZ).pathname;
 const PREFIJO = 'tsi:' + RUTA + ':', CACHE = PREFIJO + VERSION;
 const CATALOGOS = [RUTA + 'libros/books_data.json', RUTA + 'mangas/manga_data.json'];
@@ -13,7 +13,7 @@ const FIJOS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE);
-  await Promise.all(['./', 'estilos.css', 'manifest.webmanifest', 'icons/icon-192.png'].map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})));
+  await Promise.all(['./', 'estilos.css', 'comun.css', 'comun.js', 'manifest.webmanifest', 'icons/icon-192.png'].map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})));
   await self.skipWaiting();
 })()));
 self.addEventListener('activate', e => e.waitUntil((async () => {
@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
   if (r.mode === 'navigate') { if (u.origin === location.origin && esInicio(r.url)) e.respondWith(red(e, r, RAIZ)); return; }
   if (!esInicio(r.referrer) && u.origin === location.origin && !u.pathname.startsWith(RUTA + 'icons/')) return;
   if (u.origin === location.origin) {
-    if (CATALOGOS.includes(u.pathname) || u.pathname === RUTA + 'estilos.css') e.respondWith(red(e, r, u.origin + u.pathname));
+    if (CATALOGOS.includes(u.pathname) || [RUTA + 'estilos.css', RUTA + 'comun.css', RUTA + 'comun.js'].includes(u.pathname)) e.respondWith(red(e, r, u.origin + u.pathname));
     else if (u.pathname === RUTA + 'manifest.webmanifest' || u.pathname.startsWith(RUTA + 'icons/')) e.respondWith(copia(e, r));
   } else if (FIJOS.includes(u.hostname)) e.respondWith(copia(e, r));
 });

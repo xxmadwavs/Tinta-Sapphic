@@ -1,7 +1,4 @@
-/* Tinta Sapphic · Inicio común. Va en la misma carpeta que index.html */
-/* Claro = La Estantería · Oscuro = GL Panels */
-:root{--bg:#FBF3F0;--s:#FFFCFA;--s2:#F5E7E5;--b:rgba(105,47,65,.26);--t:#33232B;--m:#65505A;--a:#762B45;--on:#FFFCFA;--f:'Cormorant Garamond',Georgia,serif;--w:700;--ui:'Instrument Sans',system-ui,sans-serif;color-scheme:light}
-:root.noche{--bg:#111118;--s:#17171f;--s2:#1e1e28;--b:rgba(245,240,232,.2);--t:#f5f0e8;--m:#bdb6b1;--a:#ff47a3;--on:#111118;--f:'Instrument Serif','Cormorant Garamond',Georgia,serif;--w:400;color-scheme:dark}
+/* Tinta Sapphic · Inicio y cabecera común. Los colores y las letras están en comun.css */
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--t);font:400 15px/1.5 var(--ui)}
 h1,h2,h3,h4,p{margin:0}
@@ -11,6 +8,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 img{display:block}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.top,dialog{font:400 15px/1.5 var(--ui);color:var(--t)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Cabecera */
@@ -87,7 +85,7 @@ main{max-width:1240px;margin:0 auto;padding:24px 32px 56px;display:flex;flex-dir
 .wra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:16px 24px;border-radius:14px;background:linear-gradient(100deg,#c2186f,#5b1d99);color:#fff;text-decoration:none;width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
 .wra[hidden]{display:none}
 .wra strong{display:block;font-weight:600;font-size:18px}
-.wra span:last-child{display:flex;align-items:center;height:44px;padding:0 22px;border:1px solid rgba(255,255,255,.6);border-radius:22px;font-weight:600}
+.wra>span:last-child{display:flex;align-items:center;height:44px;padding:0 22px;border:1px solid rgba(255,255,255,.6);border-radius:22px;font-weight:600}
 
 .caja{border:1px solid var(--b);border-radius:8px;background:var(--s);overflow:hidden}
 .caja>header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;padding:18px clamp(16px,1.8vw,24px);border-bottom:1px solid var(--b);background:var(--s2)}
