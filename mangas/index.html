@@ -5,6 +5,8 @@
 <script>/* modo claro u oscuro y parte de la web, antes de pintar */
 (function(h){ h.classList.add('en-mangas'); try{ if(localStorage.getItem('ts_tema')==='oscuro') h.classList.add('noche'); }catch(e){}
 if((!location.search||location.search==='?view=home')&&(!location.hash||location.hash==='#')) location.replace('../'); // solo hay un Inicio
+h.classList.add('monta'); setTimeout(function(){ h.classList.remove('monta'); },5000); // hasta que está puesta la cabecera, para que no se vea la página a medio montar
+if(/^#libro\/./.test(location.hash)||/[?&](manga|view|myshelf|panel)=/.test(location.search)) h.classList.add('abre'); // mientras se abre, no se ve el catálogo de detrás
 if(location.hash==='#siguiente'){ h.classList.add('elige'); try{ sessionStorage.setItem('ts_active_tab','home'); }catch(e){} }
 })(document.documentElement);</script>
 
@@ -5411,9 +5413,12 @@ a:is(.home-journey-book,.home-cover-btn,.home-new-item,.tt-item){color:inherit;t
 .home-rate-msg{font-size:.78rem;color:var(--gl-text-muted)}.home-rate-msg:empty{display:none}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../comun.css?v=6">
+<link rel="stylesheet" href="../comun.css?v=7">
 </head>
 <body>
+<div id="tsCarga" role="status"><div><span></span><p>Abriendo…</p></div></div>
+<script>/* portada y título de lo que se acaba de pulsar, para que salga al momento */
+try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(o.u,location.href).href===location.href){ const c=document.getElementById('tsCarga').firstChild, i=new Image(), t=document.createElement('strong'); i.referrerPolicy='no-referrer'; i.alt=''; i.onerror=()=>i.remove(); i.src=o.c; t.textContent=o.t; if(o.c) c.replaceChild(i,c.firstChild); c.insertBefore(t,c.lastChild); } }catch(e){}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
 <symbol id="i-explore" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></symbol>
@@ -7900,7 +7905,7 @@ function showCatalogSkeleton() {
   const old = document.getElementById('catSkeleton');
   if (old) old.remove();
   // Misma estructura que una sección real (cabecera + rejilla + hueco de paginación) para no mover el diseño al llegar los datos
-  const head = `<div class="section-head explore-head"><div class="section-title-wrap" style="border-left-color:var(--neon2)"><div class="section-title">Explorar</div><div class="section-meta"><span class="cat-skel-meta skel-shim"></span></div></div></div>`;
+  const head = `<div class="section-head explore-head"><div class="section-title-wrap" style="border-left-color:var(--neon2)"><div class="section-title">Historias gráficas</div><div class="section-meta"><span class="cat-skel-meta skel-shim"></span></div></div></div>`;
   const sec = document.createElement('div');
   sec.className = 'section';
   sec.id = 'catSkeleton';
@@ -9071,9 +9076,9 @@ function renderInkGrid() {
       <div class="card-overlay"></div>
       ${cardLinkHTML(e)}
       <div class="card-info">
-        ${shelfBadge}
         <div class="card-title">${esc(e.titulo)}</div>
-        <div class="card-tags">${(e.tags||[]).slice(0,2).map(t=>`<span class="ctag">${esc(tagLabel(t))}</span>`).join('')}</div>
+        ${cardSubHTML(e, true)}
+        ${shelfBadge}
       </div>
       ${ratingsMap[e.id] ? `<div class="card-avg"><span class="cstar">★</span>${ratingsMap[e.id].avg}</div>` : ''}
       ${spicyMap[e.id] && spicyMap[e.id].avg > 0 ? `<div class="card-spicy">${ic('flame')} ${spicyMap[e.id].avg}/5</div>` : ''}`;
@@ -9361,9 +9366,9 @@ function updateEmptyState(show) {
 // FASE 9B.3: cabecera común de Explorar (también en «Todas»); con una categoría activa añade su chip para quitarla
 function exploreHeadHTML(key, cat) {
   const chip = cat
-    ? `<button type="button" class="mob-chip mob-chip-estado explore-cat-chip" id="exploreCatChip" aria-label="Quitar filtro Categoría: ${esc(cat)}" title="Ver todas las categorías"><span class="mob-chip-k">Categoría</span> ${esc(cat)} <span class="mob-chip-x" aria-hidden="true">✕</span></button>`
+    ? `<button type="button" class="mob-chip mob-chip-estado explore-cat-chip" id="exploreCatChip" aria-label="Quitar filtro Categoría: ${esc(cat)}" title="Ver todas las categorías">Ver todas</button>`
     : '';
-  return `<div class="section-head explore-head"><div class="section-title-wrap" style="border-left-color:var(--neon2)"><div class="section-title">Explorar</div><div class="section-meta" id="meta-${key}"></div></div>${chip}</div>`;
+  return `<div class="section-head explore-head"><div class="section-title-wrap" style="border-left-color:var(--neon2)"><div class="section-title">${esc(cat || 'Historias gráficas')}</div><div class="section-meta" id="meta-${key}"></div></div>${chip}</div>`;
 }
 
 function renderSections(resetPages, opts) {
@@ -9444,9 +9449,8 @@ function renderSections(resetPages, opts) {
 
       sec.style.display = totalVis === 0 && fQ ? 'none' : '';
 
-      const adultCount = pool.filter(e => e.adult).length;
       const meta = sec.querySelector(`#meta-${key}`);
-      meta.innerHTML = `<strong>${totalVis}</strong> de ${pool.length}${isAll ? ' historias · todas las categorías' : ' en ' + esc(activeSec)}${adultCount ? ` · <span style="color:var(--neon2)">${adultCount} +18</span>` : ''}`;
+      meta.textContent = `${totalVis} historia${totalVis !== 1 ? 's' : ''}${totalVis < pool.length ? ' de ' + pool.length : ''}`;
 
       // El filtro de categoría se quita desde su propio chip (misma acción que la pestaña «Todas»)
       const chip = sec.querySelector('#exploreCatChip');
@@ -9573,14 +9577,16 @@ document.addEventListener('click', ev => {
 document.addEventListener('mousedown', ev => { if (ev.button === 1 && ev.target.closest('[data-href]')) ev.preventDefault(); }); // sin el desplazamiento automático
 document.addEventListener('auxclick', ev => { const b = ev.button === 1 && ev.target.closest('[data-href]'); if (b) { ev.preventDefault(); window.open(b.dataset.href, '_blank'); } });
 
+/* Debajo del título: el tipo (cuando se ven todas) y la autora, en texto normal */
+function cardSubHTML(e, tipo) {
+  const t = [tipo && e.seccion !== 'Sin Clasificación' ? e.seccion : '', [].concat(e.autor || []).join(', ')].filter(Boolean).join(' · ');
+  return t ? `<div class="card-sub">${esc(t)}</div>` : '';
+}
 function buildCard(e, bgColor, opts) {
   const d = document.createElement('div');
   d.className = 'card';
   d.dataset.id = e.id;
   if (e.adult) d.dataset.adult = '1';   // el desenfoque lo aplica el CSS con body.hide-adult
-
-  const tags = (e.tags||[]).slice(0,2).map(t =>
-    `<span class="ctag${t.toLowerCase()==='erotica'?' adult':''}">${esc(tagLabel(t))}</span>`).join('');
 
   const coverHtml = coverImgHTML('card', e.imagen, e.titulo, { adult: e.adult, bg: bgColor, title: e.titulo });
 
@@ -9600,10 +9606,9 @@ function buildCard(e, bgColor, opts) {
     <div class="card-overlay"></div>
     ${cardLinkHTML(e)}
     <div class="card-info">
-      ${shelfBadge}
-      ${opts && opts.showType && e.seccion ? `<div class="card-type">${esc(e.seccion)}</div>` : ''}
       <div class="card-title">${esc(e.titulo)}</div>
-      <div class="card-tags">${tags}</div>
+      ${cardSubHTML(e, opts && opts.showType)}
+      ${shelfBadge}
     </div>
     ${ratingsMap[e.id] ? `<div class="card-avg"><span class="cstar">★</span>${ratingsMap[e.id].avg}</div>` : ''}
     ${spicyMap[e.id] && spicyMap[e.id].avg > 0 ? `<div class="card-spicy">${ic('flame')} ${spicyMap[e.id].avg}/5</div>` : ''}`;
@@ -11511,6 +11516,6 @@ document.addEventListener('keydown', function(e) {
   });
 })();
 </script>
-<script src="../comun.js?v=6"></script>
+<script src="../comun.js?v=7"></script>
 </body>
 </html>
