@@ -5,8 +5,10 @@
 <script>/* modo claro u oscuro y parte de la web, antes de pintar */
 (function(h){ h.classList.add('en-libros'); try{ if(localStorage.getItem('ts_tema')==='oscuro') h.classList.add('noche'); }catch(e){}
 if((!location.search||location.search==='?view=home')&&(!location.hash||location.hash==='#')) location.replace('../'); // solo hay un Inicio
+// «todo el catálogo» lleva siempre su dirección: sin ella, al refrescar se iría al Inicio
+else if(location.hash!=='#siguiente') ['pushState','replaceState'].forEach(function(k){ var f=history[k]; history[k]=function(a,b,u){ if(u!=null){ var x=new URL(u,location.href); if(x.pathname===location.pathname&&!x.search&&!x.hash) u='?section=all'; } return f.call(history,a,b,u); }; });
 h.classList.add('monta'); setTimeout(function(){ h.classList.remove('monta'); },5000); // hasta que está puesta la cabecera, para que no se vea la página a medio montar
-if(/^#libro\/./.test(location.hash)||/[?&](manga|view|myshelf|panel)=/.test(location.search)) h.classList.add('abre'); // mientras se abre, no se ve el catálogo de detrás
+if(/^#libro\/./.test(location.hash)||/[?&](manga|view|myshelf|panel|tab|ir)=|sec=ink_club/.test(location.search)) h.classList.add('abre'); // mientras se abre, no se ve el catálogo de detrás
 if(location.hash==='#siguiente'){ h.classList.add('elige'); try{ sessionStorage.setItem('ts_active_tab','home'); }catch(e){} }
 window._libros=fetch('books_data.json',{cache:'no-cache'}); window._libros.catch(()=>{}); // se pide ya, sin esperar a lo demás
 })(document.documentElement);</script>
@@ -2497,7 +2499,7 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../comun.css?v=7">
+<link rel="stylesheet" href="../comun.css?v=9">
 </head>
 <body>
 <div id="tsCarga" role="status"><div><span></span><p>Abriendo…</p></div></div>
@@ -3631,7 +3633,7 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
 <!-- MIS LOGROS — vista de página completa (historial por edición), estilo "Mi estantería" -->
 <div id="logrosView">
   <div class="shelf-main" style="max-width:820px;margin:0 auto">
-    <button class="shelf-back-link" style="margin:0 0 1.5rem;padding:6px 10px" onclick="closeLogrosModal()">← Volver al catálogo</button>
+    <button class="shelf-back-link" style="margin:0 0 1.5rem;padding:6px 10px" onclick="closeLogrosModal()">← Volver</button>
     <div class="shelf-main-header">
       <div class="shelf-main-title">Mis logros</div>
     </div>
@@ -3659,7 +3661,7 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
 <!-- MIS ESTADÍSTICAS — dashboard personal de lectura -->
 <div id="statsView">
   <div class="shelf-main" style="max-width:900px;margin:0 auto">
-    <button class="shelf-back-link" style="margin:0 0 1.5rem;padding:6px 10px" onclick="closeStatsModal()">← Volver al catálogo</button>
+    <button class="shelf-back-link" style="margin:0 0 1.5rem;padding:6px 10px" onclick="closeStatsModal()">← Volver</button>
     <div class="shelf-main-header">
       <div class="shelf-main-title">Mis estadísticas</div>
     </div>
@@ -3696,7 +3698,7 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
 <!-- MI MUNDO SAPPHIC — mapas anuales de países descubiertos (antes dentro de Mis estadísticas) -->
 <div id="mundoView">
   <div class="shelf-main" style="max-width:900px;margin:0 auto">
-    <button class="shelf-back-link" style="margin:0 0 1.5rem;padding:6px 10px" onclick="closeMundoModal()">← Volver al catálogo</button>
+    <button class="shelf-back-link" style="margin:0 0 1.5rem;padding:6px 10px" onclick="closeMundoModal()">← Volver</button>
     <div class="shelf-main-header">
       <div class="shelf-main-title">Mi mundo sapphic</div>
     </div>
@@ -3733,7 +3735,7 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
 <!-- MI RECORRIDO SAPPHIC — camino serpenteante de lecturas terminadas (datos: rc* en el script) -->
 <div id="recorridoView">
   <div class="shelf-main" style="max-width:900px;margin:0 auto">
-    <button class="shelf-back-link" style="margin:0 0 1.5rem;padding:6px 10px" onclick="closeRecorridoModal()">← Volver al catálogo</button>
+    <button class="shelf-back-link" style="margin:0 0 1.5rem;padding:6px 10px" onclick="closeRecorridoModal()">← Volver</button>
     <div class="shelf-main-header">
       <div class="shelf-main-title">Mi recorrido sapphic</div>
     </div>
@@ -3751,7 +3753,7 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
 <!-- MI AÑO SAPPHIC — Annual Report de las lecturas terminadas de un año (datos: an* en el script) -->
 <div id="anioView">
   <div class="an-main">
-    <button class="shelf-back-link" style="margin:0 0 1.5rem;padding:6px 10px" onclick="closeAnioModal()">← Volver al catálogo</button>
+    <button class="shelf-back-link" style="margin:0 0 1.5rem;padding:6px 10px" onclick="closeAnioModal()">← Volver</button>
     <header class="an-hero">
       <div class="an-hero-top">
         <div class="an-hero-text">
@@ -3772,7 +3774,7 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
 <!-- CARTAS DE AUTORA — colección desbloqueable ligada a tu estantería -->
 <div id="cartasView">
   <div class="shelf-main" style="max-width:1180px;margin:0 auto">
-    <button class="shelf-back-link" style="margin:0 0 1.5rem;padding:6px 10px" onclick="closeCartasModal()">← Volver al catálogo</button>
+    <button class="shelf-back-link" style="margin:0 0 1.5rem;padding:6px 10px" onclick="closeCartasModal()">← Volver</button>
     <div class="shelf-main-header">
       <div class="shelf-main-title">Cartas de Autora</div>
     </div>
@@ -5175,7 +5177,7 @@ function _pvBackLabel(prev){
   if(prev&&prev.view&&PV_NAMES[prev.view]) return '← Volver a '+PV_NAMES[prev.view];
   if(prev&&prev.home) return '← Volver a inicio';
   if(prev&&prev.shelf) return '← Volver a mi estantería';
-  return '← Volver al catálogo';
+  return '← Volver';
 }
 function _pvApplyLabel(key){
   const b=document.querySelector('#'+PV_VIEW_IDS[key]+' .shelf-back-link');
@@ -7633,7 +7635,7 @@ function _bpBackLabel(){
   if(_bpOrigin&&_bpOrigin.type==='shelf') return '← Volver a mi estantería';
   if(_bpOrigin&&_bpOrigin.type==='view'&&PV_NAMES[_bpOrigin.view]) return '← Volver a '+PV_NAMES[_bpOrigin.view];
   if(!_bpOrigin&&_bpFromHome) return '← Volver a Inicio';
-  return '← Volver al catálogo';
+  return '← Volver';
 }
 function closeBookPage(){
   bpPendingStar=0; bpRatingBusy=false; // FASE 7.3 — limpia estado pendiente al salir de la ficha
@@ -20215,6 +20217,6 @@ body #booksContainer .book-cover-wrap,.rec-item-cover,.similar-item-cover{box-sh
   #booksContainer .guest-note-in{display:flex;grid-column:1/-1;margin:.2rem 0 .4rem;padding:.9rem 0;border:0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);border-radius:0;background:none}
 }
 </style>
-<script src="../comun.js?v=7"></script>
+<script src="../comun.js?v=9"></script>
 </body>
 </html>
