@@ -37360,7 +37360,8 @@
     "ship": [],
     "genres": [
       "Romance",
-      "Contemporánea"
+      "Contemporánea",
+      "Drama"
     ],
     "subgenres": [
       "Small Town",
@@ -37370,7 +37371,9 @@
       "Trans",
       "No Binarie",
       "Sobrenatural",
-      "WhyChoose"
+      "WhyChoose",
+      "Familia",
+      "Autodescubrimiento"
     ],
     "identidades": [
       "Femme"
@@ -37401,6 +37404,28 @@
           "Femme"
         ],
         "edad": 21
+      },
+      {
+        "id": "pmy93h7rxdf5",
+        "nombre": "Mara Velasco",
+        "profesiones": [
+          "Escritora"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 30
+      },
+      {
+        "id": "pmy93h7rxfmy",
+        "nombre": "Lucía Ferrer",
+        "profesiones": [
+          "Empresaria"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 40
       }
     ],
     "dinamicas": [
@@ -37436,24 +37461,35 @@
     "tipo_mundo": "Realista",
     "entornos": [
       "Librería",
-      "Pueblo pequeño"
+      "Pueblo pequeño",
+      "Ciudad",
+      "Cafetería",
+      "Oficina"
     ],
     "idioma_original": "Español",
     "pais_origen": null,
     "ambientacion": [],
-    "content_warnings": [],
-    "spicy": 5,
-    "rapidez_romance": 3,
+    "content_warnings": [
+      "Alcohol",
+      "Conflictos Familiares",
+      "Muerte de un Ser Querido",
+      "Maltrato Físico",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 2,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -41866,23 +41902,112 @@
     "synopsis": "Patricia Burnet, a punto de irse de vacaciones de Navidad, se desvía de su camino y encuentra a un perro abandonado, lo que la lleva al refugio de animales donde Carlota Lozano es voluntaria. Carlota ha decidido pasar la noche en el refugio por una tormenta de nieve y se sorprende al ver a Patricia, con quien tiene una antigua rencilla. Cuando Patricia intenta marcharse, la nieve bloquea su coche, obligándola a quedarse en el refugio con Carlota. ¿La magia navideña podrá ayudarles a superar su enemistad?",
     "pages": 126,
     "isbn": "9798345935088",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea"
     ],
     "subgenres": [
-      "Navidad"
+      "Navidad",
+      "Autodescubrimiento",
+      "Familia"
     ],
-    "identidades": [],
-    "characters": [],
+    "identidades": [
+      "Lesbiana"
+    ],
+    "characters": [
+      "Veterinaria"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93g1wwtdr",
+        "nombre": "Patricia Burnet",
+        "profesiones": [
+          "Veterinaria"
+        ],
+        "identidades": [
+          "Lesbiana"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmy93g1wxoqb",
+        "nombre": "Carlota Lozano",
+        "profesiones": [
+          "Veterinaria"
+        ],
+        "identidades": [],
+        "edad": 36
+      }
+    ],
     "dinamicas": [],
-    "tropes": [],
+    "tropes": [
+      "Forced Proximity",
+      "Only One Bed",
+      "Rivals to Lovers",
+      "Lesbian Awakening"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "España"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "España",
+        "region": "Castilla y León",
+        "ciudad": "Salamanca",
+        "localidad": null,
+        "lugares": [
+          "Refugio de animales Huella Figueroa",
+          "Clínica veterinaria donde trabaja Patricia",
+          "Clínica veterinaria donde trabaja Carlota",
+          "Vivienda de Patricia",
+          "Vivienda de Aida",
+          "Hostal Estrella Azul",
+          "Mercadillos navideños de Gibraltar",
+          "Establecimientos del centro de Salamanca",
+          "Librería donde se celebra la firma de libros del epílogo"
+        ]
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Gibraltar",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Ciudad",
+      "Viaje",
+      "Librería"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España",
+      "Sudamérica"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Abandono",
+      "Bullying",
+      "Gordofobia / Fobia Corporal",
+      "Muerte de un Ser Querido"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 4,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -41893,12 +42018,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
-    "pais_origen": [
-      "España",
-      "Sudamérica"
-    ],
-    "spine_color": "#96cecd",
-    "ubicaciones": null
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "spine_color": "#96cecd"
   },
   {
     "id": "b_1778321689497_dsh15",
@@ -42101,24 +42228,109 @@
     "synopsis": "La ciudad está en ruinas. Los zombis han vuelto. Y Nona solo quiere celebrar su cumpleaños.\n\nVive con su familia, trabaja en una escuela y adora los perros. Pero Nona no es como los demás: despertó en un cuerpo que no es suyo y sabe que no podrá quedarse en él para siempre.\n\nMientras el fin del mundo se acerca y todos quieren convertirla en un arma, Nona solo desea una vida normal. Aunque en sus sueños, cada noche, una mujer con una calavera pintada le recuerda que eso tal vez nunca sea posible.",
     "pages": 544,
     "isbn": "9788418037702",
+    "wattpad": null,
+    "ship": [],
     "genres": [
       "Ciencia Ficción",
       "Fantasía",
       "Fantasía Urbana",
-      "Horror"
+      "Horror",
+      "Aventura",
+      "Misterio"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
+    "subgenres": [
+      "Sobrenatural",
+      "Reencarnación",
+      "Familia",
+      "Crimen",
+      "Autodescubrimiento",
+      "Coming of Age",
+      "Magia",
+      "Mitología"
+    ],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Militar",
+      "Estudiante",
+      "Nigromante",
+      "Heredera"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93gvvns53",
+        "nombre": "Nona",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 19
+      },
+      {
+        "id": "pmy93gvvnsxi",
+        "nombre": "Harrowhark Nonagesimus",
+        "profesiones": [
+          "Nigromante",
+          "Heredera"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      }
+    ],
     "dinamicas": [],
-    "tropes": [],
+    "tropes": [
+      "Found Family",
+      "Conexión Mental / Bond",
+      "Destined Lovers"
+    ],
+    "edad": [
+      "New Adult (18–24)"
+    ],
+    "pais_cultura": [],
+    "ubicaciones": [],
+    "epoca": "Futurista",
+    "periodo": null,
+    "tipo_mundo": "Ciencia ficción",
+    "entornos": [
+      "Ciudad",
+      "Viaje",
+      "Oficina"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Nueva Zelanda"
+    ],
     "ambientacion": [],
-    "spicy": 1,
+    "content_warnings": [
+      "Abandono",
+      "Abuso de Poder",
+      "Abuso Emocional / Gaslighting",
+      "Acoso / Hostigamiento",
+      "Alcohol",
+      "Conflictos Familiares",
+      "Crueldad Animal",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Manipulación Psicológica",
+      "Secuestro / Cautiverio",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios",
+      "Guerra / Conflicto Armado",
+      "Trauma Mental"
+    ],
+    "spicy": 0,
+    "rapidez_romance": 0,
     "formato": "Saga",
     "adaptacion": null,
     "sagaName": "La Tumba Sellada",
     "sagaNum": 3,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -42129,11 +42341,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
-    "pais_origen": [
-      "Nueva Zelanda"
-    ],
-    "spine_color": "#2a2c32",
-    "ubicaciones": null
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "spine_color": "#2a2c32"
   },
   {
     "id": "b_1778487663974_ggdk2",
@@ -44298,21 +44513,134 @@
     "synopsis": "Para Sophia Brown, el amor familiar es el sentimiento que no tiene condiciones ni limitaciones; apoyar y respaldar siempre a los suyos será lo más importante para ella. Siempre ha antepuesto el bienestar de todos los demás al suyo propio. Por azares del destino, se cruza en el camino de la mujer arrogante con una personalidad compleja y envolvente que intenta abrirle los ojos, demostrándole que hay personas que no merecen su devoción y sacrificio.\nAntonella Lennox encuentra en un Sophia un espécimen interesante. Ella en el pasado nunca recibió ningún apoyo, ni familiar ni de amigos, para alcanzar sus metas. Es por ese motivo que tratar con la señorita Brown le parece interesante. Antonella no descansará hasta descubrir si el amor y la lealtad tan arraigados que profesa esa mujer son verdaderos sentimientos o es una simple costumbre que tiene que ayudarle a romper.",
     "pages": 317,
     "isbn": "9798308071969",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Familia",
+      "Bisexual",
+      "Crimen",
+      "Coming Out"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana"
+    ],
+    "characters": [
+      "Empresaria",
+      "Contable / Financiera",
+      "CEO"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93gd7kaqj",
+        "nombre": "Sophia Brown",
+        "profesiones": [
+          "Contable / Financiera"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 30
+      },
+      {
+        "id": "pmy93gd7k24r",
+        "nombre": "Antonella Lennox",
+        "profesiones": [
+          "CEO"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 25
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Jefa × Subordinada",
+      "Dominante × Sumisa"
+    ],
+    "tropes": [
+      "Age Gap",
+      "Forced Proximity",
+      "Lesbian Awakening",
+      "Opposites Attract",
+      "Strangers to Lovers"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Florida",
+        "ciudad": "Nueva York",
+        "localidad": null,
+        "lugares": [
+          "Manhattan y zona céntrica de Nueva York",
+          "Edificio corporativo del grupo Lennox",
+          "Oficinas administrativas del grupo Lennox",
+          "Residencia vacacional de Antonella en los Hamptons",
+          "Hotel de cinco estrellas en Nueva York",
+          "Hotel situado junto al edificio corporativo",
+          "Departamento de Antonella",
+          "Empresa familiar Brown",
+          "Instalaciones de la constructora naviera",
+          "Club campestre",
+          "Playa y piscina de la residencia de los Hamptons",
+          "Aeropuerto",
+          "Hospital",
+          "Centro comercial",
+          "Notaría"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": "2024",
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Oficina",
+      "Empresa",
+      "Ciudad",
+      "Viaje",
+      "Hospital"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": null,
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Abuso de Poder",
+      "Abuso Emocional / Gaslighting",
+      "Acoso / Hostigamiento",
+      "Acoso Sexual",
+      "Alcohol",
+      "Conflictos Familiares",
+      "Consentimiento Dudoso (Dub-Con)",
+      "Gordofobia / Fobia Corporal",
+      "Lesbofobia",
+      "Maltrato Físico",
+      "Manipulación Psicológica",
+      "Muerte de un Ser Querido",
+      "Relación Tóxica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 4,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -44323,8 +44651,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
-    "spine_color": "#fbf5f5",
-    "ubicaciones": null
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "spine_color": "#fbf5f5"
   },
   {
     "id": "b_1778488412776_9exze",
@@ -44337,26 +44671,113 @@
     "synopsis": "Patricia se ve obligada a mudarse a un pueblo con sus padres, por temas económicos. Para ayudar y costearse la universidad, busca trabajo en una librería que parece sacada de un libro de fantasía. Allí encontrará inspiración para la novela en la que está trabajando y se reencontrará con Sofía, la chica que la besó en Fin de Año en un simple juego, y cuyo sabor la persigue desde entonces.\n\nCuando Sofía ve que la nueva dependienta de la librería de sus padres es la misma chica con la que se besó en Nochevieja, su corazón salta de alegría. Pero ¿a ella le gustan las chicas? Nunca se lo ha planteado. Lo que tiene claro es que le gusta Patricia, y que no ha podido olvidarse de esos labios.",
     "pages": 152,
     "isbn": null,
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama",
+      "New Adult"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
+    "subgenres": [
+      "Familia",
+      "Autodescubrimiento",
+      "Small Town"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana"
+    ],
+    "characters": [
+      "Librera",
+      "Escritora",
+      "Estudiante"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93ijrtuk1",
+        "nombre": "Patricia Villas",
+        "profesiones": [
+          "Librera",
+          "Escritora",
+          "Estudiante"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 19
+      },
+      {
+        "id": "pmy93ijrtszf",
+        "nombre": "Sofía",
+        "profesiones": [
+          "Librera",
+          "Estudiante"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 22
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Introvertida × Extrovertida"
+    ],
+    "tropes": [
+      "Friends to Lovers",
+      "Strangers to Lovers",
+      "Lesbian Awakening",
+      "Workplace Romance",
+      "Slow Burn"
+    ],
+    "edad": [
+      "New Adult (18–24)"
+    ],
+    "pais_cultura": [],
+    "ubicaciones": [],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Librería",
+      "Pueblo pequeño",
+      "Universidad",
+      "Instituto",
+      "Cafetería",
+      "Restaurante",
+      "Ciudad"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": null,
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Bullying",
+      "Conflictos Familiares",
+      "Distanciamiento Familiar / Rechazo"
+    ],
+    "spicy": 2,
+    "rapidez_romance": 2,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
-    "spine_color": "#493452",
-    "ubicaciones": null
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "spine_color": "#493452"
   },
   {
     "id": "b_1778488479515_9q6h8",
@@ -45181,28 +45602,132 @@
     "synopsis": "Elliot no cree en milagros. Así que cuando le ofrecen un lucrativo puesto como asistente personal de una de las mujeres más ricas —y más infames— de Nueva York, supone que es demasiado bueno para ser verdad.\n\nPero Cameron no es una millonaria cualquiera. Es la Reina de Hielo. Es autoritaria, intimidante y absolutamente inalcanzable... hasta que, de alguna manera, Elliot se convierte en la única que logra llegar a ella.\n\nAhora Elliot está enamorándose de su jefa —una mujer cuyas murallas son más altas que el Empire State Building— y alguien dentro de la empresa de Cameron está intentando destruir su imperio.\n\nMientras las tensiones aumentan y los corazones se derriten, Elliot tendrá que ¿realmente vale la pena arriesgarlo todo por Cameron?",
     "pages": 264,
     "isbn": null,
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
+    "subgenres": [
+      "Familia",
+      "Autodescubrimiento",
+      "Erótica",
+      "Queer"
+    ],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Asistente / Secretaria",
+      "CEO",
+      "Camarera"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93k19nyr9",
+        "nombre": "Cameron Pierce",
+        "profesiones": [
+          "CEO"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmy93k19ngaa",
+        "nombre": "Elliot Nash",
+        "profesiones": [
+          "Asistente / Secretaria"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Boss × Employee",
+      "Ice Queen × Sunshine"
+    ],
     "tropes": [
-      "Age Gap"
+      "Age Gap",
+      "Workplace Romance",
+      "Ice Queen × Toaster Oven",
+      "Opposites Attract",
+      "Forced Proximity",
+      "Secret Relationship"
     ],
+    "edad": [],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": null,
+        "ciudad": "Nueva York",
+        "localidad": null,
+        "lugares": [
+          "Oficinas de Pierce Corp and Co",
+          "Despacho privado de Cameron",
+          "Escritorio de Elliot",
+          "Salas de reuniones y espacios de trabajo de la empresa",
+          "Casa adosada de Cameron",
+          "Apartamento de Elliot",
+          "Restaurante donde Elliot trabaja al comienzo",
+          "Galería de arte D'Artanian",
+          "Mansión de Cameron",
+          "Sala de juegos",
+          "Establecimientos y espacios de ocio visitados"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Oficina",
+      "Empresa",
+      "Ciudad",
+      "Restaurante",
+      "Viaje"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": null,
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Abuso de Poder",
+      "Ansiedad / Ataques de Pánico",
+      "Conflictos Familiares",
+      "Muerte de un Ser Querido",
+      "Manipulación Psicológica",
+      "Traición del Propio Cuerpo",
+      "Infidelidad",
+      "Relación Tóxica",
+      "Acoso / Hostigamiento"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 3,
     "formato": "Saga",
     "adaptacion": null,
     "sagaName": "Condiciones Tácitas",
     "sagaNum": 1,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
-    "spine_color": "#bddee5",
-    "ubicaciones": null
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "spine_color": "#bddee5"
   },
   {
     "id": "b_1778489397232_x8wwx",
@@ -47263,35 +47788,144 @@
     "synopsis": "Chicas guerreras. Sirenas asesinas. Un amor prohibido que podría acabar con todo.\n\nDurante décadas, la isla de Eriana Kwai ha enviado a sus jóvenes a luchar contra las sirenas. Ninguno ha regresado… hasta ahora.\n\nMeela, de 18 años, es una guerrera con sed de venganza. Pero guarda un secreto: una antigua amiga sirena, Lysi, que desafía todo lo que creía saber. Cuando el reencuentro aviva sentimientos dormidos, Meela deberá elegir entre la lealtad a su pueblo y un amor que podría destruirlos a todos.\nGracias Shiznat por la contribución",
     "pages": 365,
     "isbn": null,
+    "wattpad": null,
+    "ship": [],
     "genres": [
       "Fantasía",
       "Fantasía Urbana",
-      "Romance"
+      "Romance",
+      "Aventura",
+      "Acción",
+      "YA"
     ],
-    "subgenres": [],
+    "subgenres": [
+      "Coming of Age",
+      "Autodescubrimiento",
+      "Familia",
+      "Feminismo",
+      "Queer",
+      "Magia",
+      "Mitología"
+    ],
     "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
+    "characters": [
+      "Cazadora",
+      "Sirena"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93l10vf46",
+        "nombre": "Metlaa Gaela, conocida como Meela",
+        "profesiones": [
+          "Cazadora"
+        ],
+        "identidades": [],
+        "edad": null
+      },
+      {
+        "id": "pmy93l10vzcb",
+        "nombre": "Lysithea, conocida como Lysi",
+        "profesiones": [
+          "Sirena"
+        ],
+        "identidades": [],
+        "edad": 18
+      }
+    ],
+    "dinamicas": [
+      "Cazadora × Monstruo"
+    ],
+    "tropes": [
+      "Childhood Friends",
+      "Forbidden Love",
+      "Slow Burn"
+    ],
+    "edad": [
+      "Young Adult (15–18)"
+    ],
+    "pais_cultura": [
+      "Mundo fantástico"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Mundo fantástico",
+        "region": "Eriana Kwai",
+        "ciudad": null,
+        "localidad": null,
+        "lugares": [
+          "Isla de Eriana Kwai",
+          "Playa y pozas de marea donde Meela conoce a Lysi",
+          "Costa y acantilados",
+          "Aldea y viviendas de la comunidad humana",
+          "Casa de Meela",
+          "Casa de sus padres",
+          "Cobertizo donde se guardan las armas de su padre",
+          "Escuela",
+          "Campo y zona de entrenamiento",
+          "Campamento de entrenamiento",
+          "Muelles y puerto desde donde parten los guerreros",
+          "Faro y campana de Regreso",
+          "Barco Bloodhound",
+          "Camarotes",
+          "Cubierta principal",
+          "Bodega y calabozo del barco",
+          "Timón",
+          "Proa y popa",
+          "Zonas de combate del barco",
+          "Océano Pacífico",
+          "Aguas próximas al Arco Aleutiano",
+          "Islas Aleutianas",
+          "Territorios submarinos de las sirenas",
+          "Zonas controladas"
+        ]
+      }
+    ],
+    "epoca": null,
+    "periodo": null,
+    "tipo_mundo": "Fantasía",
+    "entornos": [
+      "Isla",
+      "Viaje",
+      "Campo"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Canadá"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Abuso de Poder",
+      "Ansiedad / Ataques de Pánico",
+      "Bullying",
+      "Conflictos Familiares",
+      "Guerra / Conflicto Armado",
+      "Infidelidad",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "PTSD / Trauma",
+      "Secuestro / Cautiverio",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 1,
+    "rapidez_romance": 1,
     "formato": "Saga",
     "adaptacion": null,
     "sagaName": "Las sirenas de Eriana Kwai",
     "sagaNum": 1,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "Canadá"
-    ],
-    "spine_color": "#000e17",
-    "ubicaciones": null
+    "spine_color": "#000e17"
   },
   {
     "id": "b_1778532782494_4f3tj",
@@ -47336,7 +47970,7 @@
   },
   {
     "id": "b_1778532849175_op5nc",
-    "title": "La desenseñanza de Cameron Post",
+    "title": "La (des)enseñanza de Cameron Post",
     "authors": [
       "Emily M. Danforth"
     ],
@@ -47345,17 +47979,125 @@
     "synopsis": "Cuando los padres de Cameron Post mueren repentinamente en un accidente de coche, su primer pensamiento es de alivio. Alivio porque nunca sabrán que, horas antes, había estado besando a una chica.\n\nPero ese alivio no dura, y Cam pronto se ve obligada a mudarse con su conservadora tía Ruth y su bienintencionada pero irremediablemente anticuada abuela. Cam sabe que, a partir de ese momento, su vida cambiará para siempre. Sobrevivir en Miles City, Montana, significa mezclarse y dejar las cosas como están (como diría su abuela), y Cam se convierte en una experta en ambas cosas.",
     "pages": 480,
     "isbn": "9788416517572",
+    "wattpad": null,
+    "ship": [],
     "genres": [
       "Juvenil",
-      "Romance"
+      "Romance",
+      "Drama",
+      "Contemporánea",
+      "Psicológico"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
+    "subgenres": [
+      "Coming of Age",
+      "Autodescubrimiento",
+      "Queer",
+      "Coming Out",
+      "Familia",
+      "Small Town",
+      "Bullying"
+    ],
+    "identidades": [
+      "Lesbiana"
+    ],
+    "characters": [
+      "Estudiante"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93j2rc58g",
+        "nombre": "Cameron Post",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [
+          "Lesbiana"
+        ],
+        "edad": 12
+      }
+    ],
     "dinamicas": [],
-    "tropes": [],
+    "tropes": [
+      "Lesbian Awakening",
+      "Unrequited Love"
+    ],
+    "edad": [
+      "Young Adult (15–18)"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Montana",
+        "ciudad": "Miles City",
+        "localidad": null,
+        "lugares": [
+          "Casa de Cameron en Miles City",
+          "Casa de la abuela Post",
+          "Casa de la tía Ruth",
+          "Rancho de los Klauson",
+          "Rancho de la familia Taylor",
+          "Apartamento de Coley en el centro de Miles City",
+          "Centro de orientación estudiantil",
+          "Iglesia presbiteriana",
+          "Gates of Praise y grupo juvenil Firepower",
+          "Cine Montana",
+          "Antiguo hospital Santo Rosario",
+          "Piscina municipal de Scanlan y su puesto de socorrismo",
+          "Lago Scanlan",
+          "Lago Quake",
+          "Campamento de Rock Creek",
+          "Recinto ferial",
+          "Centro cristiano y escuela Promesa de Dios",
+          "Capilla",
+          "Hospital de Bozeman",
+          "Biblioteca pública de Bozeman",
+          "Aeropuerto de Billings"
+        ]
+      }
+    ],
+    "epoca": "Años 90",
+    "periodo": "1989",
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Instituto",
+      "Pueblo pequeño",
+      "Campo",
+      "Hospital",
+      "Ciudad"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
     "ambientacion": [],
+    "content_warnings": [
+      "Abuso de Poder",
+      "Abuso Emocional / Gaslighting",
+      "Abuso Sexual",
+      "Acoso Sexual",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Autolesión",
+      "Conflictos Familiares",
+      "Distanciamiento Familiar / Rechazo",
+      "Drogas / Consumo de Sustancias",
+      "Homofobia",
+      "Infidelidad",
+      "Lesbofobia",
+      "Manipulación Psicológica",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Outing (revelar orientación sin consentimiento)",
+      "PTSD / Trauma",
+      "Queerofobia / LGTBfobia",
+      "Sin Consentimiento (Non-Con)",
+      "Violencia Gráfica"
+    ],
     "spicy": 3,
+    "rapidez_romance": 0,
     "formato": null,
     "adaptacion": "Tiene película",
     "pantalla": {
@@ -47371,6 +48113,7 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -47381,15 +48124,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "Estados Unidos"
-    ],
-    "spine_color": "#d2710f",
-    "ubicaciones": null
+    "spine_color": "#d2710f"
   },
   {
     "id": "b_1778532905819_oo3kl",
@@ -47718,22 +48460,29 @@
       "Romance",
       "Contemporánea",
       "Drama",
-      "Comedia Romántica"
+      "Comedia Romántica",
+      "New Adult"
     ],
     "subgenres": [
       "Baihee 🐉",
       "Erótica",
       "Familia",
       "Queer",
-      "Autodescubrimiento"
+      "Autodescubrimiento",
+      "Feminismo"
     ],
     "identidades": [
-      "Femme"
+      "Femme",
+      "Lesbiana"
     ],
     "characters": [
       "Camarera",
       "Diseñadora / Arquitecta",
-      "Ejecutiva / Directiva"
+      "Ejecutiva / Directiva",
+      "Costurera",
+      "Diseñadora de moda",
+      "Contable / Financiera",
+      "Empresaria"
     ],
     "protagonistas": [
       {
@@ -47757,18 +48506,49 @@
           "Femme"
         ],
         "edad": null
+      },
+      {
+        "id": "pmy93ld3iein",
+        "nombre": "Kanao Nash",
+        "profesiones": [
+          "Costurera"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 24
+      },
+      {
+        "id": "pmy93ld3ixzp",
+        "nombre": "Elizabeth Macmillan",
+        "profesiones": [
+          "Contable / Financiera"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 30
       }
     ],
     "dinamicas": [
-      "Femme × Femme"
+      "Femme × Femme",
+      "Fría × Cálida",
+      "Rich × Poor",
+      "Dominante × Sumisa"
     ],
     "tropes": [
       "Forbidden Love",
       "Forced Proximity",
       "Secret Relationship",
-      "Opposites Attract"
+      "Opposites Attract",
+      "Lesbian Awakening",
+      "Sex Toys / Juguetes Sexuales"
     ],
-    "edad": [],
+    "edad": [
+      "New Adult (18–24)",
+      "25–39"
+    ],
     "pais_cultura": [
       "Estados Unidos"
     ],
@@ -47778,7 +48558,22 @@
         "region": "Tennessee",
         "ciudad": "Nashville",
         "localidad": null,
-        "lugares": []
+        "lugares": [
+          "Mansión de la familia Macmillan",
+          "Jardín y cobertizo de la mansión",
+          "Casa de la tía Olga",
+          "Apartamento de Elizabeth",
+          "Despacho privado de inversiones de Elizabeth",
+          "Taller de diseño de Anabel Eaton",
+          "Hotel donde Elizabeth se encuentra con Samantha",
+          "Hotel donde Elizabeth tiene una cita con Ginna",
+          "Club deportivo",
+          "Restaurante italiano",
+          "Biblioteca de la mansión",
+          "Museo de arte",
+          "Centro comercial",
+          "Hospital con un ala destinada a pacientes con cáncer. Los establecimientos y edificios no reciben nombres propios en el EPUB"
+        ]
       },
       {
         "pais": "Estados Unidos",
@@ -47805,12 +48600,32 @@
     "periodo": null,
     "tipo_mundo": "Realista",
     "entornos": [
-      "Oficina"
+      "Oficina",
+      "Ciudad",
+      "Empresa",
+      "Hospital",
+      "Restaurante",
+      "Isla"
     ],
     "idioma_original": "Español",
     "pais_origen": null,
     "ambientacion": [],
-    "content_warnings": [],
+    "content_warnings": [
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Acoso / Hostigamiento",
+      "Acoso Sexual",
+      "Clasismo",
+      "Conflictos Familiares",
+      "Consentimiento Dudoso (Dub-Con)",
+      "Depresión",
+      "Homofobia",
+      "Infidelidad",
+      "Racismo",
+      "Secuestro / Cautiverio",
+      "Sin Consentimiento (Non-Con)",
+      "Violencia sobre Personajes Secundarios"
+    ],
     "spicy": 5,
     "rapidez_romance": 4,
     "formato": "Trilogía",
@@ -47818,6 +48633,7 @@
     "sagaName": "Los matices del corazón",
     "sagaNum": 1,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -47830,6 +48646,7 @@
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -48290,21 +49107,138 @@
     "authors": [
       "Shamim Sarif"
     ],
-    "year": 2008,
+    "year": 2010,
     "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1468612933i/26183248.jpg",
     "synopsis": "Tala, palestina residente en Londres, está inmersa en los preparativos de su inminente boda en Oriente Próximo cuando conoce a Leyla, una chica británica de origen indio que sale con su mejor amigo. Aunque la cristiana y enérgica Tala y la musulmana y tímida Leyla no pueden ser más diferentes entre sí, de inmediato surge una atracción que va más allá de la amistad. A medida que se acerca la fecha de la boda las tensiones van en aumento, hasta que Tala no puede seguir eludiendo el momento de sincerarse consigo misma.",
     "pages": 231,
     "isbn": "9788492813315",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Coming Out",
+      "Queer",
+      "Familia",
+      "Interracial",
+      "Small Town",
+      "Feminismo"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana"
+    ],
+    "characters": [
+      "Empresaria",
+      "Escritora"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93jhypugy",
+        "nombre": "Tala",
+        "profesiones": [
+          "Empresaria"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 28
+      },
+      {
+        "id": "pmy93jhypat0",
+        "nombre": "Leyla",
+        "profesiones": [
+          "Escritora"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 23
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme"
+    ],
+    "tropes": [
+      "Opposites Attract",
+      "Forbidden Love",
+      "Lesbian Awakening",
+      "Unrequited Love",
+      "Workplace Romance"
+    ],
+    "edad": [
+      "25–39",
+      "New Adult (18–24)"
+    ],
+    "pais_cultura": [
+      "Reino Unido"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Reino Unido",
+        "region": "Inglaterra",
+        "ciudad": "Londres",
+        "localidad": null,
+        "lugares": [
+          "Amán: mansión familiar de Tala",
+          "Casa de sus padres",
+          "Residencia familiar de Hani",
+          "Restaurantes",
+          "Zonas comerciales y barrios acomodados",
+          "Londres: casa de Leyla y su familia",
+          "Oficina de la empresa familiar",
+          "Apartamento de Tala",
+          "Cafeterías",
+          "Parque",
+          "Tiendas",
+          "Calles de la ciudad y hotel donde se alojan Tala y Leyla",
+          "Oxford: universidad y facultad donde se celebran las conferencias",
+          "Museos",
+          "Restaurantes y hotel en el que comparten habitación"
+        ]
+      },
+      {
+        "pais": "Jordania",
+        "region": null,
+        "ciudad": "Amán",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Ciudad",
+      "Oficina",
+      "Empresa",
+      "Universidad",
+      "Cafetería",
+      "Restaurante",
+      "Viaje"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "Reino Unido"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Alcohol",
+      "Conflictos Familiares",
+      "Distanciamiento Familiar / Rechazo",
+      "Homofobia",
+      "Lesbofobia",
+      "Infidelidad",
+      "Manipulación Psicológica",
+      "Misoginia"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 3,
     "formato": null,
     "adaptacion": "Tiene película",
     "pantalla": {
@@ -48320,6 +49254,7 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -48330,15 +49265,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "Reino Unido"
-    ],
-    "spine_color": "#342c19",
-    "ubicaciones": null
+    "spine_color": "#342c19"
   },
   {
     "id": "b_1778571430132_oyyn9",
@@ -190205,5 +191139,2579 @@
     "my_rec": false,
     "my_rec_categories": [],
     "spine_color": "#6e7847"
+  },
+  {
+    "id": "b_1798571192158_ssgak",
+    "title": "Big Swiss",
+    "authors": [
+      "Jen Beagin"
+    ],
+    "year": 2023,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1653958990i/60701439.jpg",
+    "synopsis": "Greta vive con su amiga Sabine en una antigua granja holandesa en Hudson, Nueva York. La casa no está renovada, sin aislamiento y llena de abejas. Greta pasa sus días transcribiendo sesiones de terapia para un entrenador de sexo que se hace llamar OM. Ella se enamora de su nuevo cliente, una mujer casada reprimida a la que se refiere cariñosamente como Big Swiss.\n\nUn día, Greta reconoce la voz de Big Swiss en la ciudad y rápidamente se enredan. Si bien Big Swiss no sabe que Greta ha escuchado a escondidas sus intercambios más íntimos, Greta nunca ha sido más ella misma con nadie. Su atracción por Big Swiss anula su culpabilidad y hará cualquier cosa para sostener la relación...",
+    "pages": 336,
+    "isbn": "9781982153106",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Contemporánea",
+      "Romance",
+      "Drama",
+      "Aventura",
+      "Psicológico"
+    ],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Bisexual",
+      "Small Town",
+      "Familia",
+      "Crimen",
+      "Queer"
+    ],
+    "identidades": [
+      "Bisexual",
+      "Introvertida",
+      "Caos",
+      "Femme",
+      "Ice Queen",
+      "Control"
+    ],
+    "characters": [
+      "Marketing / Ventas",
+      "Transcriptora de sesiones de terapia sexual",
+      "De pareja",
+      "Doctora / Médica"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy92u88hlen",
+        "nombre": "Greta Work",
+        "profesiones": [
+          "Transcriptora de sesiones de terapia sexual",
+          "De pareja"
+        ],
+        "identidades": [
+          "Bisexual",
+          "Introvertida",
+          "Caos"
+        ],
+        "edad": 45
+      },
+      {
+        "id": "pmy92u88hdmq",
+        "nombre": "Flavia Eloise W",
+        "profesiones": [
+          "Doctora / Médica"
+        ],
+        "identidades": [
+          "Femme",
+          "Bisexual",
+          "Ice Queen",
+          "Control"
+        ],
+        "edad": 28
+      }
+    ],
+    "dinamicas": [
+      "Rich × Poor",
+      "Caos × Control",
+      "Fría × Cálida",
+      "Seria × Divertida",
+      "Top × Bottom"
+    ],
+    "tropes": [
+      "Age Gap",
+      "Strangers to Lovers",
+      "Secret Relationship",
+      "Forbidden Love",
+      "Opposites Attract",
+      "Rich / Poor Romance",
+      "Jealousy Trope",
+      "Love Triangle",
+      "Bi Awakening",
+      "Toaster Oven"
+    ],
+    "edad": [
+      "+40",
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Nueva York",
+        "ciudad": "Hudson",
+        "localidad": null,
+        "lugares": [
+          "Granja holandesa de Sabine construida en 1737",
+          "Parque para perros y bosque",
+          "Casa moderna de Flavia y Luke junto al lago Sleepy Hollow",
+          "Oficina de Om",
+          "Cafetería Cathedral",
+          "Bar Farmacy",
+          "Bar Cousin's",
+          "Lil' Deb's Oasis y su callejón",
+          "Calle Warren",
+          "Establo de los burros",
+          "Campamento de equitación en Sierra Nevada (recuerdo"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": "2018",
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Pueblo pequeño",
+      "Campo",
+      "Oficina",
+      "Cafetería",
+      "Ciudad"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abuso de Poder",
+      "Abuso Emocional / Gaslighting",
+      "Abuso Infantil",
+      "Abuso Sexual",
+      "Acoso / Hostigamiento",
+      "Acoso Sexual",
+      "Alcohol",
+      "Autolesión",
+      "Bifobia",
+      "Bullying",
+      "Conflictos Familiares",
+      "Consentimiento Dudoso (Dub-Con)",
+      "Contenido Adulto (R18)",
+      "Crueldad Animal",
+      "Depresión",
+      "Disociación",
+      "Drogas / Consumo de Sustancias",
+      "Enfermedad Mental",
+      "Homofobia",
+      "Ideación Suicida",
+      "Infertilidad / Pérdida Gestacional",
+      "Infidelidad",
+      "Lesbofobia",
+      "Maltrato / Muerte de Animal",
+      "Maltrato Físico",
+      "Manipulación Psicológica",
+      "Misoginia",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Outing (revelar orientación sin consentimiento)",
+      "Pensamientos Intrusivos / TOC",
+      "Prostitución / Trabajo Sexual",
+      "PTSD / Trauma",
+      "Relación Tóxica",
+      "Secuestro / Cautiverio",
+      "Sobredosis",
+      "Stalking",
+      "Suicidio / Intento de Suicidio",
+      "Trastorno Bipolar",
+      "Trastornos Alimentarios",
+      "Trauma Mental",
+      "Trauma Religioso",
+      "Violencia Doméstica",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 4,
+    "formato": null,
+    "adaptacion": null,
+    "sagaName": null,
+    "sagaNum": null,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571230533_gbr22",
+    "title": "As You Wake, Break the Shell",
+    "authors": [
+      "Becky Chambers"
+    ],
+    "year": 2026,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1776568973i/246522091.jpg",
+    "synopsis": "La vida en el planeta de la fortuna pobre en recursos es un desafío, pero para sus habitantes, es el hogar. Para dos de ellos, Signy y Cora, esta casa ya no será suficiente.\n\nSigny es una botánica brillante pero reclusa que bio-imprime la medicina de su pequeña tienda de plantas, a menudo doblando las reglas para ayudar a aquellos que el sistema deja atrás. Su vida está llena del verde de su tienda, la calidez de su único amigo anciano y la tranquila determinación de ayudar a los demás sin ponerse en peligro.\n\nCora es un piloto de Rorqual, uno de los pocos con la capacidad única de navegar por los enormes barcos vivos que conectan los asentamientos dispersos de su sistema solar. Su vínculo con su Rorqual, Colibri, es profundo, una conexión que es tanto su mayor don como una amenaza para su carrera.\n\nEs esa amenaza, la \"mindbleed\", un peligroso efecto secundario de su pilotaje, lo que la lleva a la tienda de Signy, y su apariencia pone signos en el peligro que tanto teme. Pero pronto es evidente que no se trata solo de perder su licencia: este delicado equilibrio entre riesgo y confianza tiene el potencial de cambiar todo para ellos.\n\nContado en un cronograma alterno de su unión inicial y un futuro no tan lejano donde han encontrado la dicha doméstica, esta es una historia angustiosa e inquietante, sincera y esperanzadora. A través de una historia de amor centrada en la supervivencia, se nos da una idea de lo mejor de lo que hace Becky Chambers en su escritura: explorar lo que significa ser humano y lo que significa unirse.",
+    "pages": 454,
+    "isbn": "9780062936080",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Ciencia Ficción",
+      "Romance",
+      "Drama"
+    ],
+    "subgenres": [
+      "Familia"
+    ],
+    "identidades": [
+      "Femme",
+      "Introvertida",
+      "Grumpy",
+      "Nerd",
+      "Sunshine"
+    ],
+    "characters": [
+      "Científica",
+      "Piloto"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy92v84ae5t",
+        "nombre": "Signy Keller",
+        "profesiones": [
+          "Científica"
+        ],
+        "identidades": [
+          "Femme",
+          "Introvertida",
+          "Grumpy",
+          "Nerd"
+        ],
+        "edad": 33
+      },
+      {
+        "id": "pmy92v84ay2k",
+        "nombre": "Cora Marten",
+        "profesiones": [
+          "Piloto"
+        ],
+        "identidades": [
+          "Sunshine"
+        ],
+        "edad": 31
+      }
+    ],
+    "dinamicas": [
+      "Grumpy × Sunshine",
+      "Introvertida × Extrovertida",
+      "Seria × Divertida"
+    ],
+    "tropes": [
+      "Strangers to Lovers",
+      "Forced Proximity",
+      "Found Family",
+      "Hurt/Comfort",
+      "Opposites Attract",
+      "Conexión Mental / Bond",
+      "Stranded Together"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Mundo fantástico"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Mundo fantástico",
+        "region": "Planeta Fortune y anillo de Solace",
+        "ciudad": "The Berth",
+        "localidad": null,
+        "lugares": [
+          "Tienda de plantas J Street en Midtown",
+          "Apartamento 206 de Mountain Hearth",
+          "Apartamento de Signy en la balsa dieciséis",
+          "Establos",
+          "Cafetería Hopscotch",
+          "Bar Brick",
+          "Comisaría de la balsa seis"
+        ]
+      }
+    ],
+    "epoca": "Futurista",
+    "periodo": null,
+    "tipo_mundo": "Ciencia ficción",
+    "entornos": [
+      "Ciudad",
+      "Pueblo pequeño",
+      "Cafetería"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Aborto",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Autolesión",
+      "Conflictos Familiares",
+      "Contenido Adulto (R18)",
+      "Crueldad Animal",
+      "Depresión",
+      "Disociación",
+      "Drogas / Consumo de Sustancias",
+      "Enfermedad Terminal",
+      "Infertilidad / Pérdida Gestacional",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "PTSD / Trauma",
+      "Trauma Mental"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 3,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "As You Wake, Break the Shell",
+    "sagaNum": 1,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571348600_9i6eg",
+    "title": "Gamebreaker",
+    "authors": [
+      "Nora Fares"
+    ],
+    "year": 2026,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1786564801i/256818563.jpg",
+    "synopsis": "Cameron Russo odia a Harper Dubose.\n\nLo cual sería mucho más convincente si no quisiera quitarse la ropa.\n\nCam es el gruñón e intimidante capitán de Fashion City Fangs. Harper es un microinfluencer posiblemente más gruñón que no sabe absolutamente nada de baloncesto y de alguna manera ha decidido que Cam molesto cuenta como un pasatiempo.\n\nEllos discuten. Ellos deslumbran. Coquetean exclusivamente por accidente.\n\nY luego Harper descubre que decirle qué hacer es significativamente más atractivo cuando Cam es el que dice.\n\nEsto se está yendo de las manos.\n\nDesafortunadamente, debajo de toda esa irritación mutua hay un problema aún mayor: Harper es orgullosamente bisexual y se niega a ser el secreto de nadie. Cam está a la gente que ama, pero ¿sabiendo al mundo entero?\n\nPrefiere jugar una temporada entera con un esguince de tobillo.\n\nNinguno de los dos se va a enamorar.\n\nObviamente.\n\nNi siquiera se gustan.\n\nGameBreaker es un romance deportivo sáfico lleno de vapor que presenta enemigos verdaderos para los amantes, Grumpy/Sunshine, una agonizante combustión lenta, dinámica D/S, familia encontrada, bromas armadas y dos mujeres descubriendo que te odio y que te quites la ropa son peligrosamente fáciles de confundir",
+    "pages": 481,
+    "isbn": "9798982123060",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Contemporánea",
+      "Drama"
+    ],
+    "subgenres": [
+      "Deporte",
+      "Coming Out",
+      "Bisexual",
+      "Celebridad",
+      "Familia",
+      "Queer",
+      "Autodescubrimiento",
+      "BDSM"
+    ],
+    "identidades": [
+      "Femme",
+      "Bisexual",
+      "Caos",
+      "Sunshine",
+      "Masc",
+      "Lesbiana",
+      "Control",
+      "Grumpy",
+      "Introvertida"
+    ],
+    "characters": [
+      "Empleada",
+      "Deportista"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy92xqi5jz6",
+        "nombre": "Harper Amara DuBose",
+        "profesiones": [
+          "Empleada"
+        ],
+        "identidades": [
+          "Femme",
+          "Bisexual",
+          "Caos",
+          "Sunshine"
+        ],
+        "edad": 29
+      },
+      {
+        "id": "pmy92xqi5vnf",
+        "nombre": "Cameron Juliana Russo",
+        "profesiones": [
+          "Deportista"
+        ],
+        "identidades": [
+          "Masc",
+          "Lesbiana",
+          "Control",
+          "Grumpy",
+          "Introvertida"
+        ],
+        "edad": 34
+      }
+    ],
+    "dinamicas": [
+      "Masc × Femme",
+      "Grumpy × Sunshine",
+      "Caos × Control",
+      "Famosa × Anónima",
+      "Dominante × Sumisa",
+      "Introvertida × Extrovertida",
+      "Seria × Divertida"
+    ],
+    "tropes": [
+      "Enemies to Lovers",
+      "Strangers to Lovers",
+      "Opposites Attract",
+      "One Night Stand → More",
+      "Coming Out tardío",
+      "Jealousy Trope",
+      "Hurt/Comfort",
+      "Found Family"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "California",
+        "ciudad": "Fashion City",
+        "localidad": null,
+        "lugares": [
+          "Estadio de las Fangs y su túnel",
+          "Casa de Cameron en las colinas",
+          "Apartamento de Harper en el Distrito de las Artes",
+          "Oficina de Reliant Insurance",
+          "Bar Sidebar",
+          "Salón de la gala benéfica Stars Align",
+          "Cancha al aire libre de la clínica juvenil",
+          "Casa de Laine",
+          "Oficina de Bianca Bardot",
+          "Casa de los Russo en Providence"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Ciudad",
+      "Oficina"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Autolesión",
+      "Conflictos Familiares",
+      "Contenido Adulto (R18)",
+      "Distanciamiento Familiar / Rechazo",
+      "Homofobia",
+      "Manipulación Psicológica",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "PTSD / Trauma",
+      "Queerofobia / LGTBfobia",
+      "Trauma Religioso",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 5,
+    "rapidez_romance": 3,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Fashion City Breakers",
+    "sagaNum": 1,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571440879_qcptx",
+    "title": "The Duke's Sister and I",
+    "authors": [
+      "Emma-Claire Sunday"
+    ],
+    "year": 2024,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1741644336i/203993998.jpg",
+    "synopsis": "¡Una historia de amor sáfica y fascinante llena de ingenio y alegría extraña, el romance de debut de Regency del domingo de Emma-Claire te dejará desmayado!\n\nSe supone que se casa con un duque...\n\n¡Pero es su hermana a la que no puede apartar los ojos!\n\nComo la debutante más demandada de la tonelada, debería ser fácil para la señorita Loretta Linfield encontrar al marido perfecto. Entonces, la razón por la que se embarca en su tercera temporada soltera es un rompecabezas que nadie puede resolver. No menos Loretta! Hasta que conozca a Charlotte Sterlington... la hermana de su nuevo pretendiente, el duque de Colchester, es todo lo que Loretta, reprimido y apropiado, no es: ¡audaz, atrevida e insolente! Pero Charlotte también es todo lo que Loretta se encuentra deseando…",
+    "pages": 279,
+    "isbn": "9781038936875",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Histórica",
+      "Drama"
+    ],
+    "subgenres": [
+      "Queer",
+      "Autodescubrimiento",
+      "Feminismo",
+      "Familia",
+      "Coming Out"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana",
+      "Introvertida",
+      "Control",
+      "Nerd",
+      "Caos"
+    ],
+    "characters": [
+      "Artista"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy92zpulvpz",
+        "nombre": "Loretta Linfield",
+        "profesiones": [],
+        "identidades": [
+          "Femme",
+          "Lesbiana",
+          "Introvertida",
+          "Control",
+          "Nerd"
+        ],
+        "edad": 21
+      },
+      {
+        "id": "pmy92zpulupr",
+        "nombre": "Charlotte Rose Sterlington",
+        "profesiones": [
+          "Artista"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana",
+          "Caos"
+        ],
+        "edad": 25
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Caos × Control",
+      "Introvertida × Extrovertida",
+      "Veterana × Novata",
+      "Fría × Cálida",
+      "Switch × Switch"
+    ],
+    "tropes": [
+      "Forbidden Love",
+      "Secret Relationship",
+      "Lesbian Awakening",
+      "Love Triangle",
+      "Arranged Marriage",
+      "Strangers to Lovers",
+      "Opposites Attract",
+      "Jealousy Trope",
+      "Found Family"
+    ],
+    "edad": [
+      "New Adult (18–24)",
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Reino Unido"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Reino Unido",
+        "region": "Inglaterra",
+        "ciudad": "Londres",
+        "localidad": null,
+        "lugares": [
+          "Casa y biblioteca de los Linfield en Mayfair",
+          "Casa y jardín de los Sterlington",
+          "Invernadero y estudio de pintura en la finca de los Fletcher",
+          "Residencia de Lady Castlereagh",
+          "Piso de Nathaniel en Albany",
+          "Hotel balneario del tío Steven en Worthing"
+        ]
+      }
+    ],
+    "epoca": "Histórica",
+    "periodo": "1824",
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Ciudad",
+      "Estudio artístico",
+      "Campo"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Acoso / Hostigamiento",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Clasismo",
+      "Conflictos Familiares",
+      "Contenido Adulto (R18)",
+      "Enfermedad Mental",
+      "Enfermedad Terminal",
+      "Infidelidad",
+      "Lesbofobia",
+      "Manipulación Psicológica",
+      "Misoginia",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Pornografía de Venganza",
+      "Queerofobia / LGTBfobia",
+      "Stalking",
+      "Trauma Religioso",
+      "Vergüenza Sexual (Slut Shaming)",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 3,
+    "formato": null,
+    "adaptacion": null,
+    "sagaName": null,
+    "sagaNum": null,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571487396_28tes",
+    "title": "The Fortune Hunter's Guide to Love",
+    "authors": [
+      "Emma-Claire Sunday"
+    ],
+    "year": 2025,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1747285751i/220788076.jpg",
+    "synopsis": "¿Esta cínica cazadora de fortunas encontrará su verdadera pareja? Descúbrelo en este encantador romance histórico sáfico\n\n¿Cómo puede Lady Sylvia salvarse de la ruina financiera?\n\nPaso 1: Muévase a la playa para el verano, donde no habrá escasez de vacaciones de solteros ricos.\n\nPaso 2: Llegue a un acuerdo con el granjero local Si Hannah puede ayudar a Sylvia a empacar a un esposo rico, Sylvia financiará el sueño de Hannah de abrir una tienda de quesos.\n\nPaso 3: Encanta su camino hacia los almuerzos, fiestas y bailes exclusivos, pero no empieces a confundir la amistad con sentimientos románticos por Hannah.\n\nPaso 4: ¡Concéntrate en su plan de caza de fortuna y no dejes que su corazón se deje llevar por su inesperado y mágico beso con Hannah!",
+    "pages": 272,
+    "isbn": "9780369769190",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Histórica"
+    ],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Familia",
+      "Small Town",
+      "Feminismo",
+      "Queer"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana",
+      "Introvertida"
+    ],
+    "characters": [
+      "Granjera"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy930rw6jt0",
+        "nombre": "Sylvia Queensbury",
+        "profesiones": [
+          "Granjera"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 19
+      },
+      {
+        "id": "pmy930rw68os",
+        "nombre": "Hannah Wickersham",
+        "profesiones": [
+          "Granjera"
+        ],
+        "identidades": [
+          "Femme",
+          "Introvertida"
+        ],
+        "edad": 19
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Introvertida × Extrovertida",
+      "Mentora × Aprendiz",
+      "Veterana × Novata"
+    ],
+    "tropes": [
+      "Strangers to Lovers",
+      "Friends to Lovers",
+      "Opposites Attract",
+      "Lesbian Awakening",
+      "Workplace Romance",
+      "Secret Relationship",
+      "Forbidden Love",
+      "Hurt/Comfort"
+    ],
+    "edad": [
+      "New Adult (18–24)"
+    ],
+    "pais_cultura": [
+      "Reino Unido"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Reino Unido",
+        "region": "Inglaterra",
+        "ciudad": "Heene",
+        "localidad": null,
+        "lugares": [
+          "Granja Wickersham",
+          "Cabaña de las Queensbury en la propiedad de los Pyle",
+          "Casa de reuniones cuáquera",
+          "Tienda de segunda mano",
+          "Taller de la modista Opal Hayes",
+          "Bar de ostras de Alister Coyle",
+          "Casa de vacaciones de los Fitzroy",
+          "Marino Mansion y su huerto de higos",
+          "Casa de Henry Marshall",
+          "Casa de Lord Bogsworth",
+          "Playa"
+        ]
+      }
+    ],
+    "epoca": "Histórica",
+    "periodo": "1824",
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Pueblo pequeño",
+      "Campo",
+      "Ciudad"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Acoso Sexual",
+      "Bullying",
+      "Clasismo",
+      "Conflictos Familiares",
+      "Contenido Adulto (R18)",
+      "Distanciamiento Familiar / Rechazo",
+      "Manipulación Psicológica",
+      "Misoginia",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Queerofobia / LGTBfobia",
+      "Vergüenza Sexual (Slut Shaming)"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 3,
+    "formato": null,
+    "adaptacion": null,
+    "sagaName": null,
+    "sagaNum": null,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571543231_d1o69",
+    "title": "Wolf Shirt & High Heels",
+    "authors": [
+      "Evie Marque"
+    ],
+    "year": 2024,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1762616602i/221174532.jpg",
+    "synopsis": "Coquetear en el trabajo nunca se ha sentido tan intenso, o tan real.\n\nLo último que necesitaba Ramona St. Germaine era la humillación pública el día de su boda. Sin embargo, el universo tenía planes diferentes, dejándola desanimada y cuestionando todo: amistades, lealtad y su propio juicio. Pronto se entera de la culpable detrás de su compromiso único que cae a Quinn Archer. Después de un poco de investigación en Internet, Ramona encuentra a Quinn. Podía enfrentarla y seguir adelante, fácil. Bueno, fácil si ignora su atracción mutua.\n\nQuinn Archer prospera en el paisaje gris y predecible de su trabajo corporativo. Entonces, imagina su conmoción cuando toma el mismo café que la mujer más intrigante que jamás haya conocido. A pesar de las habilidades sociales menos que estelares de Quinn, su química la atrae y esa previsibilidad pasa a un segundo plano.\n\nWolf Shirt & High Heels es un romance lésbico contemporáneo en tercera persona íntimo y divertido que rebosa de bromas, tensión de combustión lenta, tonterías de oficina, besos sinceros y curación.",
+    "pages": 482,
+    "isbn": null,
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Contemporánea",
+      "Comedia Romántica"
+    ],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Familia",
+      "Interracial"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana",
+      "Nerd",
+      "Caos",
+      "Sunshine",
+      "Introvertida",
+      "Ice Queen",
+      "Control"
+    ],
+    "characters": [
+      "Diseñadora / Arquitecta",
+      "Marketing / Ventas"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy931mf9l1l",
+        "nombre": "Ramona St. Germaine",
+        "profesiones": [
+          "Diseñadora / Arquitecta"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana",
+          "Nerd",
+          "Caos",
+          "Sunshine"
+        ],
+        "edad": 34
+      },
+      {
+        "id": "pmy931mfaim6",
+        "nombre": "Quinn Nari Archer",
+        "profesiones": [
+          "Marketing / Ventas"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana",
+          "Introvertida",
+          "Ice Queen",
+          "Control",
+          "Nerd"
+        ],
+        "edad": 36
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Introvertida × Extrovertida",
+      "Ice Queen × Sunshine",
+      "Caos × Control",
+      "Seria × Divertida",
+      "Switch × Switch"
+    ],
+    "tropes": [
+      "Workplace Romance",
+      "Strangers to Lovers",
+      "Opposites Attract",
+      "Secret Relationship",
+      "Hurt/Comfort",
+      "Love Triangle",
+      "Unrequited Love",
+      "Jealousy Trope",
+      "Found Family",
+      "Sex Toys / Juguetes Sexuales"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Nueva York",
+        "ciudad": "Nueva York",
+        "localidad": null,
+        "lugares": [
+          "Cafetería gratuita del último piso",
+          "Apartamento de Quinn en Williamsburg",
+          "Apartamento de Ramona",
+          "Holly en Park Slope",
+          "Apartamento de Lydia",
+          "Casa de Flo",
+          "Casa de Tara y Graham al norte del estado",
+          "Restaurante EAT AURA NYC",
+          "Zoológico de Prospect Park",
+          "Paseo marítimo de Brooklyn Heights",
+          "Hotel en los Poconos"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Oficina",
+      "Empresa",
+      "Ciudad",
+      "Cafetería",
+      "Restaurante"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abandono",
+      "Abuso de Poder",
+      "Acoso Cibernético",
+      "Acoso Sexual",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Bullying",
+      "Conflictos Familiares",
+      "Contenido Adulto (R18)",
+      "Distanciamiento Familiar / Rechazo",
+      "Homofobia",
+      "Infertilidad / Pérdida Gestacional",
+      "Manipulación Psicológica",
+      "Misoginia",
+      "PTSD / Trauma",
+      "Relación Tóxica"
+    ],
+    "spicy": 5,
+    "rapidez_romance": 4,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Kissing At Work",
+    "sagaNum": 1,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571595296_cwn63",
+    "title": "Hot Tea & Bird Calls",
+    "authors": [
+      "Evie Marque"
+    ],
+    "year": 2025,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1777626754i/239979336.jpg",
+    "synopsis": "Un romance escenificado, pausas para el té y un verano lleno de sorpresas.\n\nCelene Vale no planeaba dejar su vida curada en Manhattan por la vieja casa de verano hortera de su familia. Renovaciones, una nueva fachada, arreglos tangibles, incluso si no es útil. Una vez que se venda, estará fuera de su cabello y puede pasar a lo que realmente le sirve. Si tan solo su familia pudiera ser actualizada junto con él.\n\nSkye Florentine no es ajena a dejar que su cabeza se deslice hacia las nubes. La naturaleza y la gestión de una tienda de arte local generalmente la mantienen conectada, pero está inquieta por más. Un encuentro casual arroja a Celene a su mundo, y de repente, incluso sus sueños despiertos no pueden competir.\n\n¿Pueden las citas falsas traer paz? ¿O los límites se difuminarán más allá de la reparación? De cualquier manera, ninguno de los dos se aleja sin cambios.\n\nHot Tea & Bird Calls es un acogedor romance lésbico contemporáneo en tercera persona en tercera persona con calor de construcción lenta, bromas burlas, vibraciones de verano y un toque de woo. Libro #2 de la serie Kissing at Work, pero se puede leer de forma independiente.",
+    "pages": 438,
+    "isbn": null,
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Contemporánea"
+    ],
+    "subgenres": [
+      "Small Town",
+      "Familia",
+      "Autodescubrimiento"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana",
+      "Introvertida",
+      "Control",
+      "Ice Queen"
+    ],
+    "characters": [
+      "Consultora",
+      "Artista"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy932pojwtr",
+        "nombre": "Celene Vale",
+        "profesiones": [
+          "Consultora"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana",
+          "Introvertida",
+          "Control",
+          "Ice Queen"
+        ],
+        "edad": 36
+      },
+      {
+        "id": "pmy932poj90s",
+        "nombre": "Skye Florentine",
+        "profesiones": [
+          "Artista"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana",
+          "Introvertida"
+        ],
+        "edad": 36
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Fría × Cálida",
+      "Ice Queen × Softie",
+      "Switch × Switch"
+    ],
+    "tropes": [
+      "Fake Relationship",
+      "Childhood Friends",
+      "Friends to Lovers",
+      "Opposites Attract",
+      "Hurt/Comfort",
+      "Jealousy Trope"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Montes Pocono",
+        "ciudad": "Yielding",
+        "localidad": null,
+        "lugares": [
+          "Casa de verano de los Vale en Goldfinch Lane",
+          "Lago Harrier",
+          "Casa de Luce y estudio secreto de Skye",
+          "Centro recreativo",
+          "Heladería Nell's",
+          "Lago Red Clover",
+          "Lugar del abedul en Whitetail Circle",
+          "Finca de June",
+          "Apartamento de Celene en el Upper West Side",
+          "Apartamento de Byron",
+          "Hospital"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Pueblo pequeño",
+      "Ciudad",
+      "Campo",
+      "Hospital"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abandono",
+      "Alcohol",
+      "Bullying",
+      "Conflictos Familiares",
+      "Contenido Adulto (R18)",
+      "Distanciamiento Familiar / Rechazo",
+      "Homofobia",
+      "Muerte de un Ser Querido",
+      "Parto / Complicaciones"
+    ],
+    "spicy": 5,
+    "rapidez_romance": 3,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Kissing at Work",
+    "sagaNum": 2,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571635126_93gsy",
+    "title": "Soft Life & Right Swipes",
+    "authors": [
+      "Evie Marque"
+    ],
+    "year": 2026,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1795221109i/266726431.jpg",
+    "synopsis": "Su rivalidad parece profesional. Su química, no tanto.\n\nNadine Hayes es una mujer nacida en el privilegio y lo abraza. Comodidad, acceso, un círculo de personas en las que confía: está perfectamente contenta. Dejando a un lado la crítica sobre la máquina corporativa, tiene la intención de asumir el papel principal de su madre Maxine en una empresa de bienestar digital. Es un legado predecible pero bienvenido, sin que nada ni nadie se interponga en su camino.\n\nVanessa Sinclaire regresa a la ciudad de Nueva York, detrás de sus obligaciones familiares de años. Sobre todo. Aún así, está lista para finalmente priorizar el restablecimiento de su carrera, la búsqueda de apartamentos y la búsqueda de una conexión en Wily, una aplicación de citas sáficas. Los dos últimos son los más complicados, pero al menos tiene una posición alineada a través de su mentora y amiga, Maxine Hayes.\n\nEntonces Vanessa se encuentra con Nadine. Y tampoco está impresionado.\n\nSoft Life & Right Swipes es un romance lésbico contemporáneo en tercera persona en tercera persona repleto de bromas afiladas, proximidad forzada, calor de combustión lenta y dos sabores de Ice Queen.",
+    "pages": 504,
+    "isbn": "9798993150017",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Contemporánea"
+    ],
+    "subgenres": [
+      "Familia",
+      "Autodescubrimiento"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana",
+      "Ice Queen",
+      "Caos",
+      "Control"
+    ],
+    "characters": [
+      "Ejecutiva / Directiva"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy933gcj278",
+        "nombre": "Nadine Hayes",
+        "profesiones": [
+          "Ejecutiva / Directiva"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana",
+          "Ice Queen",
+          "Caos"
+        ],
+        "edad": 37
+      },
+      {
+        "id": "pmy933gckf8k",
+        "nombre": "Vanessa Sinclaire",
+        "profesiones": [
+          "Ejecutiva / Directiva"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana",
+          "Control"
+        ],
+        "edad": 40
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Caos × Control",
+      "Seria × Divertida",
+      "Switch × Switch"
+    ],
+    "tropes": [
+      "Enemies to Lovers",
+      "Rivals to Lovers",
+      "Workplace Romance",
+      "Strangers to Lovers",
+      "Forced Proximity",
+      "Roommates",
+      "Slow Burn",
+      "Secret Relationship",
+      "Opposites Attract",
+      "Hurt/Comfort",
+      "Jealousy Trope",
+      "Found Family"
+    ],
+    "edad": [
+      "25–39",
+      "+40"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Nueva York",
+        "ciudad": "Nueva York",
+        "localidad": null,
+        "lugares": [
+          "Loft de Nadine en Tribeca",
+          "Sede de ModernRefresh en SoHo",
+          "Hotel The Willtell y restaurante Hallow",
+          "Apartamento subarrendado de Vanessa en Midtown",
+          "Apartamento de Boerum Hill",
+          "Local de Cobble Hill",
+          "Bar clandestino",
+          "Restaurante de Fort Greene",
+          "Consulta médica del Upper East Side",
+          "Casa de Lena en el Bronx",
+          "Restaurante invernadero en DUMBO",
+          "Apartamento de Celene en West Village",
+          "Parque infantil",
+          "Reserva del Lago Harrier"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Oficina",
+      "Empresa",
+      "Ciudad",
+      "Restaurante"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abandono",
+      "Aborto",
+      "Abuso de Poder",
+      "Abuso Emocional / Gaslighting",
+      "Acoso Sexual",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Clasismo",
+      "Conflictos Familiares",
+      "Contenido Adulto (R18)",
+      "Distanciamiento Familiar / Rechazo",
+      "Embarazo Forzado",
+      "Gordofobia / Fobia Corporal",
+      "Homofobia",
+      "Infertilidad / Pérdida Gestacional",
+      "Lesbofobia",
+      "Misoginia",
+      "Muerte de un Ser Querido"
+    ],
+    "spicy": 5,
+    "rapidez_romance": 2,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Kissing at Work",
+    "sagaNum": 3,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571682473_7uuv3",
+    "title": "The Midnight Hunt",
+    "authors": [
+      "L.L. Raand"
+    ],
+    "year": 2010,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1387175669i/6773700.jpg",
+    "synopsis": "El médico Ryon Drake nunca ha sido bueno siguiendo el protocolo, por lo que no piensa dos veces antes de prestar atención de emergencia cuando la vida de una niña está en juego, incluso si la niña está en medio de la fiebre y cualquier mortali cuerdo debería saberlo mejor. No es el brillante dolor brillante de la mordedura o incluso las desgarradoras agonías de la fiebre lo que la convence todo en su vida ha cambiado. Es la forma en que se siente acerca de la rubia con los ojos azul plateado inclinándose sobre su cama de hospital cuando finalmente se despierta. Sylvan, el alfa de la manada de Adirondack Timberlake, la única mujer que Drake no puede tener. Y la única que ella quiere. El primero de la serie Midnight Hunters.",
+    "pages": 288,
+    "isbn": "9781602821408",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Paranormal",
+      "Romance",
+      "Fantasía Urbana",
+      "Acción",
+      "Thriller",
+      "Fantasía"
+    ],
+    "subgenres": [
+      "Sobrenatural",
+      "Autodescubrimiento",
+      "Crimen"
+    ],
+    "identidades": [
+      "Andrógina",
+      "Control",
+      "Lesbiana"
+    ],
+    "characters": [
+      "Política",
+      "Doctora / Médica",
+      "Mujer Lobo"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy934mutl4j",
+        "nombre": "Sylvan Mir",
+        "profesiones": [
+          "Política"
+        ],
+        "identidades": [
+          "Andrógina",
+          "Control"
+        ],
+        "edad": 28
+      },
+      {
+        "id": "pmy934mutcww",
+        "nombre": "Drake McKennan",
+        "profesiones": [
+          "Doctora / Médica"
+        ],
+        "identidades": [
+          "Andrógina",
+          "Lesbiana"
+        ],
+        "edad": 39
+      }
+    ],
+    "dinamicas": [
+      "Andrógina × Andrógina",
+      "Switch × Switch",
+      "Veterana × Novata"
+    ],
+    "tropes": [
+      "Strangers to Lovers",
+      "Destined Lovers",
+      "Soulmates",
+      "Conexión Mental / Bond",
+      "Alpha/Beta/Omega",
+      "Hurt/Comfort",
+      "Jealousy Trope",
+      "Found Family"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Nueva York",
+        "ciudad": "Albany",
+        "localidad": null,
+        "lugares": [
+          "Complejo de la Manada en las montañas Adirondack",
+          "Cabaña privada de Sylvan",
+          "Claro junto al lago",
+          "Hospital General de Albany",
+          "Oficina de Sylvan junto al Capitolio estatal",
+          "Restaurante La Sala de Recuperación",
+          "Club Nocturne",
+          "Sede de Mir Industries",
+          "Casa de Jody en State Street",
+          "Mansión de Zachary Gates",
+          "Morgue municipal",
+          "Almacenes abandonados a orillas del Hudson"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Paranormal",
+    "entornos": [
+      "Hospital",
+      "Ciudad",
+      "Campo",
+      "Oficina",
+      "Restaurante"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abuso Infantil",
+      "Alcohol",
+      "Conflictos Familiares",
+      "Consentimiento Dudoso (Dub-Con)",
+      "Contenido Adulto (R18)",
+      "Crímenes de Odio",
+      "Drogas / Consumo de Sustancias",
+      "Ideación Suicida",
+      "Infertilidad / Pérdida Gestacional",
+      "Maltrato Físico",
+      "Misoginia",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Secuestro / Cautiverio",
+      "Traición del Propio Cuerpo",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 4,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Midnight Hunters",
+    "sagaNum": 1,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571702968_a7qkt",
+    "title": "Blood Hunt",
+    "authors": [
+      "L.L. Raand"
+    ],
+    "year": 2011,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1297934724i/9538660.jpg",
+    "synopsis": "Sylvan, el lobo era alfa, forja una incómoda alianza con el detective Jody Gates, heredero de un poderoso clan vampiro, para luchar contra un ejército de sombras de humanos y pícaros. Con las fuerzas externas amenazando con destruir la coalición de Praetern, Sylvan Battles Pack La resistencia de su compañero recién convertido y Jody lucha contra su creciente hambre de reportero humano, Becca Land. Una novela de cazadores de medianoche.",
+    "pages": 288,
+    "isbn": "9781602825055",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Paranormal",
+      "Fantasía",
+      "Fantasía Urbana",
+      "Acción",
+      "Thriller"
+    ],
+    "subgenres": [
+      "Sobrenatural",
+      "Crimen",
+      "Familia"
+    ],
+    "identidades": [],
+    "characters": [
+      "Vampira",
+      "Doctora / Médica",
+      "Detective",
+      "Reportera / Periodista"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93bbdne1p",
+        "nombre": "Sylvan",
+        "profesiones": [],
+        "identidades": [],
+        "edad": null
+      },
+      {
+        "id": "pmy93bbdo5ix",
+        "nombre": "Drake McKennan",
+        "profesiones": [
+          "Doctora / Médica"
+        ],
+        "identidades": [],
+        "edad": null
+      },
+      {
+        "id": "pmy93bbdo9p4",
+        "nombre": "Jody Gates",
+        "profesiones": [
+          "Detective"
+        ],
+        "identidades": [],
+        "edad": null
+      },
+      {
+        "id": "pmy93bbdo32d",
+        "nombre": "Becca Land",
+        "profesiones": [
+          "Reportera / Periodista"
+        ],
+        "identidades": [],
+        "edad": null
+      }
+    ],
+    "dinamicas": [],
+    "tropes": [
+      "Destined Lovers",
+      "Forbidden Love"
+    ],
+    "edad": [],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Nueva York",
+        "ciudad": "Albany",
+        "localidad": null,
+        "lugares": [
+          "Club Nocturne",
+          "Instalaciones de Mir Industries",
+          "Centro de investigación Green Mountain",
+          "Cuartel de los centinelas",
+          "Instalaciones de la Coalición Praetern"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista con elementos sobrenaturales",
+    "entornos": [
+      "Ciudad",
+      "Empresa",
+      "Mundo criminal"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abuso de Poder",
+      "Abuso Físico",
+      "Drogas / Consumo de Sustancias",
+      "Secuestro / Cautiverio",
+      "Violencia Gráfica",
+      "Muerte",
+      "Manipulación Psicológica",
+      "Contenido Adulto (R18)",
+      "Violencia sobre Personajes Secundarios",
+      "Esclavitud"
+    ],
+    "spicy": 5,
+    "rapidez_romance": 3,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Midnight Hunters",
+    "sagaNum": 2,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571757421_bxppj",
+    "title": "Night Hunt",
+    "authors": [
+      "L.L. Raand"
+    ],
+    "year": 2012,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1319088914i/12393641.jpg",
+    "synopsis": "Niki Kroff tiene una misión en la vida: liderar a la guardia de élite de Sylvan Mir y proteger la vida de Wolf Alpha. Cuando Lara, otra de los Centuri, se convierte en vampiro en el curso de salvar la vida de Sylvan, Niki es asignada para protegerla durante su transición. Desmontada de la guardia de Sylvan, Niki lucha por encontrar su lugar en la manada y controlar su deseo de ser prohibido cuya llamada se hace más fuerte cada día.\n\nSylvan, impulsada por instintos primarios para proteger a su pareja embarazada, se vuelve más poderosa y más letal que cualquier alfa en siglos. Mientras Sylvan reúne a sus aliados, vampiros y humanos, para luchar contra extremistas, grupos radicales y miembros de su propia coalición de Preetern en una guerra para preservar la autonomía de todas las especies de Praetern, Niki pelea una batalla privada con sus propios impulsos oscuros, una batalla Lo cual, si se pierde, le costará todo.\n\nUn romance paranormal de los cazadores de medianoche.",
+    "pages": 264,
+    "isbn": "9781602826878",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Paranormal",
+      "Fantasía",
+      "Fantasía Urbana",
+      "Acción",
+      "Thriller"
+    ],
+    "subgenres": [
+      "Sobrenatural",
+      "Familia",
+      "Crimen"
+    ],
+    "identidades": [],
+    "characters": [
+      "Vampira",
+      "Centuri e Imperator",
+      "Medicus",
+      "Sanadora"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93cer6n15",
+        "nombre": "Niki Kroff",
+        "profesiones": [
+          "Centuri e Imperator"
+        ],
+        "identidades": [],
+        "edad": null
+      },
+      {
+        "id": "pmy93cer6998",
+        "nombre": "Sophia Revnik",
+        "profesiones": [
+          "Medicus",
+          "Sanadora"
+        ],
+        "identidades": [],
+        "edad": null
+      }
+    ],
+    "dinamicas": [
+      "Feroz × Tierna"
+    ],
+    "tropes": [
+      "Destined Lovers",
+      "Forbidden Love",
+      "Found Family",
+      "Hurt/Comfort",
+      "Soulmates"
+    ],
+    "edad": [],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Montes Adirondack",
+        "ciudad": null,
+        "localidad": null,
+        "lugares": [
+          "Residencia de Jody Gates en Albany",
+          "Complejo de la Manada de Sylvan Mir",
+          "Sede de Mir Industries",
+          "Enfermería de la Manada",
+          "Instalaciones de investigación biomédica",
+          "Laboratorios clandestinos de Vermont",
+          "Bosque y territorios de caza de los hombres lobo",
+          "Montañas Adirondack",
+          "Lago George",
+          "Cabaña de Nadia",
+          "Recinto de entrenamiento de los centuri",
+          "Habitaciones y dependencias de seguridad de la Manada",
+          "Club vampírico Nocturne"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista con elementos sobrenaturales",
+    "entornos": [
+      "Campo",
+      "Ciudad",
+      "Empresa",
+      "Hospital"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abuso de Poder",
+      "Abuso Sexual",
+      "Alcohol",
+      "Contenido Adulto (R18)",
+      "Crímenes de Odio",
+      "Drogado sin Consentimiento",
+      "Guerra / Conflicto Armado",
+      "Manipulación Psicológica",
+      "Maltrato Físico",
+      "Muerte",
+      "Secuestro / Cautiverio",
+      "Sin Consentimiento (Non-Con)",
+      "Trauma Mental",
+      "Violación",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 3,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Midnight Hunters",
+    "sagaNum": 3,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571774752_havex",
+    "title": "The Lone Hunt",
+    "authors": [
+      "L.L. Raand"
+    ],
+    "year": 2013,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1388260951i/15843243.jpg",
+    "synopsis": "Un mundo de pasiones violentas y hambres inhumanas estalla a medida que chocan los antiguos tabúes y los deseos primitivos.\n\nWolf era Alfa Sylvan Mir no quiere nada más que mantener a su compañera embarazada Drake a salvo en su soledad aislada, en lo profundo del corazón de las montañas Adirondack, pero los enemigos, políticos y preetern, la obligan a la batalla. Sylvan debe confrontar a la canciller vampiro Francesca, una amante de una sola vez, sobre su parte en un ataque reciente a los laboratorios MIR, una confrontación que pondrá a prueba la alianza de Sylvan con los vampiros y conducirá a la guerra. El ejecutor de Francesca, Michel, con una conquista sexual secreta en la manada de Sylvan y un vampiro recién convertido en Centuri, Lara, bajo su mando, también puede haber dividido las lealtades. Lara, nacida para luchar en servicio al alfa de Were, se encuentra atrapada entre dos mundos, sin pertenencia a ninguno de los dos, y su inesperada obsesión con un alfa enemigo pone a prueba antiguas lealtades. En un mundo donde los seres humanos y preeterns conspiran para el poder supremo, la violencia es una forma de vida... y de la muerte.",
+    "pages": 288,
+    "isbn": "9781602828995",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Paranormal",
+      "Fantasía",
+      "Fantasía Urbana",
+      "Acción",
+      "Thriller"
+    ],
+    "subgenres": [
+      "Sobrenatural",
+      "Crimen",
+      "Familia"
+    ],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Vampira",
+      "Centuri",
+      "Señor",
+      "Alfa de los hombres gato"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93bxr1zqh",
+        "nombre": "Lara",
+        "profesiones": [
+          "Centuri",
+          "Señor"
+        ],
+        "identidades": [],
+        "edad": null
+      },
+      {
+        "id": "pmy93bxr18ko",
+        "nombre": "Raina",
+        "profesiones": [
+          "Alfa de los hombres gato"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      }
+    ],
+    "dinamicas": [],
+    "tropes": [
+      "Enemies to Lovers",
+      "Forced Proximity",
+      "Strangers to Lovers"
+    ],
+    "edad": [],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Nueva York",
+        "ciudad": "Albany",
+        "localidad": null,
+        "lugares": [
+          "Río Hudson",
+          "Montes Adirondack",
+          "Bosques y territorios de las manadas",
+          "Guarida y recinto de Jody Gates",
+          "Club vampírico Nocturne",
+          "Complejo de Sylvan Mir",
+          "Instalaciones de Mir Industries",
+          "Laboratorios de investigación",
+          "Instalaciones clandestinas de Gregory Research",
+          "Centro de detención subterráneo",
+          "Guardería de los cachorros",
+          "Cuartel general de los lobos",
+          "Mansión del gobernador",
+          "Casa de seguridad vampírica"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista con elementos sobrenaturales",
+    "entornos": [
+      "Ciudad",
+      "Campo",
+      "Empresa",
+      "Viaje"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abuso de Poder",
+      "Abuso Sexual",
+      "Alcohol",
+      "Contenido Adulto (R18)",
+      "Crímenes de Odio",
+      "Esclavitud",
+      "Guerra / Conflicto Armado",
+      "Maltrato Físico",
+      "Manipulación Psicológica",
+      "Muerte",
+      "Secuestro / Cautiverio",
+      "Sin Consentimiento (Non-Con)",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 5,
+    "rapidez_romance": 3,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Midnight Hunters",
+    "sagaNum": 4,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571794381_9vian",
+    "title": "The Magic Hunt",
+    "authors": [
+      "L.L. Raand"
+    ],
+    "year": 2014,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1381163284i/18342383.jpg",
+    "synopsis": "Después de un intento de asesinato, Sylvan Mir, Wolf fue alfa, y su compañero Drake McKennan le dan la espalda al gobierno que ha amenazado su supervivencia, prometiendo proteger a los suyos con fuerza primaria, independientemente del costo en sangre.\n\nDespués de escapar de las mazmorras de vampiro debajo del club de sangre Nocturne, Fae Royal Torren de Brinna solicita a Sylvan por santuario, colocando a Sylvan y sus aliados en un curso de colisión con Francesca, virreinal del este El vampiro ve. En medio de la guerra, Torren encuentra su corazón en riesgo de un joven dominante, mientras que el ejecutor de vampiros de Francesca, Michel, atrae a uno de los guardias de confianza de Sylvan en una red de seducción y peligro.\n\nCazada por extremistas humanos, atacado por los Señores de las Sombras que temen su poder creciente, y acosados por enemigos disfrazados de amigos, Sylvan lleva a la manada de Timberwolf a la guerra en dos frentes a medida que cambian las alianzas y las creencias de larga data son desafiadas.\n\nEl quinto de la serie Midnight Hunters.",
+    "pages": 240,
+    "isbn": "9781626390911",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Paranormal",
+      "Fantasía",
+      "Fantasía Urbana",
+      "Acción",
+      "Thriller"
+    ],
+    "subgenres": [
+      "Sobrenatural",
+      "Familia",
+      "Magia"
+    ],
+    "identidades": [
+      "Andrógina",
+      "Control"
+    ],
+    "characters": [
+      "Vampira",
+      "Política",
+      "Doctora / Médica"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93aq7eof3",
+        "nombre": "Sylvan Mir",
+        "profesiones": [
+          "Política"
+        ],
+        "identidades": [
+          "Andrógina",
+          "Control"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmy93aq7ey9k",
+        "nombre": "Drake McKennan",
+        "profesiones": [
+          "Doctora / Médica"
+        ],
+        "identidades": [],
+        "edad": 39
+      }
+    ],
+    "dinamicas": [
+      "Feroz × Tierna",
+      "Switch × Switch"
+    ],
+    "tropes": [
+      "Conexión Mental / Bond",
+      "Soulmates",
+      "Alpha/Beta/Omega",
+      "Hurt/Comfort",
+      "Found Family",
+      "Forbidden Love"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Nueva York",
+        "ciudad": "Albany",
+        "localidad": null,
+        "lugares": [
+          "Complejo de la Manada en las montañas Adirondack",
+          "Guarida de Sylvan",
+          "Drake en el bosque",
+          "Club Nocturne y las mazmorras de su sótano",
+          "Laboratorio clandestino en una antigua fábrica de tuberías",
+          "Territorio de la manada Blackpaw en los Berkshires",
+          "Campamento de Bernardo"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Paranormal",
+    "entornos": [
+      "Campo",
+      "Ciudad"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abuso de Poder",
+      "Abuso Infantil",
+      "Abuso Sexual",
+      "Consentimiento Dudoso (Dub-Con)",
+      "Contenido Adulto (R18)",
+      "Crímenes de Odio",
+      "Drogado sin Consentimiento",
+      "Esclavitud",
+      "Esclavitud Sexual",
+      "Guerra / Conflicto Armado",
+      "Incesto",
+      "Maltrato Físico",
+      "Manipulación Psicológica",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "PTSD / Trauma",
+      "Relación Tóxica",
+      "Secuestro / Cautiverio",
+      "Sin Consentimiento (Non-Con)",
+      "Terrorismo",
+      "Tráfico de Personas",
+      "Traición del Propio Cuerpo",
+      "Violación",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 5,
+    "rapidez_romance": null,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Midnight Hunters",
+    "sagaNum": 5,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571805124_tkacg",
+    "title": "Shadow Hunt (Caza de Sombras)",
+    "authors": [
+      "L.L. Raand"
+    ],
+    "year": 2015,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1420994732i/22825590.jpg",
+    "synopsis": "Cuando las sombras llenan la noche, es difícil decirle a un amigo del enemigo.\n\nCon Young para levantar y su manada bajo ataque, Sylvan, alfa del lobo, asume su mayor desafío cuando decide descubrir a los enemigos sin rostro conocidos como los Señores de las Sombras. Mientras su compañera Drake lucha por encontrar el vínculo entre el virus de la fiebre y la mutación que lleva, Sylvan llama a sus aliados entre los vampiros y las hadas para derrotar el pacto secreto de humanos y preeterns empeñados en destruirla y a los que está obligado a salvaguardar. Liege Jody Gates, el aliado y heredero de Sylvan de un poderoso clan vampiro, debe elegir entre su promesa a Sylvan y su deber de clan cuando alinea sus fuerzas contra la regente vampiro depuesta Francesca. Si se pierde la batalla por venir, todas las especies de Praetern serán sentenciadas al exilio en las sombras.",
+    "pages": 264,
+    "isbn": "9781626393707",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Fantasía",
+      "Romance",
+      "Paranormal",
+      "Fantasía Urbana",
+      "Acción",
+      "Aventura",
+      "Thriller",
+      "Drama"
+    ],
+    "subgenres": [
+      "Erótica",
+      "Sobrenatural",
+      "Familia",
+      "Crimen",
+      "Magia",
+      "Mitología"
+    ],
+    "identidades": [],
+    "characters": [
+      "Alfa de la manada Timberwolf",
+      "Líder",
+      "Doctora / Médica"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93dygzznu",
+        "nombre": "Sylvan Mir",
+        "profesiones": [
+          "Alfa de la manada Timberwolf",
+          "Líder"
+        ],
+        "identidades": [],
+        "edad": null
+      },
+      {
+        "id": "pmy93dygz3ve",
+        "nombre": "Drake",
+        "profesiones": [
+          "Doctora / Médica"
+        ],
+        "identidades": [],
+        "edad": null
+      }
+    ],
+    "dinamicas": [
+      "Feroz × Tierna",
+      "Protectora × Delicada"
+    ],
+    "tropes": [
+      "Destined Lovers",
+      "Soulmates",
+      "Found Family",
+      "Hurt/Comfort",
+      "Conexión Mental / Bond"
+    ],
+    "edad": [],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Nueva York",
+        "ciudad": null,
+        "localidad": null,
+        "lugares": [
+          "Complejo Timberwolf",
+          "Sede de la manada Timberwolf",
+          "Despacho de Sylvan",
+          "Enfermería",
+          "Sala de recién nacidos",
+          "Barracones de los centuri",
+          "Territorio de Blackpaw",
+          "Territorio de Snowcrest",
+          "Guarida y mansión de Francesca",
+          "Laboratorios clandestinos de Veronica Standish",
+          "Instalaciones de investigación sobre la fiebre de los hombres lobo",
+          "Bosque y territorios de caza de las manadas",
+          "Puestos de vigilancia y campamentos de los centuri",
+          "Territorio de Faerie",
+          "Puerta de las Hadas",
+          "Palacio y jardines de Faerie",
+          "Río Hudson",
+          "Capitolio estatal de Albany"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista con elementos sobrenaturales",
+    "entornos": [
+      "Campo",
+      "Ciudad",
+      "Empresa",
+      "Hospital",
+      "Mundo criminal",
+      "Palacio",
+      "Viaje"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abuso de Poder",
+      "Abuso Emocional / Gaslighting",
+      "Abuso Sexual",
+      "Alcohol",
+      "Contenido Adulto (R18)",
+      "Crímenes de Odio",
+      "Drogado sin Consentimiento",
+      "Drogas / Consumo de Sustancias",
+      "Guerra / Conflicto Armado",
+      "Maltrato Físico",
+      "Manipulación Psicológica",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Secuestro / Cautiverio",
+      "Sin Consentimiento (Non-Con)",
+      "Trauma Mental",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 3,
+    "rapidez_romance": null,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Cazadores de Medianoche",
+    "sagaNum": 6,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571814824_zxk7w",
+    "title": "Rogue Hunt",
+    "authors": [
+      "L.L. Raand"
+    ],
+    "year": 2019,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1551470269i/44168579.jpg",
+    "synopsis": "Los esfuerzos de Alpha Sylvan Mir para lograr la soberanía de los weres, los vampiros y otros no humanos se vuelven aún más difíciles cuando un lobo vecino era una petición de manada de Sylvan para obtener ayuda. Alguien, o algo así, está asaltando el territorio del lobo de Snowcrest, a lo largo de la frontera canadiense. Mientras que el recién ascendido Snowcrest Alpha Zora Constantine, junto con Ash, la capitana de su guardia, espera la decisión del Consejo de Guerra de Sylvan, aumentan las tensiones entre las manadas. Especialmente cuando Centuri Jace de Ash y Sylvan desarrollan una atracción primitiva inesperada y no deseada. ¿Son las incursiones solo un intento de asegurar más territorio por parte de pícaros Were? ¿O es todo una artimaña para llevar a Sylvan y su compañero Drake a la intemperie, donde son vulnerables a los ataques enemigos? Cuando el grupo de guerra de Sylvan y Drake se dirige hacia el norte para cazar a los asaltantes rebeldes, Ash y Jace deben decidir entre el deber y la llamada de sus más profundos deseos. Una novela de cazadores de medianoche",
+    "pages": 288,
+    "isbn": "9781635556001",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Fantasía",
+      "Paranormal",
+      "Romance",
+      "Fantasía Urbana",
+      "Acción",
+      "Aventura",
+      "Thriller"
+    ],
+    "subgenres": [
+      "Erótica",
+      "Sobrenatural",
+      "Familia",
+      "Magia",
+      "Mitología",
+      "Crimen"
+    ],
+    "identidades": [],
+    "characters": [
+      "Vampira",
+      "Capitana de la guardia",
+      "Centuri de la manada Timberwolf"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93dcz8ypy",
+        "nombre": "Ash",
+        "profesiones": [
+          "Capitana de la guardia"
+        ],
+        "identidades": [],
+        "edad": null
+      },
+      {
+        "id": "pmy93dcz9jtx",
+        "nombre": "Jace",
+        "profesiones": [
+          "Centuri de la manada Timberwolf"
+        ],
+        "identidades": [],
+        "edad": null
+      }
+    ],
+    "dinamicas": [
+      "Feroz × Tierna"
+    ],
+    "tropes": [
+      "Destined Lovers",
+      "Forbidden Love",
+      "Conexión Mental / Bond",
+      "Soulmates",
+      "Opposites Attract"
+    ],
+    "edad": [],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": null,
+        "ciudad": "Cresthome",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista con elementos sobrenaturales",
+    "entornos": [
+      "Campo",
+      "Viaje",
+      "Ciudad"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abuso de Poder",
+      "Alcohol",
+      "Contenido Adulto (R18)",
+      "Guerra / Conflicto Armado",
+      "Maltrato Físico",
+      "Manipulación Psicológica",
+      "Muerte",
+      "Secuestro / Cautiverio",
+      "Trauma Mental",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 4,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Midnight Hunters",
+    "sagaNum": 7,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571832277_ielaa",
+    "title": "Enchanted Hunt",
+    "authors": [
+      "L.L. Raand"
+    ],
+    "year": 2020,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1598028216i/55054048.jpg",
+    "synopsis": "Sylvan forma una alianza con el vecino Snowcrest Wolf Pack después de un ataque a Snowcrest por parte de criaturas de Beyond the Veil, y envía un grupo de guerreros para ayudar a entrenar a los soldados de Snowcrest para defender contra el próximo ataque. Trent, uno de los tenientes de Sylvan, entiende su deber, pero no puede negar la llamada primordial de otro, incluso si Zora es el alfa de la manada de Snowcrest y cualquier relación entre ellos corre el riesgo de una guerra entre paquetes. Cuando Sylvan recibe una citación inesperada, expresada en forma de invitación a Parlay, de Cecelia, reina de las hadas, decide cruzar a Faerie a pesar de las dudas de Drake y en contra del consejo de su consejo de guerra. La fortaleza de Timberwolf nunca ha sido violada, pero esta vez el enemigo está protegido por la magia oscura y nadie está a salvo.\n\nUna novela de cazadores de medianoche.",
+    "pages": 144,
+    "isbn": "9781635557886",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Fantasía",
+      "Romance",
+      "Paranormal",
+      "Fantasía Urbana",
+      "Acción",
+      "Thriller"
+    ],
+    "subgenres": [
+      "Erótica",
+      "Sobrenatural",
+      "Magia",
+      "Familia"
+    ],
+    "identidades": [],
+    "characters": [
+      "Alfa",
+      "Teniente",
+      "Guerrera de la manada Timberwolf"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93bn6coxq",
+        "nombre": "Zora Constantine",
+        "profesiones": [
+          "Alfa"
+        ],
+        "identidades": [],
+        "edad": null
+      },
+      {
+        "id": "pmy93bn6cfyr",
+        "nombre": "Trent Maran",
+        "profesiones": [
+          "Teniente",
+          "Guerrera de la manada Timberwolf"
+        ],
+        "identidades": [],
+        "edad": null
+      }
+    ],
+    "dinamicas": [],
+    "tropes": [
+      "Destined Lovers",
+      "Forbidden Love"
+    ],
+    "edad": [],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Montes Apalaches",
+        "ciudad": null,
+        "localidad": null,
+        "lugares": [
+          "Cresthome (recinto y hogar de la manada Snowcrest)",
+          "Complejo Timberwolf (fortaleza y hogar de la manada Timberwolf)",
+          "Snowcrest (territorio de la manada)",
+          "Campo de entrenamiento de Snowcrest",
+          "Puesto de avanzada situado más allá de la cresta",
+          "Bosques y acantilados de los Apalaches",
+          "Reino de las Hadas",
+          "Sala del trono de Cecilia",
+          "Praderas y bosques del territorio feérico"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista con elementos sobrenaturales",
+    "entornos": [
+      "Campo",
+      "Viaje"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Contenido Adulto (R18)",
+      "Muerte",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 3,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Midnight Hunters",
+    "sagaNum": 8,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798571858387_zsngp",
+    "title": "Primal Hunt",
+    "authors": [
+      "L.L. Raand"
+    ],
+    "year": 2024,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1712866877i/211189509.jpg",
+    "synopsis": "Cuando el poder lucha entre la reina de las hadas, aquellos que buscan usurpar su trono, y una reina vampiro depuesta amenazan con derramarse en el reino humano, y el de los vampiros y vampiros, Wolf Alpha Sylvan Mir pide un consejo de guerra. Se forja una coalición entre los vampiros de Liege Jody Gates, Snowcrest Wolf Wors, Mountain Cat Wers y Sylvan's Timberwolves para llevar la batalla al enemigo en Faerie. Pero antes de que se pueda librar la guerra, se necesita otra alianza: los hombres lobo deben estar de acuerdo en proporcionar sangre a sus camaradas vampiros una vez dentro de la hada.\n\nAnya, una joven guerrera lobo, se encuentra emparejada con Rafe, uno de los vampiros más poderosos de las Américas, en una unión erótica de sangre y sexo que enciende sus instintos primarios de una manera que nunca imaginó.",
+    "pages": 223,
+    "isbn": "9781636795621",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Fantasía",
+      "Paranormal",
+      "Fantasía Urbana",
+      "Romance",
+      "Acción",
+      "Aventura",
+      "Thriller"
+    ],
+    "subgenres": [
+      "Erótica",
+      "Sobrenatural",
+      "Familia",
+      "Crimen",
+      "Magia",
+      "Mitología"
+    ],
+    "identidades": [],
+    "characters": [
+      "Cambiaformas",
+      "Militar",
+      "Guerrera loba",
+      "Centuri del cuerpo de guardia",
+      "Vampira, senescal",
+      "Segunda al mando de su señorío"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmy93crb4jh8",
+        "nombre": "Anya",
+        "profesiones": [
+          "Guerrera loba",
+          "Centuri del cuerpo de guardia"
+        ],
+        "identidades": [],
+        "edad": null
+      },
+      {
+        "id": "pmy93crb428p",
+        "nombre": "Rafe",
+        "profesiones": [
+          "Vampira, senescal",
+          "Segunda al mando de su señorío"
+        ],
+        "identidades": [],
+        "edad": 100
+      }
+    ],
+    "dinamicas": [
+      "Feroz × Tierna"
+    ],
+    "tropes": [
+      "Destined Lovers",
+      "Conexión Mental / Bond",
+      "Soulmates",
+      "Forbidden Love"
+    ],
+    "edad": [
+      "Inmortal (+100)"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Montañas Adirondack",
+        "ciudad": null,
+        "localidad": null,
+        "lugares": [
+          "Complejo Timberwolf",
+          "Territorio de Snowcrest",
+          "Dominio de los Cazadores Nocturnos",
+          "Cuartel Timberwolf",
+          "Gran salón",
+          "Barracones de los centuri",
+          "Cámara central",
+          "Fortaleza del Catamount",
+          "Túneles y pasadizos subterráneos",
+          "Territorio de las manadas",
+          "Bosque de Adirondack",
+          "Territorio de Faerie",
+          "Portal entre el mundo humano y Faerie",
+          "Fortaleza y zonas de combate en Faerie"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista con elementos sobrenaturales",
+    "entornos": [
+      "Campo",
+      "Ciudad",
+      "Viaje"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abuso de Poder",
+      "Alcohol",
+      "Contenido Adulto (R18)",
+      "Guerra / Conflicto Armado",
+      "Manipulación Psicológica",
+      "Maltrato Físico",
+      "Muerte",
+      "Secuestro / Cautiverio",
+      "Trauma Mental",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 4,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Midnight Hunters",
+    "sagaNum": 9,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
   }
 ]
