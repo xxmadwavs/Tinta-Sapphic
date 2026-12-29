@@ -1,14 +1,14 @@
 /* Tinta Sapphic · Inicio común · service worker
-   Está en la raíz (xxmadwavs.github.io), por encima de La Estantería y de GL Panels, así que solo atiende lo del Inicio:
+   Está por encima de las carpetas «libros» y «mangas», que tienen el suyo, así que solo atiende lo del Inicio:
    · index.html, estilos.css y los dos catálogos: siempre lo nuevo; la copia guardada es solo para cuando no hay conexión.
    · iconos, letra y la librería de Supabase: copia guardada, que se renueva por detrás.
    Todo lo demás (Supabase, portadas, admins y las páginas de las otras dos webs) va directo a la red.
    Sube VERSION solo si cambias este archivo. */
 'use strict';
-const VERSION = '1';
+const VERSION = '3';
 const RAIZ = new URL('./', self.location).href, RUTA = new URL(RAIZ).pathname;
 const PREFIJO = 'tsi:' + RUTA + ':', CACHE = PREFIJO + VERSION;
-const CATALOGOS = ['/Tinta-Sapphic-La-Estanter-a-2.0/books_data.json', '/TINTA-SAPPHIC-GL-PANELS-2.0/manga_data.json'];
+const CATALOGOS = [RUTA + 'libros/books_data.json', RUTA + 'mangas/manga_data.json'];
 const FIJOS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
 
 self.addEventListener('install', e => e.waitUntil((async () => {

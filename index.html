@@ -19,7 +19,7 @@
 <script>/* el tema se pone antes de pintar, para que no parpadee */
 try{ if(localStorage.getItem('ts_tema')==='oscuro') document.documentElement.classList.add('noche'); }catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="stylesheet" href="estilos.css?v=3">
+<link rel="stylesheet" href="estilos.css?v=5">
 </head>
 <body>
 <header class="top">
@@ -70,6 +70,10 @@ try{ if(localStorage.getItem('ts_tema')==='oscuro') document.documentElement.cla
     <header><div><p>Historias gráficas</p><h2 tabindex="-1" id="radarT">En el radar</h2></div><a href="#">Volver al inicio</a></header>
     <div><p class="vac" id="radarN" role="status" style="margin-bottom:18px"></p><div class="rej" id="radarL"></div></div>
   </section>
+  <section class="caja" id="calV" hidden>
+    <header><div><p>Tu espacio personal</p><h2 tabindex="-1">Calendario</h2></div><a href="#">Volver al inicio</a></header>
+    <div id="calC"></div>
+  </section>
   <section class="caja" id="explorar">
     <header><div><p>Tu próximo descubrimiento</p><h2>Explorar</h2></div></header>
     <div><div class="exp" id="exp"></div></div>
@@ -84,8 +88,8 @@ try{ if(localStorage.getItem('ts_tema')==='oscuro') document.documentElement.cla
 /* ══ TINTA SAPPHIC · INICIO COMÚN ══
    Lee los catálogos y las sesiones de las dos webs, que siguen funcionando por separado.
    Esta página NO escribe nada en ningún Supabase: solo consulta. */
-const LIB='https://xxmadwavs.github.io/Tinta-Sapphic-La-Estanter-a-2.0/';   // web de libros
-const GLP='https://xxmadwavs.github.io/TINTA-SAPPHIC-GL-PANELS-2.0/';   // web de historias gráficas
+const LIB=new URL('libros/',location.href).href; // web de libros: la carpeta «libros» de este mismo repositorio
+const GLP=new URL('mangas/',location.href).href; // GL Panels: la carpeta «mangas»
 const SB_LIB=['https://fteitflirsmabcasmwij.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ0ZWl0ZmxpcnNtYWJjYXNtd2lqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxMjM3MzIsImV4cCI6MjA5MjY5OTczMn0.n46OnfB74J8DN_dcDgTc-UmhZYO5SnKUQ69Gz90ybbA'];
 const SB_GLP=['https://zspzauuebkmrxqwzxuut.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpzcHphdXVlYmttcnhxd3p4dXV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5MTQyMTcsImV4cCI6MjA5MzQ5MDIxN30.bJpUwhZs2Z9-h8pzT1ZmzjOG4ldXRHR8i8n_mK8ZcWM'];
 
@@ -146,12 +150,12 @@ function pintaCuenta(){
   const d=[cu.libro,cu.comic].filter(x=>x.user);
   if(!d.length){ $('cuenta').innerHTML='<button type="button" class="cta" data-entrar>Entrar</button>'; return; }
   const n=nombre(d[0].user).replace(/^@/,'');
-  const l=cu.libro.user, c=cu.comic.user, dos=l&&c, L_=(q,t)=>l?enl(LIB,q,t):'', C_=(q,t)=>c?enl(GLP,q,t):'';
+  const l=cu.libro.user, c=cu.comic.user, par=(t,a,b)=>`<div class="par"><span>${t}</span>${a}${b}</div>`, L_=(q,t)=>l?enl(LIB,q,t):'', C_=(q,t)=>c?enl(GLP,q,t):'';
   $('cuenta').innerHTML=`<button type="button" class="yo" aria-expanded="false" aria-label="Mi cuenta: ${esc(n)}">${esc(n.slice(0,2))}</button><div class="pan der" hidden>
   <div class="quien"><span aria-hidden="true">${esc(n.slice(0,2))}</span><div><strong>@${esc(n)}</strong><small>${esc(d[0].user.email||'')}</small></div></div>
-  <b>Mi lectura</b>${L_('?myshelf=all','Mi estantería de libros')}${C_('?view=shelf&tab=all','Mi estantería de historias gráficas')}${L_('?view=anio','Mi año sapphic')}<button type="button" id="wraM" data-wrapped hidden></button>${L_('?view=recorrido','Mi recorrido sapphic')}${C_('?panel=calendar','Calendario de historias gráficas')}
-  <b>Mi progreso</b>${L_('?view=logros',dos?'Mis logros de libros':'Mis logros')}${C_('?panel=logros',dos?'Mis logros de historias gráficas':'Mis logros')}${L_('?view=stats','Mis estadísticas')}${L_('?view=mundo','Mi mundo sapphic')}${L_('?view=cartas','Cartas de autora')}
-  <b>Cuenta</b>${L_('?view=cuenta','Ajustes de cuenta')}${faltan().map(x=>`<button type="button" data-entrar>Entrar en ${x.nombre}</button>`).join('')}<button type="button" data-salir>Cerrar sesión</button></div>`;
+  ${gru('Mi lectura',par('Mi estantería',L_('?myshelf=all','Libros'),C_('?view=shelf&tab=all','Historias'))+'<a href="#calendario">Calendario</a><button type="button" id="wraM" data-wrapped hidden></button>'+L_('?view=anio','Mi año sapphic')+L_('?view=recorrido','Mi recorrido sapphic'))}
+  ${gru('Mi progreso',par('Mis logros',L_('?view=logros','Libros'),C_('?panel=logros','Historias'))+L_('?view=stats','Mis estadísticas')+L_('?view=mundo','Mi mundo sapphic')+L_('?view=cartas','Cartas de autora'))}
+  ${faltan().map(x=>`<button type="button" data-entrar>Entrar en ${x.nombre}</button>`).join('')}${L_('?view=cuenta','Ajustes de cuenta')}<button type="button" data-salir>Cerrar sesión</button></div>`;
   pintaWrapped();
 }
 const faltan=()=>[cu.libro,cu.comic].filter(x=>x.sb&&!x.user), nombres=v=>v.map(x=>x.nombre).join(' y ');
@@ -228,7 +232,7 @@ async function envia(ev){
   else if(bien.length) entrar(false,email,`Ya has entrado en ${nombres(bien.map(k=>k.x))}. ${ma}`);
   else { $('foM').textContent=ma; fo.pass.select(); }
 }
-const lecturas=x=>cargaLecturas(x,x===cu.libro?'libro':'comic').then(()=>{ pintaRecorrido(); pintaWrapped(); });
+const lecturas=x=>cargaLecturas(x,x===cu.libro?'libro':'comic').then(()=>{ pintaRecorrido(); pintaWrapped(); pintaCal(); });
 async function salir(){
   await Promise.all([cu.libro,cu.comic].filter(x=>x.user).map(async x=>{ try{ await x.sb.auth.signOut({scope:'local'}); }catch(e){ console.warn('['+x.nombre+'] salir',e); } x.user=null; x.lec=null; }));
   pintaCuenta(); pinta();
@@ -248,22 +252,33 @@ async function filas(sb,tabla,cols,uid,orden){ // de 1000 en 1000, que es el top
     if(error) throw error; r=r.concat(data); if(data.length<1000) return r;
   }
 }
+const dia10=v=>(/^\d{4}-\d\d-\d\d/.exec(v||'')||[''])[0];
+/* Mismas reglas que el calendario de La Estantería: día de inicio, día de fin y días con «Sí leí» en el diario. Un «No leí» quita el libro de ese día */
+function calLibros(st,lg,di){
+  const est={}; st.forEach(r=>est[r.book_id]=r.status); const no=new Set(di.filter(r=>!r.did_read).map(r=>r.book_id+'|'+r.read_date)), r=[];
+  const pon=(id,d,q,o)=>{ if(d&&est[id]&&!no.has(id+'|'+d)) r.push({id:String(id),d,q,...o}); }, exacto=p=>p!=='month'&&p!=='year';
+  lg.forEach(e=>{ if(!e.read_at&&est[e.book_id]!=='reading') return; if(exacto(e.started_precision)) pon(e.book_id,dia10(e.started_at),'ini'); if(e.read_at&&exacto(e.read_precision)) pon(e.book_id,dia10(e.read_at),'fin'); });
+  di.forEach(e=>{ if(e.did_read) pon(e.book_id,dia10(e.read_date),'dia',{p:e.last_page!=null?'Página '+e.last_page:e.progress_pct!=null?num(e.progress_pct)+' %':''}); });
+  return r;
+}
 async function cargaLecturas(x,tipo){
   x.lec=null; x.err=false; const u=x.user&&x.user.id; if(!u) return;
   try{
     let lec;
     if(tipo==='libro'){
-      const [st,lg,di,nx]=await Promise.all([filas(x.sb,'reading_status','book_id,status',u,'book_id'),filas(x.sb,'reading_log','book_id,read_at',u,'id'),
+      const [st,lg,di,nx]=await Promise.all([filas(x.sb,'reading_status','book_id,status',u,'book_id'),filas(x.sb,'reading_log','book_id,started_at,read_at,started_precision,read_precision',u,'id'),
         filas(x.sb,'reading_diary','book_id,read_date,did_read,last_page,total_pages,progress_pct',u,'id').catch(()=>[]),x.sb.from('next_read').select('book_id').eq('user_id',u).maybeSingle()]);
       const dia={}; di.forEach(r=>{ const k=String(r.book_id); (dia[k]=dia[k]||[]).push(r); });
       Object.values(dia).forEach(v=>v.sort((a,b)=>b.read_date<a.read_date?-1:1));
       let ant=null; lg.forEach(r=>{ if(r.read_at){ const f=String(r.read_at).slice(0,10); if(!ant||f>ant.f) ant={id:String(r.book_id),f}; } });
       lec={ley:st.filter(r=>r.status==='reading').map(r=>({id:String(r.book_id),dia:dia[r.book_id]||[]})),ant,sig:nx.data?String(nx.data.book_id):(nx.error?lee('tsNextRead_'+u):''),quiere:new Set(st.filter(r=>r.status==='want').map(r=>String(r.book_id)))};
+      lec.cal=calLibros(st,lg,di);
       lec.anio=lg.some(r=>String(r.read_at||'').startsWith(anioWr()));
     }else{
       const st=await filas(x.sb,'reading_status','book_id,status,start_date,end_date',u,'book_id');
       let ant=null; st.forEach(r=>{ if(r.status==='read'&&r.end_date&&(!ant||r.end_date>ant.f)) ant={id:String(r.book_id),f:r.end_date}; });
-      lec={ley:st.filter(r=>r.status==='reading').map(r=>({id:String(r.book_id),ini:r.start_date})),ant,sig:lee('glNextRead_'+u)||'',quiere:new Set(st.filter(r=>r.status==='want').map(r=>String(r.book_id))),anio:st.some(r=>r.status==='read'&&String(r.end_date||'').startsWith(anioWr()))};
+      lec={ley:st.filter(r=>r.status==='reading').map(r=>({id:String(r.book_id),ini:r.start_date})),ant,sig:lee('glNextRead_'+u)||'',quiere:new Set(st.filter(r=>r.status==='want').map(r=>String(r.book_id))),anio:st.some(r=>r.status==='read'&&String(r.end_date||'').startsWith(anioWr())),
+        cal:st.flatMap(r=>/^(reading|read)$/.test(r.status)?[{id:String(r.book_id),d:dia10(r.start_date),q:'ini'},{id:String(r.book_id),d:r.status==='read'?dia10(r.end_date):'',q:'fin'}]:[]).filter(e=>e.d)};
     }
     if(x.user&&x.user.id===u) x.lec=lec;
   }catch(e){ console.warn('['+x.nombre+'] no se han podido leer las lecturas',e); x.err=true; }
@@ -493,15 +508,41 @@ function abrePost(p){
 
 /* ── En el radar: libros con source "radar"; historias gráficas que no están ni en Biblioteca ni en FILES ── */
 const enRadar=i=>i.tipo==='libro'?i.o.source==='radar':!i.o.in_biblioteca&&!i.o.in_files;
-const vistaRadar=()=>location.hash==='#radar';
-function pintaRadar(){ // página propia (#radar): se puede enlazar y funciona el botón Atrás
-  const on=vistaRadar(), r=on?C.filter(enRadar):[];
-  document.querySelector('main').classList.toggle('en-radar',on); $('radarV').hidden=!on; if(!on) return;
+const VISTAS={'#radar':'radarV','#calendario':'calV'}; // páginas propias: se pueden enlazar y funciona el botón Atrás
+function pintaRadar(){
+  const v=VISTAS[location.hash], m=document.querySelector('main'); m.classList.toggle('en-vista',!!v); m.classList.toggle('con-filtro',v==='calV');
+  Object.values(VISTAS).forEach(k=>$(k).hidden=k!==v);
+  if(v==='calV') pintaCal(); if(v!=='radarV') return;
+  const r=C.filter(enRadar);
   $('radarN').textContent=r.length?(r.length===1?'1 historia':r.length+' historias')+' que tenemos vistas, pero que todavía no están en Biblioteca ni en FILES.'
     :C.length?'Ahora mismo no hay ninguna.':cargando?'Cargando el catálogo…':'No se ha podido cargar el catálogo de GL Panels. Comprueba tu conexión y recarga la página.';
   $('radarL').innerHTML=r.map(i=>tarjeta(i)).join('');
 }
-addEventListener('hashchange',()=>{ cierra(); pintaRadar(); if(vistaRadar()){ scrollTo(0,0); $('radarT').focus({preventScroll:true}); } else if(location.hash==='#explorar') $('explorar').scrollIntoView(); else scrollTo(0,0); });
+addEventListener('hashchange',()=>{ cierra(); pintaRadar(); const v=VISTAS[location.hash]; if(v){ scrollTo(0,0); $(v).querySelector('h2').focus({preventScroll:true}); } else if(location.hash==='#explorar') $('explorar').scrollIntoView(); else scrollTo(0,0); });
+
+/* ── Calendario: lo de La Estantería y lo de GL Panels en el mismo mes. Solo consulta: las fechas se cambian en cada ficha ── */
+let calM=hoy().slice(0,7), calD=''; // mes a la vista y día elegido
+const calMes=n=>{ const d=new Date(+calM.slice(0,4),+calM.slice(5)-1+n,1); calM=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); calD=''; pintaCal(); };
+function pintaCal(){
+  if(!VISTAS[location.hash]||$('calV').hidden) return;
+  const den=[['libro',cu.libro],['comic',cu.comic]].filter(([t,x])=>x.user&&ve(t)), e=$('calC');
+  if(!den.length){ e.innerHTML=sesiones?'<p class="vac">Entra con tu cuenta para ver aquí tus lecturas.</p><button type="button" class="cta" data-entrar style="margin-top:14px">Entrar</button>':'<p class="vac">Cargando…</p>'; return; }
+  const falta=den.some(([t,x])=>!x.err&&(!x.lec||(cargando&&!(t==='libro'?L:C).length))), dias={};
+  den.forEach(([t,x])=>((x.lec||{}).cal||[]).forEach(v=>{ if(!v.d.startsWith(calM)) return; const i=busca(t,v.id); if(!i) return; const m=dias[v.d]=dias[v.d]||new Map(), k=t+v.id, o=m.get(k)||{i,q:new Set(),p:''}; o.q.add(v.q); o.p=o.p||v.p||''; m.set(k,o); }));
+  const orden=m=>[...m.values()].sort((a,b)=>b.q.has('fin')-a.q.has('fin')||b.q.has('ini')-a.q.has('ini')||a.i.t.localeCompare(b.i.t,'es')), cuenta=q=>Object.values(dias).reduce((n,m)=>n+[...m.values()].filter(o=>o.q.has(q)).length,0);
+  const y=+calM.slice(0,4), mo=+calM.slice(5)-1, hueco=(new Date(y,mo,1).getDay()+6)%7, n=new Date(y,mo+1,0).getDate(), H=hoy(), nd=Object.keys(dias).length, largo=d=>+d.slice(8)+' de '+MESES_W[mo];
+  let h='<span></span>'.repeat(hueco);
+  for(let k=1;k<=n;k++){
+    const d=calM+'-'+String(k).padStart(2,'0'), v=dias[d]?orden(dias[d]):[], cl=(d===H?' hoy':'')+(d===calD?' sel':'');
+    h+=v.length?`<button type="button" class="d${cl}" data-dia="${d}" aria-pressed="${d===calD}" aria-label="${largo(d)}: ${v.length===1?'1 lectura':v.length+' lecturas'}"><b>${k}</b><span class="cs">${v.slice(0,3).map(o=>`<span class="${o.q.has('fin')?'fin':o.q.has('ini')?'ini':''}">${cov(o.i)}</span>`).join('')}</span>${v.length>1?`<i class="mas m${Math.min(v.length,4)}">+${v.length-1}</i>`:''}${v.length>3?`<i class="mas pc3">+${v.length-3}</i>`:''}</button>`:`<span class="d${cl}"><b>${k}</b></span>`;
+  }
+  const sel=calD&&dias[calD]?orden(dias[calD]):[];
+  e.innerHTML=`<div class="cab"><button type="button" class="ico" data-mes="-1" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h3 aria-live="polite">${cap(MESES_W[mo])} ${y}</h3><button type="button" class="ico" data-mes="1" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>${calM!==H.slice(0,7)?'<button type="button" class="cta sec" data-mes="0">Hoy</button>':''}</div>
+  <p class="res-m">${falta?'Cargando tus lecturas…':nd?`<span><i class="p fin"></i>${pl(cuenta('fin'),'terminada','terminadas')}</span><span><i class="p ini"></i>${pl(cuenta('ini'),'empezada','empezadas')}</span><span><i class="p"></i>${pl(nd,'día con lecturas','días con lecturas')}</span>`:'Este mes no tienes lecturas con fecha.'}</p>
+  <div class="cal"><i>L</i><i>M</i><i>X</i><i>J</i><i>V</i><i>S</i><i>D</i>${h}</div>
+  ${sel.length?`<div class="dia-l"><h3>${cap(largo(calD))}</h3>${sel.map(o=>`<a href="${esc(o.i.u)}">${cov(o.i)}<span><strong>${esc(o.i.t)}</strong><small>${esc([o.i.a,o.i.k].filter(Boolean).join(' · '))}</small><small class="q">${[o.q.has('ini')&&'La empezaste',o.q.has('fin')&&'La terminaste',!o.q.has('ini')&&!o.q.has('fin')&&'Leíste',o.p].filter(Boolean).join(' · ')}</small></span></a>`).join('')}</div>`:nd?'<p class="vac ay-c">Pulsa un día para ver qué leíste.</p>':''}
+  ${den.filter(([,x])=>x.err).map(([,x])=>`<p class="vac">No se han podido cargar tus lecturas de ${x.nombre}. Recarga la página.</p>`).join('')}`;
+}
 
 /* ── Últimas añadidas (sin lo que está en el radar) ── */
 function pintaNuevas(){
@@ -567,12 +608,14 @@ document.addEventListener('click',e=>{
   if(menu&&menu.classList.contains('pan')&&t.tagName==='BUTTON'){ cierra(menu); menu.hidden=!menu.hidden; t.setAttribute('aria-expanded',!menu.hidden); return; }
   if(t.classList.contains('gr')){ [...t.parentElement.children].forEach(g=>{ if(g!==t&&g.classList.contains('gr')){ g.setAttribute('aria-expanded','false'); g.nextElementSibling.hidden=true; } }); menu.hidden=!menu.hidden; t.setAttribute('aria-expanded',!menu.hidden); return; }
   if('buscar' in t.dataset){ cierra(); scrollTo(0,0); $('q').focus(); return; }
-  if(!e.target.closest('.pan')) cierra();
+  if(!e.target.closest('.pan')||(t.getAttribute&&(t.getAttribute('href')||'')[0]==='#')) cierra();
   if(!e.target.closest('#bus')) $('res').hidden=true;
   if(t.dataset.f){ filtro=t.dataset.f; guarda('ts_inicio_filtro',filtro); pinta(); }
   else if('entrar' in t.dataset){ cierra(); entrar(); }
   else if('modo' in t.dataset) entrar(!!t.dataset.modo,$('fo').correo.value.trim());
   else if('instalar' in t.dataset){ cierra(); instala(); }
+  else if(t.dataset.mes){ if(t.dataset.mes==='0'){ calM=hoy().slice(0,7); calD=''; pintaCal(); } else calMes(+t.dataset.mes); }
+  else if(t.dataset.dia){ calD=calD===t.dataset.dia?'':t.dataset.dia; pintaCal(); const b=document.querySelector(`[data-dia="${t.dataset.dia}"]`); if(b) b.focus({preventScroll:true}); if(calD) document.querySelector('.dia-l').scrollIntoView({block:'nearest',behavior:'smooth'}); }
   else if('crea1' in t.dataset) crea1(t);
   else if('otra' in t.dataset){ paso.otro=true; entrar(false,paso.email); }
   else if('wrapped' in t.dataset){ cierra(); abreWrapped(); }

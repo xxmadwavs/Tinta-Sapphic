@@ -56,7 +56,8 @@ main{max-width:1240px;margin:0 auto;padding:24px 32px 56px;display:flex;flex-dir
 .seg{align-self:center;display:flex;gap:4px;padding:4px;border:1px solid var(--b);border-radius:26px;background:var(--s)}
 .seg button{height:44px;padding:0 clamp(13px,1.5vw,22px);border:0;border-radius:22px;background:none;font-weight:600;font-size:14px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--a);color:var(--on)}
-.en-radar>:not(#radarV):not(#aviso){display:none!important}
+.en-vista>:not(#radarV):not(#calV):not(#aviso):not(#seg){display:none!important}
+.en-vista:not(.con-filtro)>#seg{display:none}
 .cov{position:relative;display:block;overflow:hidden;aspect-ratio:2/3;border-radius:5px;background:var(--s2)}
 .cov img{width:100%;height:100%;object-fit:cover}
 .cov .sin{display:flex;align-items:center;height:100%;padding:8%;font-family:var(--f);font-weight:var(--w);font-size:1.25em;line-height:1.1;overflow-wrap:anywhere;color:var(--m)}
@@ -328,3 +329,29 @@ dialog:has(.fo){width:min(470px,calc(100vw - 28px))}
 .quien{display:flex;align-items:center;gap:12px;padding:8px 12px 12px;border-bottom:1px solid var(--b)}
 .quien>span{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--a);color:var(--on);font-weight:600;font-size:13px;text-transform:uppercase}
 .quien div{min-width:0}.quien strong,.quien small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.quien strong{font-weight:600;font-size:14px}.quien small{font-size:12.5px;color:var(--m)}
+.par{display:flex;align-items:center;gap:6px;min-height:44px;padding:2px 6px 2px 12px;font-size:14px}.par span{flex:1}
+.par a,#cuenta .pan .par a{padding:6px 11px;border:1px solid var(--b);border-radius:16px;background:var(--s2);font-size:13px}
+
+/* ── Calendario ── */
+.cab{display:flex;align-items:center;gap:10px}.cab h3{min-width:8.5em;text-align:center;font:var(--w) 26px/1.1 var(--f)}.cab .cta{min-height:44px;margin-left:auto}
+.res-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:14px 0 16px;font-size:14px;color:var(--m)}
+.res-m .p{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--b)}.res-m .fin{background:#2f8f5b}.res-m .ini{background:#d08a1d}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal>i{font-style:normal;font-weight:600;font-size:13px;text-align:center;color:var(--m)}
+.cal .d{position:relative;display:block;min-height:96px;padding:6px;border:1px solid var(--b);border-radius:8px;background:none;text-align:left;font-size:13px;color:var(--m)}
+.cal button.d{background:var(--s2);color:var(--t);cursor:pointer}.cal button.d:hover{border-color:var(--a)}
+.cal .d b{font-weight:600}.cal .hoy b{display:inline-block;min-width:22px;padding:1px 5px;border-radius:11px;background:var(--a);color:var(--on);text-align:center}
+.cal .sel{box-shadow:0 0 0 2px var(--a);border-color:var(--a)}
+.cs{display:flex;gap:4px;margin-top:5px}.cs>span{flex:0 1 38px;min-width:0;border-radius:5px;border-bottom:4px solid var(--b)}.cs .fin{border-color:#2f8f5b}.cs .ini{border-color:#d08a1d}
+.cs .cov{font-size:0;border-radius:4px 4px 0 0}.cs .m18{display:none}
+.mas{position:absolute;top:6px;right:7px;font-style:normal;font-weight:600;font-size:12px}.mas:not(.pc3){display:none}
+.dia-l{margin-top:22px;padding-top:18px;border-top:1px solid var(--b)}.dia-l h3{margin-bottom:12px;font:var(--w) 23px/1.2 var(--f)}
+.dia-l a{display:flex;align-items:center;gap:14px;padding:8px;border-radius:8px;text-decoration:none}.dia-l a:hover{background:var(--s2)}
+.dia-l .cov{flex:none;width:46px;font-size:0}.dia-l .m18{display:none}.dia-l strong{display:block;font-weight:600}.dia-l small{display:block;font-size:13.5px;color:var(--m)}.dia-l .q{color:var(--a);font-weight:500}
+.ay-c{margin-top:16px;font-size:14px}
+@media (max-width:760px){
+  .cab h3{flex:1;min-width:0;font-size:23px}.cab .cta{padding:0 14px}
+  .cal{gap:4px}.cal .d{min-height:78px;padding:4px;font-size:12px}
+  .cs{margin-top:3px}.cs>span{flex:1 1 auto;max-width:36px}.cs>span+span{display:none}
+  .mas{top:4px;right:5px;font-size:11px}.mas:not(.pc3){display:block}.pc3{display:none}
+}
