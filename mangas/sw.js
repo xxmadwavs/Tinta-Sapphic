@@ -20,7 +20,7 @@
  */
 'use strict';
 
-const VERSION = '6';
+const VERSION = '7';
 const SCOPE_URL = new URL('./', self.location).href;          // https://…/TINTA-SAPPHIC-GL-PANELS-2.0/
 const SCOPE = new URL(SCOPE_URL).pathname;                      // /TINTA-SAPPHIC-GL-PANELS-2.0/
 const PFX = 'glp:' + SCOPE + ':';
@@ -35,6 +35,19 @@ const DATA_FILES = ['manga_data.json', 'official_links.json'];
 const NET_TIMEOUT_MS = 5000;   // con copia guardada y red lenta: se muestra la copia (y se actualiza en segundo plano)
 const EXTERNAL_STATIC = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const EXTERNAL_LIB = ['cdn.jsdelivr.net'];
+
+/* ── Lo comprobado hace menos de 10 minutos se sirve al momento, sin volver a preguntar a la red.
+   Al refrescar la página se comprueba todo otra vez, y los admins reciben siempre lo último. ── */
+const FRESCO = 6e5, VISTO = PFX + 'v' + VERSION + ':visto', visto = new Map();
+const selloDe = req => 'https://visto.local/?u=' + encodeURIComponent(req.mode === 'navigate' ? new URL(req.url).pathname : req.url);
+async function apunta(req) { const k = selloDe(req), t = Date.now(); visto.set(k, t); await (await caches.open(VISTO)).put(k, new Response(String(t))); }
+async function reciente(req) {
+  if (/admin/.test(req.referrer)) return false;
+  if (req.mode === 'navigate' && (req.cache === 'no-cache' || req.cache === 'reload')) { visto.clear(); await caches.delete(VISTO); return false; }
+  const k = selloDe(req); let t = visto.get(k);
+  if (!t) { const r = await (await caches.open(VISTO)).match(k); t = r ? +await r.text() : 0; }
+  return Date.now() - t < FRESCO;
+}
 
 self.addEventListener('install', e => {
   // No se llama a skipWaiting() aquí: la actualización espera a que la persona la acepte.
@@ -89,8 +102,9 @@ async function handleNavigate(e, req) {
   // La página es la misma con cualquier ?query: se guarda una sola copia bajo la URL del ámbito.
   const key = new Request(SCOPE_URL);
   const cache = await caches.open(C_SHELL);
+  if (await reciente(req)) { const v = await cache.match(key); if (v) return v; }
   const net = fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })).then(res => {
-    if (res.ok && res.type === 'basic') cache.put(key, res.clone());
+    if (res.ok && res.type === 'basic') e.waitUntil(cache.put(key, res.clone()).then(() => apunta(req)));
     return res;
   });
   const cached = await cache.match(key);
@@ -101,8 +115,9 @@ async function handleNavigate(e, req) {
 
 async function networkFirst(e, req, cacheName, key, revalidate) {
   const cache = await caches.open(cacheName);
+  if (revalidate && await reciente(req)) { const v = await cache.match(key); if (v) return v; }
   const net = fetch(revalidate ? new Request(req.url, { cache: 'no-cache' }) : req).then(res => {
-    if (okToStore(res)) cache.put(key, res.clone());
+    if (okToStore(res)) e.waitUntil(cache.put(key, res.clone()).then(() => apunta(req)));
     return res;
   });
   const cached = await cache.match(key);

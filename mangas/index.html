@@ -28,6 +28,11 @@ if(location.hash==='#siguiente'){ h.classList.add('elige'); try{ sessionStorage.
 <meta name="sb-key" content="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpzcHphdXVlYmttcnhxd3p4dXV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5MTQyMTcsImV4cCI6MjA5MzQ5MDIxN30.bJpUwhZs2Z9-h8pzT1ZmzjOG4ldXRHR8i8n_mK8ZcWM">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preload" href="manga_data.json" as="fetch" crossorigin="anonymous">
+<script>/* si un estilo no llega, se vuelve a pedir; mientras, no se enseña la página descolocada */
+addEventListener('error',function(e){ var l=e.target, h=document.documentElement; if(!l||l.tagName!=='LINK'||l.rel!=='stylesheet'||l.href.indexOf(location.origin)) return;
+  var v=+(l.dataset.v||0)+1, n=l.cloneNode(); if(v>3){ h.style.visibility=''; return; } h.style.visibility='hidden'; n.dataset.v=v; n.href=l.href.split('&r=')[0]+'&r='+Date.now(); n.onload=function(){ h.style.visibility=''; }; setTimeout(function(){ l.replaceWith(n); },400*v); },true);</script>
+<link rel="preload" as="style" href="../estilos.css?v=10">
+<link rel="preload" as="script" href="../comun.js?v=10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
@@ -5415,7 +5420,7 @@ a:is(.home-journey-book,.home-cover-btn,.home-new-item,.tt-item){color:inherit;t
 .home-rate-msg{font-size:.78rem;color:var(--gl-text-muted)}.home-rate-msg:empty{display:none}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../comun.css?v=9">
+<link rel="stylesheet" href="../comun.css?v=10">
 </head>
 <body>
 <div id="tsCarga" role="status"><div><span></span><p>Abriendo…</p></div></div>
@@ -11518,6 +11523,6 @@ document.addEventListener('keydown', function(e) {
   });
 })();
 </script>
-<script src="../comun.js?v=9"></script>
+<script src="../comun.js?v=10"></script>
 </body>
 </html>
