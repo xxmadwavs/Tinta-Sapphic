@@ -5,7 +5,10 @@
 <script>/* modo claro u oscuro y parte de la web, antes de pintar */
 (function(h){ h.classList.add('en-libros'); try{ if(localStorage.getItem('ts_tema')==='oscuro') h.classList.add('noche'); }catch(e){}
 if((!location.search||location.search==='?view=home')&&(!location.hash||location.hash==='#')) location.replace('../'); // solo hay un Inicio
+h.classList.add('monta'); setTimeout(function(){ h.classList.remove('monta'); },5000); // hasta que está puesta la cabecera, para que no se vea la página a medio montar
+if(/^#libro\/./.test(location.hash)||/[?&](manga|view|myshelf|panel)=/.test(location.search)) h.classList.add('abre'); // mientras se abre, no se ve el catálogo de detrás
 if(location.hash==='#siguiente'){ h.classList.add('elige'); try{ sessionStorage.setItem('ts_active_tab','home'); }catch(e){} }
+window._libros=fetch('books_data.json',{cache:'no-cache'}); window._libros.catch(()=>{}); // se pide ya, sin esperar a lo demás
 })(document.documentElement);</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2494,9 +2497,12 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../comun.css?v=6">
+<link rel="stylesheet" href="../comun.css?v=7">
 </head>
 <body>
+<div id="tsCarga" role="status"><div><span></span><p>Abriendo…</p></div></div>
+<script>/* portada y título de lo que se acaba de pulsar, para que salga al momento */
+try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(o.u,location.href).href===location.href){ const c=document.getElementById('tsCarga').firstChild, i=new Image(), t=document.createElement('strong'); i.referrerPolicy='no-referrer'; i.alt=''; i.onerror=()=>i.remove(); i.src=o.c; t.textContent=o.t; if(o.c) c.replaceChild(i,c.firstChild); c.insertBefore(t,c.lastChild); } }catch(e){}</script>
 
 <nav class="topbar" aria-label="Navegación principal">
   <a class="logo" href="../" style="text-decoration:none" aria-label="Tinta Sapphic: volver al inicio de libros e historias gráficas" title="Volver a Tinta Sapphic">
@@ -3110,7 +3116,7 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
     </div>
     <div class="cm-list" id="cmList" aria-live="polite"></div>
   </section>
-  <div id="booksContainer"><div class="loading"><div class="spinner"></div>Cargando la estantería…</div></div>
+  <div id="booksContainer"><div class="ts-esq" role="status" aria-label="Cargando"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   </div><!-- /panelEstanteria -->
 
   <!-- PANEL TOP 10 -->
@@ -5735,15 +5741,15 @@ async function init(){
   const _userP=currentUser?_scriptsReady.then(()=>Promise.all([loadMyRatings(), loadMyReadingStatus(), bingoLoadHitos()])):null;
   const _homePostsP=homePostsFetch(); // en paralelo con loadBooks
   await loadBooks();
-  await _homePostsP; homePostsRender();
+  await _scriptsReady; // la segunda parte del código tiene que estar lista antes de pintar
+  _homePostsP.then(homePostsRender);
   bookLocWarmup();
   initHalloweenTheme();
   initChristmasTheme();
   if(currentUser){
-    await _userP;
-    _bpRefreshIfOpen();
-    bingoUpdateNotifDot();
-    checkNewLogros();
+    const _luego=()=>{ _bpRefreshIfOpen(); bingoUpdateNotifDot(); checkNewLogros(); };
+    if(/[?&](view|myshelf|wrapped)=/.test(location.search)){ await _userP; _luego(); } // las páginas personales sí necesitan sus datos
+    else _userP.then(()=>{ _luego(); if(_initDone) applyFilters(false); }); // el catálogo sale ya, y tus marcas se añaden al llegar
   }
   buildDropdowns();
   loadState();   // restaurar filtros y página desde la URL
@@ -5984,7 +5990,7 @@ async function loadBooks(){
   try{
     // cache:'no-cache' = el navegador revalida siempre con el servidor (ETag → 304 sin descargar de nuevo si no cambió),
     // así nunca ves una copia vieja de books_data.json pero tampoco se baja entero en cada carga (antes: no-store + ?v=Date.now()).
-    const res=await fetch(DATA_URL,{cache:'no-cache'});
+    const res=await (window._libros||fetch(DATA_URL,{cache:'no-cache'}));
     if(!res.ok) throw new Error();
     const data=await res.json();
     // Support both old (author: string) and new (authors: array) format
@@ -20209,6 +20215,6 @@ body #booksContainer .book-cover-wrap,.rec-item-cover,.similar-item-cover{box-sh
   #booksContainer .guest-note-in{display:flex;grid-column:1/-1;margin:.2rem 0 .4rem;padding:.9rem 0;border:0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);border-radius:0;background:none}
 }
 </style>
-<script src="../comun.js?v=6"></script>
+<script src="../comun.js?v=7"></script>
 </body>
 </html>
