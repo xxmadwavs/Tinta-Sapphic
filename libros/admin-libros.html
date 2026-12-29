@@ -1132,7 +1132,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
     <button class="paste-bar-btn" onclick="runBookPaste()">Rellenar</button>
   </div>
   <div class="paste-bar-status" id="pasteStatus"></div>
-  <p style="font-size:12px;line-height:1.55;color:var(--muted);margin:8px 0 0">¿Está en romance.io o en Goodreads? Abre allí el libro, pulsa <b>Ctrl + A</b> y <b>Ctrl + C</b>, y aquí <b>Ctrl + V</b> en el cuadro: se rellena solo. Puedes pegar las dos, una detrás de otra, y también las «Top shelves» de Goodreads.</p>
+  <p style="font-size:12px;line-height:1.55;color:var(--muted);margin:8px 0 0">¿Está en romance.io, en Goodreads o en meb? Abre allí el libro, pulsa <b>Ctrl + A</b> y <b>Ctrl + C</b>, y aquí <b>Ctrl + V</b> en el cuadro: se rellena solo. Puedes pegar varias, una detrás de otra, y también las «Top shelves» de Goodreads.</p>
   <div style="display:flex;gap:11px;align-items:center;margin-top:11px;padding-top:11px;border-top:1px solid rgba(192,111,196,.2);font-size:12px;line-height:1.55;color:var(--muted)"><a id="tsMarca" draggable="true" style="flex:none;padding:8px 13px;border-radius:10px;border:1px dashed var(--accent);color:var(--text);font-weight:600;text-decoration:none;cursor:grab">Copiar ficha</a><span>Para no usar Ctrl + A y Ctrl + C: arrastra este botón a tu barra de marcadores (se muestra con <b>Ctrl + Mayús + B</b>). Púlsalo en la página del libro y aquí solo tendrás que pegar.</span></div>
 </div>
   </div>
@@ -3280,6 +3280,7 @@ function saveBook() {
     books.push(bookData);
   }
 
+  mebRecuerda();
   cpFichaGuardada(saveBooks(true));
   closeModal();
   renderBookList();
@@ -5187,6 +5188,80 @@ const WEB_RUIDO=/^(to read|currently reading|read|did not finish|dnf|tbr|.*tbr|o
 
 function webNorm(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' & ').replace(/[\/\-_]+/g,' ').replace(/[^a-z0-9& ]/g,' ').replace(/\s+/g,' ').trim(); }
 
+/* ══ meb (mebmarket.com): ficha del libro en tailandés, inglés o español ══
+   Título (se deja la parte en letras latinas), autora, páginas, año, portada, sinopsis, etiquetas y el enlace de la edición. */
+const TAI=/[\u0E00-\u0E7F]/;
+/* etiqueta tailandesa de meb → etiqueta inglesa de WEB_TAGS */
+const MEB_TAGS={'โรแมนติก':'romance','รักโรแมนติก':'romance','ดราม่า':'drama','คอมเมดี้':'comedy','โรแมนติกคอมเมดี้':'romantic comedy','รอมคอม':'romantic comedy','ตลก':'comedy','แฟนตาซี':'fantasy','ไซไฟ':'science fiction','วิทยาศาสตร์':'science fiction','สืบสวน':'mystery','สืบสวนสอบสวน':'mystery','ลึกลับ':'mystery','ระทึกขวัญ':'thriller','สยองขวัญ':'horror','ผี':'ghosts','ย้อนยุค':'historical','พีเรียด':'historical','อิงประวัติศาสตร์':'historical','แอคชั่น':'action','แอ็คชั่น':'action','ผจญภัย':'adventure','อีโรติก':'erotica','วัยรุ่น':'young adult','รักวัยรุ่น':'young adult','มหาวิทยาลัย':'university','รักในรั้วมหาวิทยาลัย':'university','ชีวิตรักในรั้วมหาวิทยาลัย':'university','มาเฟีย':'mafia','โอเมก้าเวิร์ส':'omegaverse','โอเมกาเวิร์ส':'omegaverse','เวทมนตร์':'magic','ย้อนเวลา':'time travel','เกิดใหม่':'reincarnation','กลับชาติมาเกิด':'reincarnation','แก้แค้น':'revenge','รักต่างวัย':'age gap','แต่งงาน':'','คลุมถุงชน':'arranged marriage','แอบรัก':'unrequited love','รักสามเส้า':'love triangle','เพื่อนรัก':'','แวมไพร์':'vampires','ครอบครัว':'family','นักร้อง':'musician','ดารา':'actress','หมอ':'doctor','ตำรวจ':'police','ทหาร':'military','เจ้าหญิง':'princess','romantic':'romance','detective':'mystery','period':'historical'};
+/* etiquetas que no dicen nada del libro */
+const MEB_RUIDO=/^(girl ?love.*|yuri|gl|ยูริ|หญิงรักหญิง|นิยายแปล|หนังสือแปล|translated.*|(?:english|spanish|thai|chinese|portuguese)(?: version)?|ภาษา.*|meb.*|top of the year.*|.*vote.*|นิยาย|นิยายรัก|e-?book|อีบุ๊ก)$/i;
+/* nombres en tailandés → como los escribes tú. Se van aprendiendo solos al guardar */
+const MEB_AUTORAS={'เจ้าปลาน้อย':'ChaoPlanoy','ณลัน':'Nalan'};
+let mebPend=null;
+function mebSabe(){ try{ return {...MEB_AUTORAS,...JSON.parse(localStorage.getItem('tsMebAutoras')||'{}')}; }catch(e){ return {...MEB_AUTORAS}; } }
+function mebAprende(tai,lat){ try{ const o=JSON.parse(localStorage.getItem('tsMebAutoras')||'{}'); o[tai]=lat; localStorage.setItem('tsMebAutoras',JSON.stringify(o)); }catch(e){} }
+function mebRecuerda(){ const p=mebPend; if(p&&p.ficha===cpFichaId&&authors.length===1&&!TAI.test(authors[0])) mebAprende(p.tai,authors[0]); mebPend=null; }
+function mebAutora(s){ // «Chao Pla Noy (เจ้าปลาน้อย)» → «ChaoPlanoy», si ya la tienes escrita así
+  const tai=(s.match(/[\u0E00-\u0E7F][\u0E00-\u0E7F .]*/)||[''])[0].trim(), junto=x=>webNorm(x).replace(/ /g,'');
+  let lat=s.replace(/[\u0E00-\u0E7F]+/g,'').replace(/\(\s*\)|\[\s*\]/g,'').replace(/\s+/g,' ').trim(); if(!/[a-z]/i.test(lat)) lat='';
+  if(!lat&&tai) return mebSabe()[tai]||tai;
+  const k=junto(lat), n={}; books.forEach(b=>(b.authors||[]).forEach(a=>{ if(junto(a)===k) n[a]=(n[a]||0)+1; })); // si la tienes escrita de varias formas, la que más usas
+  lat=Object.keys(n).sort((x,y)=>n[y]-n[x])[0]||lat;
+  if(tai) mebAprende(tai,lat);
+  return lat;
+}
+function mebTitulo(s){
+  const v=s.replace(/เล่ม(?:ที่)?\s*(\d+)/g,' Vol.$1 ').replace(/[\u0E00-\u0E7F]+/g,' ').replace(/\b(?:english|spanish|thai|portuguese|chinese|eng)\s*(?:version|edition|ver\.?)|\bversi[oó]n\s+en\s+(?:espa[nñ]ol|ingl[eé]s)|\brevised edition\b/ig,' ')
+    .replace(/[(\[][^\p{L}\p{N}]*[)\]]/gu,' ').replace(/\s+/g,' ').replace(/^[\s\-–—:|.,/~]+|[\s\-–—:|,/~]+$/g,'').trim();
+  return (v.replace(/Vol\.\d+/g,'').match(/[a-z]/ig)||[]).length>1?v:s;
+}
+function webParseMeb(text){
+  const L=text.split(/\r?\n/).map(s=>s.trim());
+  const iP=L.findIndex(l=>/^(?:สำนักพิมพ์|Publisher)\s*\S/.test(l)), iA=iP<0?-1:L.slice(0,iP).findLastIndex(l=>/^(?:โดย|By)\s*\S/.test(l));
+  if(iA<1||iP-iA>5||!L.some(l=>/^(?:หมวดหมู่|Category)\s*\S/.test(l))) return null;
+  const r={fuente:'meb',etiquetas:[],avisos:[],paises:[],umbral:0};
+  const crudo=L.slice(0,iA).filter(Boolean).pop()||''; r.titulo=mebTitulo(crudo);
+  r.autoras=[...new Set(L[iA].replace(/^(?:โดย|By)\s*/,'').split(/\s*[,،]\s*/).filter(Boolean).map(mebAutora))]; r.autora=r.autoras[0]||'';
+  const dato=re=>{ const l=L.slice(iA).find(x=>re.test(x)); return l?l.replace(re,'').trim():''; };
+  let m=dato(/^(?:ความยาว|Length)/).match(/([\d,]+)\s*(?:หน้า|pages?)/i); if(m) r.paginas=m[1].replace(/,/g,'');
+  m=dato(/^(?:วันที่วางขาย|Published Date)/).match(/\b(\d{4})\b/); if(m) r.anio=String(+m[1]>2400?+m[1]-543:+m[1]); // en tailandés va en la era budista
+  // sinopsis: desde el último dato (o el final de la oferta) hasta las etiquetas
+  let a=L.findLastIndex((l,i)=>i>iA&&/^(?:ราคาปก|Cover Price|ความยาว|Length|วันที่วางขาย|Published Date|ประเภทไฟล์|File Type)/.test(l))+1;
+  const sig=L.findIndex((l,i)=>i>=a&&l); if(sig>=0&&/^(?:โปรโมชัน|Promotion|Special)/i.test(L[sig])){ const f=L.findIndex((l,i)=>i>sig&&i<sig+9&&/^(?:เหลือเพียง|Only|Now|Special price).*(?:บาท|THB)/i.test(l)); if(f>0) a=f+1; }
+  let z=L.findIndex((l,i)=>i>=a&&/^(?:เรื่องที่คุณน่าจะสนใจ|You May Also Like|เขียนรีวิวและให้เรตติ้ง|Rate & Review|Interested in printed version|สนใจ.*(?:ฉบับ|รูป)เล่ม|เลือกหมวดหมู่|Categories$)/.test(l)); if(z<0) z=L.length;
+  const S=L.slice(a,z); while(S.length&&!S[S.length-1]) S.pop();
+  if(S.length&&/girl ?love|yuri|ยูริ/i.test(S[S.length-1])&&S[S.length-1].length<300) S.pop();
+  const s=S.findIndex(l=>/^(?:สร้างเป็น|Adapted into)/i.test(l)); if(s>=0){ if(/series|ซีรีส์/i.test(S[s])) r.adaptacion='Tiene serie'; else if(/movie|film|ภาพยนตร์/i.test(S[s])) r.adaptacion='Tiene película'; S.length=s; }
+  r.sinopsis=S.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  r.idioma=/spanish|espa[nñ]ol/i.test(crudo)?'ES':/english|\beng\b/i.test(crudo)?'EN':/portugu/i.test(crudo)?'PT':/chinese/i.test(crudo)?'CN':TAI.test(r.sinopsis)||!r.sinopsis?'TH':webEsIngles(r.sinopsis)?'EN':'ES';
+  r.etiquetas=[{t:'romance',n:1}];
+  return r;
+}
+/* lo que solo está en la página copiada con su formato: etiquetas sueltas, portada y número del libro */
+function webMebHtml(html,r){
+  const d=new DOMParser().parseFromString(html,'text/html');
+  const im=[...d.querySelectorAll('img')].map(e=>e.getAttribute('src')||'').find(u=>/mebmarket\.com\/meb\/server\d+\/\d+\/Thumbnail\/book_detail/.test(u));
+  if(im){ r.portadas=[im]; r.mebId=im.match(/server\d+\/(\d+)\//)[1]; }
+  const tags=[...d.querySelectorAll('a[href*="type=tag"]')].map(e=>e.textContent.trim()).filter(Boolean); r.traducido=tags.some(t=>/แปล|translated/i.test(t));
+  tags.filter(t=>!MEB_RUIDO.test(t)).forEach(t=>{ const k=MEB_TAGS[t.toLowerCase()]; if(k!=='') r.etiquetas.push({t:k||t,n:1}); });
+}
+/* lo propio de meb al rellenar: enlace de la edición, idioma, país y si tiene serie */
+function mebRellena(r,hechos,añadidas){
+  if(r.mebId&&!editions.some(e=>new RegExp('(?:book_id=|ebook-)'+r.mebId+'(?!\\d)').test(e.url||''))){
+    const web={EN:'en',ES:'es'}[r.idioma]||'www', e={lang:r.idioma,store:'MEB',url:'https://'+web+'.mebmarket.com/?action=book_details&book_id='+r.mebId};
+    const hueco=editions.findIndex(x=>!x.url&&!x.isbn); if(hueco>=0) editions[hueco]=e; else editions.push(e);
+    renderEditions(); hechos.push('edición '+r.idioma+' de MEB');
+  }
+  if(r.adaptacion&&!sel.adaptacion){ sel.adaptacion=r.adaptacion; hechos.push(r.adaptacion.toLowerCase()); }
+  if(r.idioma==='TH'&&!r.traducido){ // escrita en tailandés
+    if(!sel.idioma_original){ sel.idioma_original='Tailandés'; hechos.push('idioma original'); }
+    if(!(sel.pais_origen||[]).length){ sel.pais_origen=['Tailandia']; hechos.push('país de origen'); }
+  }
+  if((sel.pais_origen||[]).includes('Tailandia')){ const gl=SUBGENRES.find(x=>/^GL Thai/.test(x)); if(gl&&!sel.subgenres.includes(gl)){ sel.subgenres.push(gl); añadidas.push(gl); } }
+  if(r.autora&&TAI.test(r.autora)&&authors.length===1&&authors[0]===r.autora) mebPend={ficha:cpFichaId,tai:r.autora};
+  renderAllChips();
+}
+
 /* ── detectores y lectores: devuelven {fuente, titulo, autora, saga, sagaNum, paginas, anio, isbn, spicy, sinopsis, etiquetas:[{t,n}], avisos:[…], paises:[…], umbral} ── */
 function webParseRomanceIo(text){
   if(!/romance\.io/i.test(text)||!/(Steam\/Spice level|Tagged as:)/i.test(text)) return null;
@@ -5261,13 +5336,13 @@ function webPaisES(en){
   return null;
 }
 /* sinopsis inglesa → español con el traductor del propio navegador (Chrome 138+); null si no hay */
-async function webTraducir(txt){
+async function webTraducir(txt,de='en'){
   const plazo=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]); // si el navegador no responde, no se espera para siempre
   try{
     if(!('Translator' in self)) return null;
-    const av=await plazo(Translator.availability({sourceLanguage:'en',targetLanguage:'es'}),3000);
+    const av=await plazo(Translator.availability({sourceLanguage:de,targetLanguage:'es'}),3000);
     if(!av||av==='unavailable') return null;
-    const tr=await plazo(Translator.create({sourceLanguage:'en',targetLanguage:'es'}),av==='available'?5000:25000); // la 1.ª vez descarga el modelo
+    const tr=await plazo(Translator.create({sourceLanguage:de,targetLanguage:'es'}),av==='available'?5000:25000); // la 1.ª vez descarga el modelo
     if(!tr) return null;
     const partes=txt.split(/\n{2,}/), out=[];
     for(const p of partes){ const t=p.trim()?await plazo(tr.translate(p),15000):''; if(t===null) return null; out.push(t); }
@@ -5279,7 +5354,7 @@ function webEsIngles(t){ const w=(' '+webNorm(t)+' '); const en=(w.match(/ (the|
 function webPasteDetect(text){
   /* Algunos navegadores copian la página con formato de enlace («[Autora](https://…)», «* [Home](…)»): se deja solo el texto */
   const t=String(text).replace(/\[([^\]]*)\]\((?:[^()\s]|\([^)]*\))*\)/g,'$1').replace(/^[ \t]*\*[ \t]?/gm,'');
-  return webParseRomanceIo(t)||webParseGoodreadsShelves(t)||webParseGoodreadsBook(t);
+  return webParseRomanceIo(t)||webParseGoodreadsShelves(t)||webParseMeb(t)||webParseGoodreadsBook(t);
 }
 
 /* La página copiada también lleva las imágenes: de ahí sale la portada, que en el texto no está */
@@ -5298,6 +5373,7 @@ function webPortadaVale(us){ // la primera que de verdad se ve fuera de su web
 }
 /* ¿Ya está en el catálogo? Mismo título y alguna autora en común */
 function webYaEsta(r){
+  if(r.mebId){ const re=new RegExp('mebmarket\\.com/\\S*?(?:book_id=|ebook-)'+r.mebId+'(?!\\d)'), b=books.find(x=>(x.editions||[]).some(e=>re.test(e.url||''))); if(b) return b; }
   const t=normTitle(r.titulo||''), au=(r.autoras||[r.autora]).filter(Boolean).map(normTitle); if(!t) return null;
   return books.find(b=>normTitleCache(b.title)===t&&(!au.length||(b.authors||[]).some(a=>au.includes(normTitle(a)))))||null;
 }
@@ -5326,11 +5402,11 @@ let webPend=null;
 function webPegar(ev){
   const cd=ev.clipboardData; if(!cd) return;
   const txt=cd.getData('text/plain'), html=cd.getData('text/html'), ta=ev.target, status=document.getElementById('pasteStatus');
-  const url=txt.trim().match(/^https?:\/\/(?:www\.)?(romance\.io|goodreads\.com)\/\S+$/i);
+  const url=txt.trim().match(/^https?:\/\/(?:www\.)?(?:romance\.io|goodreads\.com|(?:\w+\.)?mebmarket\.com)\/\S+$/i);
   if(url){ ev.preventDefault(); status.className='paste-bar-status err'; status.innerHTML='Con el enlace solo no se puede: esas webs no dejan leerlas desde aquí. <a href="'+escH(txt.trim()).replace(/"/g,'%22')+'" target="_blank" rel="noopener">Abre la página</a>, pulsa <b>Ctrl + A</b> y <b>Ctrl + C</b>, y pégala en este cuadro.'; return; }
   const r=webPasteDetect(txt); if(!r) return;   // no es una de esas páginas: se pega como siempre
   ev.preventDefault(); ta.value='';
-  if(html) r.portadas=webPortadas(html,r);
+  if(html){ if(r.fuente==='meb') webMebHtml(html,r); else r.portadas=webPortadas(html,r); }
   const ya=!editingId&&!document.getElementById('fTitle').value.trim()?webYaEsta(r):null;
   if(ya){
     webPend={r,id:ya.id}; status.className='paste-bar-status';
@@ -5350,6 +5426,7 @@ async function webPasteApply(r,status,ta){
   const ficha=cpFichaId, otra=()=>ficha!==cpFichaId||!document.getElementById('bookModal').classList.contains('open'); // se ha cambiado de libro mientras se esperaba
   const vacio=id=>{ const el=document.getElementById(id); return el&&!String(el.value).trim(); };
   const pon=(id,v,lbl)=>{ if(v&&vacio(id)){ document.getElementById(id).value=v; hechos.push(lbl); } };
+  const de=!r.sinopsis||!vacio('fSynopsis')?'':TAI.test(r.sinopsis)?'th':webEsIngles(r.sinopsis)?'en':'', trad=de?webTraducir(r.sinopsis,de):null;
   pon('fTitle',r.titulo,'título');
   if(hechos.length&&!editingId) checkDuplicate(r.titulo);
   if(r.autora&&!authors.length){ authors=r.autoras&&r.autoras.length?[...r.autoras]:[r.autora]; renderAuthorPills(); hechos.push(authors.length>1?'autoras':'autora'); authors.forEach(autoFillPaisOrigen); }
@@ -5371,15 +5448,16 @@ async function webPasteApply(r,status,ta){
     r.paises.forEach(p=>{ const es=webPaisES(p)||p; ubicDraft.push({pais:es,region:'',ciudad:'',localidad:'',lugares:[],pend:'',open:false,extra:{}}); hechos.push('país '+es); });
     renderUbicaciones();
   }
+  if(r.fuente==='meb') mebRellena(r,hechos,añadidas);
   if(añadidas.length) renderAllChips();
-  let notaSin='';
+  let notaSin=r.fuente==='meb'&&authors.some(a=>TAI.test(a))?'<br>El nombre de la autora está en tailandés: cámbialo por el que uses y la próxima vez saldrá solo.':'';
   if(r.sinopsis&&vacio('fSynopsis')){
-    if(webEsIngles(r.sinopsis)){
+    if(de){
       status.className='paste-bar-status'; status.textContent='Traduciendo la sinopsis al español…';
-      const es=await webTraducir(r.sinopsis); if(otra()) return;
+      const es=await trad; if(otra()) return;
       if(es){ document.getElementById('fSynopsis').value=es; hechos.push('sinopsis (traducida)'); }
-      else{ document.getElementById('fSynopsis').value=r.sinopsis; hechos.push('sinopsis EN INGLÉS');
-        notaSin=` La sinopsis está en inglés: este navegador no traduce solo. <a href="https://translate.google.com/?sl=en&tl=es&op=translate&text=${encodeURIComponent(r.sinopsis.slice(0,4500))}" target="_blank" rel="noopener">Traducirla en Google</a> y pegarla.`; }
+      else{ document.getElementById('fSynopsis').value=r.sinopsis; hechos.push('sinopsis EN '+(de==='th'?'TAILANDÉS':'INGLÉS'));
+        notaSin+=` La sinopsis está en ${de==='th'?'tailandés':'inglés'}: este navegador no traduce solo. <a href="https://translate.google.com/?sl=${de}&tl=es&op=translate&text=${encodeURIComponent(r.sinopsis.slice(0,de==='th'?1500:4500))}" target="_blank" rel="noopener">Traducirla en Google</a> y pegarla.`; }
     } else { document.getElementById('fSynopsis').value=r.sinopsis; hechos.push('sinopsis'); }
   }
   try{ updateFoldSummaries&&updateFoldSummaries(); }catch(_){}
@@ -5390,7 +5468,7 @@ async function webPasteApply(r,status,ta){
     +(añadidas.length?'Etiquetas añadidas: '+escH(lista([...new Set(añadidas)]))+'. ':'Ninguna etiqueta nueva. ')
     +(pocos.length?'<br>Con pocos votos (no añadidas): '+escH(lista(pocos))+'.':'')
     +(sin.length?'<br>Sin equivalencia en tus listas: '+escH(lista([...new Set(sin)],15))+'.':'')
-    +notaSin+'<br>Revisa y completa lo que falte. Puedes pegar otra fuente (Goodreads, romance.io…) para sumar datos.';
+    +notaSin+'<br>Revisa y completa lo que falte. Puedes pegar otra fuente (Goodreads, romance.io, meb…) para sumar datos.';
   if(ta) ta.value='';
 }
 

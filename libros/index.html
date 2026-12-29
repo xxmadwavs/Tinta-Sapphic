@@ -2873,6 +2873,8 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
   <h1 class="hero-title" id="heroTitle">Nuestra<br><em>estantería</em></h1>
   <p class="hero-sub" id="heroSub">Vota tus favoritos y descubre qué están leyendo las demás. El ranking lo construimos juntas.</p>
   <p class="xm-hero-note xm-only" id="xmHeroNote" aria-hidden="true">✦ Faltan pocas noches para Navidad ✦</p>
+<script>/* el mensaje cambia solo con la fecha: hasta el 24 de diciembre, del 25 al 31 y desde el 1 de enero */
+(function(){ var h=new Date(), t=h.getMonth()===0?"Feliz año nuevo":h.getMonth()===11&&h.getDate()>24?"Felices fiestas":""; if(t) document.getElementById("xmHeroNote").textContent="✦ "+t+" ✦"; })();</script>
   <div class="hero-stats">
     <div class="stat-item"><div class="stat-num" id="statBooks"><em>—</em></div><div class="stat-label">Libros</div></div>
     <div class="stat-item" id="statVotesItem" style="display:none"><div class="stat-num" id="statVotes"><em>—</em></div><div class="stat-label">Valoraciones</div></div>
@@ -2928,13 +2930,13 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
        Vive dentro del panel de Estantería para que no aparezca encima de las demás pestañas. -->
   <section class="xm-collection xm-only" aria-hidden="true">
     <div class="xm-collection-head">
-      <div class="xm-collection-eyebrow">Selección de diciembre</div>
+      <div class="xm-collection-eyebrow">Selección navideña</div>
       <h2 class="xm-collection-title">Los libros <em>bajo el árbol</em></h2>
       <p class="xm-collection-sub">Historias para leer envueltas en una manta, con una taza caliente cerca.</p>
     </div>
     <div class="xm-collection-grid-head">
       <div class="xm-collection-grid-title">✦ Una lectura para esta noche ✦</div>
-      <p class="xm-collection-grid-sub">Una pequeña selección reunida para las noches de diciembre.</p>
+      <p class="xm-collection-grid-sub">Una pequeña selección reunida para las noches de invierno.</p>
     </div>
     <div class="xm-collection-grid xm-preview" id="xmCollectionGrid">
       <div class="xm-collection-empty">Envolviendo historias…</div>
@@ -5589,7 +5591,7 @@ function xmOpenCollection(){
   if(!modal || !body) return;
   const list=xmCollectionBooks();
   const sub=document.getElementById('xmCollectionSub');
-  if(sub) sub.textContent=`${list.length} historia${list.length===1?'':'s'} para las noches de diciembre`;
+  if(sub) sub.textContent=`${list.length} historia${list.length===1?'':'s'} para las noches de invierno`;
   body.innerHTML=list.length
     ?`<div class="xm-collection-grid">${list.map(b=>xmForbiddenCardHtml(b,true)).join('')}</div>`
     :'<div class="xm-collection-empty">La colección está vacía… por ahora.</div>';
@@ -6854,7 +6856,7 @@ function applyFilters(resetPage=true){
   const secAll=booksOfSection(activeSection).length;
   const totalPages=Math.max(1,Math.ceil(total/PAGE_SIZE));
   if(currentPage>totalPages) currentPage=totalPages;
-  document.getElementById('resultsCount').innerHTML=total===secAll?`${total}<span class="rc-de"> de ${secAll}</span> libros`:`${total} de ${secAll} libros`;
+  document.getElementById('resultsCount').innerHTML=total===secAll?`${total}<span class="rc-de">&nbsp;de ${secAll}</span>&nbsp;libros`:`${total} de ${secAll} libros`;
   ddSheetCount(total); // botón «Ver N libros» de las hojas de filtros en el móvil
   const start=(currentPage-1)*PAGE_SIZE;
   renderGrid(books.slice(start,start+PAGE_SIZE), total, totalPages);
