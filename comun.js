@@ -11,18 +11,21 @@ const CAB=`<header class="top">
   <nav class="nav" aria-label="Secciones" id="nav"></nav>
   <div class="bus" id="bus">
     <label class="sr" for="q">Buscar en libros e historias gráficas</label>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
     <input id="q" name="ts-buscar" type="search" readonly data-lpignore="true" data-1p-ignore placeholder="Buscar libro, manga o autora" autocomplete="off" spellcheck="false">
     <div class="res" id="res" hidden></div>
   </div>
-  <button type="button" class="ico" id="tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
+  <button type="button" class="ico" id="tema"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
   <div class="dd-yo" id="cuenta" style="position:relative"></div>
 </header><dialog id="dlg" aria-labelledby="dlgT"></dialog>`;
 let R=document; // donde vive la cabecera: en «libros» y «mangas» va aislada, para que sus estilos y los de la página no se mezclen
 if(SITIO){
   const e=document.createElement('div'); e.id='tsCab'; document.body.prepend(e); R=e.attachShadow({mode:'open'});
-  R.innerHTML=`<style>:host{display:contents}.top{visibility:hidden;min-height:63px}</style><link rel="stylesheet" href="${BASE}estilos.css?v=9"><style>.top{visibility:visible;z-index:310}</style>${CAB}<dialog id="wr"></dialog>`;
-  R.querySelector('link').onload=R.querySelector('link').onerror=()=>document.documentElement.classList.remove('monta');
+  R.innerHTML=`<style>:host{display:contents}</style><style id="esp">.top,dialog{display:none!important}</style><link rel="stylesheet" href="${BASE}estilos.css?v=10"><style>.top{z-index:310}</style>${CAB}<dialog id="wr"></dialog>`;
+  // la cabecera no se enseña hasta que llega su estilo; si falla, se vuelve a pedir
+  const lista=()=>{ R.getElementById('esp')?.remove(); document.documentElement.classList.remove('monta'); };
+  let veces=0; const pide=l=>{ l.onload=lista; l.onerror=()=>{ if(++veces>3) return lista(); const n=document.createElement('link'); n.rel='stylesheet'; n.href=BASE+'estilos.css?v=10&r='+Date.now(); pide(n); setTimeout(()=>l.replaceWith(n),400*veces); }; };
+  pide(R.querySelector('link'));
 }else document.getElementById('cab').outerHTML=CAB;
 const SB_LIB=['https://fteitflirsmabcasmwij.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ0ZWl0ZmxpcnNtYWJjYXNtd2lqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxMjM3MzIsImV4cCI6MjA5MjY5OTczMn0.n46OnfB74J8DN_dcDgTc-UmhZYO5SnKUQ69Gz90ybbA'];
 const SB_GLP=['https://zspzauuebkmrxqwzxuut.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpzcHphdXVlYmttcnhxd3p4dXV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5MTQyMTcsImV4cCI6MjA5MzQ5MDIxN30.bJpUwhZs2Z9-h8pzT1ZmzjOG4ldXRHR8i8n_mK8ZcWM'];
@@ -67,7 +70,7 @@ const COM=[['Clubes de lectura',[[LIB,'?tab=safi','SafiClub'],[LIB,'?tab=thaiclu
   ['Juegos',[[LIB,'?tab=bingo','Bingo'],[LIB,'?tab=ruleta','Ruleta de libros'],[GLP,'?sec=all&ir=ruleta','Ruleta de historias']]]];
 const gru=(t,h)=>`<button type="button" class="gr" aria-expanded="false">${t}</button><div class="sub" hidden>${h}</div>`;
 const enl=(b,q,t)=>`<a href="${b}${esc(q)}">${esc(t)}</a>`;
-const ic=d=>`<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`; // iconos de la barra del móvil
+const ic=d=>`<svg width="20" height="20" class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`; // iconos de la barra del móvil
 $('nav').innerHTML=`<a href="${I||'./'}"${SITIO?'':' aria-current="page"'}>${ic("M4 11.5 12 4l8 7.5M6 10.3V20h12v-9.7")}Inicio</a><button type="button" class="mo" data-buscar>${ic("M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM15.5 15.5 20 20")}Buscar</button><a class="pc" href="${I}#explorar">Explorar</a>
   <div class="dd"><button type="button" aria-expanded="false">${ic("M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z")}Categorías</button><div class="pan" hidden>${gru('Libros',enl(LIB,'?section=all','Todos los libros')+SEC_L.map(([t,s])=>enl(LIB,'?section='+s,t)).join(''))}${gru('Historias gráficas',enl(GLP,'?sec=all','Todas las historias')+SEC_C.map(s=>enl(GLP,'?sec='+encodeURIComponent(s),s)).join(''))}${gru('En el radar',enl(LIB,'?section=radar&sub=thai','Libros GL Thai')+enl(LIB,'?section=radar&sub=otras','Otros libros')+'<a href="'+I+'#radar">Historias gráficas</a>')}</div></div>
   <a class="pc" href="${LIB}?tab=myrec">Recomendaciones</a>
@@ -182,7 +185,7 @@ async function salir(){
   pintaCuenta(); pinta();
 }
 function abre(h){
-  $('dlg').innerHTML='<button type="button" class="ico cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="dl">'+h+'</div>';
+  $('dlg').innerHTML='<button type="button" class="ico cerrar" data-cerrar aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="dl">'+h+'</div>';
   if(!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop=0;
 }
 
@@ -507,7 +510,7 @@ function pintaCal(){ if(SITIO) return;
     h+=v.length?`<button type="button" class="d${cl}" data-dia="${d}" aria-pressed="${d===calD}" aria-label="${largo(d)}: ${v.length===1?'1 lectura':v.length+' lecturas'}"><b>${k}</b><span class="cs">${v.slice(0,3).map(o=>`<span class="${o.q.has('fin')?'fin':o.q.has('ini')?'ini':''}">${cov(o.i)}</span>`).join('')}</span>${v.length>1?`<i class="mas m${Math.min(v.length,4)}">+${v.length-1}</i>`:''}${v.length>3?`<i class="mas pc3">+${v.length-3}</i>`:''}</button>`:`<span class="d${cl}"><b>${k}</b></span>`;
   }
   const sel=calD&&dias[calD]?orden(dias[calD]):[];
-  e.innerHTML=`<div class="cab"><button type="button" class="ico" data-mes="-1" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h3 aria-live="polite">${cap(MESES_W[mo])} ${y}</h3><button type="button" class="ico" data-mes="1" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>${calM!==H.slice(0,7)?'<button type="button" class="cta sec" data-mes="0">Hoy</button>':''}</div>
+  e.innerHTML=`<div class="cab"><button type="button" class="ico" data-mes="-1" aria-label="Mes anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h3 aria-live="polite">${cap(MESES_W[mo])} ${y}</h3><button type="button" class="ico" data-mes="1" aria-label="Mes siguiente"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>${calM!==H.slice(0,7)?'<button type="button" class="cta sec" data-mes="0">Hoy</button>':''}</div>
   <p class="res-m">${falta?'Cargando tus lecturas…':nd?`<span><i class="p fin"></i>${pl(cuenta('fin'),'terminada','terminadas')}</span><span><i class="p ini"></i>${pl(cuenta('ini'),'empezada','empezadas')}</span><span><i class="p"></i>${pl(nd,'día con lecturas','días con lecturas')}</span>`:'Este mes no tienes lecturas con fecha.'}</p>
   <div class="cal"><i>L</i><i>M</i><i>X</i><i>J</i><i>V</i><i>S</i><i>D</i>${h}</div>
   ${sel.length?`<div class="dia-l"><h3>${cap(largo(calD))}</h3>${sel.map(o=>`<a href="${esc(o.i.u)}">${cov(o.i)}<span><strong>${esc(o.i.t)}</strong><small>${esc([o.i.a,o.i.k].filter(Boolean).join(' · '))}</small><small class="q">${[o.q.has('ini')&&'La empezaste',o.q.has('fin')&&'La terminaste',!o.q.has('ini')&&!o.q.has('fin')&&'Leíste',o.p].filter(Boolean).join(' · ')}</small></span></a>`).join('')}</div>`:nd?'<p class="vac ay-c">Pulsa un día para ver qué leíste.</p>':''}
@@ -672,5 +675,18 @@ if(SITIO){
   // la altura real de la cabecera, para lo que se queda fijo debajo
   const top=R.querySelector('.top'), mide=()=>document.documentElement.style.setProperty('--cab',(getComputedStyle(top).position==='sticky'?top.offsetHeight:0)+'px');
   new ResizeObserver(mide).observe(top); addEventListener('resize',mide); mide();
+}
+
+/* ── La página siguiente se prepara mientras el ratón está sobre el enlace: al pulsar, ya está hecha (Chrome, Edge, Opera, Brave; en el resto no hace nada) ── */
+if(window.HTMLScriptElement&&HTMLScriptElement.supports?.('speculationrules')&&!navigator.connection?.saveData){
+  let reloj=0, ultima='', regla=null;
+  const prepara=u=>{ if(u===ultima) return; ultima=u; regla?.remove(); regla=document.createElement('script'); regla.type='speculationrules'; regla.textContent=JSON.stringify({prerender:[{urls:[u],eagerness:'immediate'}]}); document.head.append(regla); };
+  const enlace=e=>{
+    const a=e.composedPath().find(n=>n.tagName==='A'); if(!a||!a.href.startsWith(BASE)||a.target||/admin/.test(a.href)) return '';
+    if(SITIO&&!R.contains(a)) return ''; // los enlaces de dentro de «libros» y «mangas» ya cambian sin cargar otra página
+    return a.href.split('#')[0]===location.href.split('#')[0]&&a.href.includes('#')?'':a.href;
+  };
+  document.addEventListener('pointerover',e=>{ clearTimeout(reloj); const u=e.pointerType!=='touch'&&enlace(e); if(u) reloj=setTimeout(prepara,90,u); },{passive:true});
+  document.addEventListener('pointerdown',e=>{ const u=!e.button&&enlace(e); if(u) prepara(u); },{passive:true,capture:true});
 }
 })();

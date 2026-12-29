@@ -108,3 +108,7 @@
 @keyframes tsLate{to{opacity:.45}}
 .en-libros body:has(.ts-esq) .filter-shell{pointer-events:none}
 @media (prefers-reduced-motion:reduce){#tsCarga span,.ts-esq i{animation:none}}
+
+/* «Abriendo…» solo aparece si la espera pasa de medio segundo: si es corta, no hay parpadeo */
+#tsCarga>div{animation:tsSale .25s .5s both}
+@keyframes tsSale{from{opacity:0}to{opacity:1}}

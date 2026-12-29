@@ -19,8 +19,11 @@
 <script>/* el tema se pone antes de pintar, para que no parpadee */
 try{ if(localStorage.getItem('ts_tema')==='oscuro') document.documentElement.classList.add('noche'); }catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="stylesheet" href="comun.css?v=9">
-<link rel="stylesheet" href="estilos.css?v=9">
+<script>/* si un estilo no llega, se vuelve a pedir; mientras, no se enseña la página descolocada */
+addEventListener('error',function(e){ var l=e.target, h=document.documentElement; if(!l||l.tagName!=='LINK'||l.rel!=='stylesheet'||l.href.indexOf(location.origin)) return;
+  var v=+(l.dataset.v||0)+1, n=l.cloneNode(); if(v>3){ h.style.visibility=''; return; } h.style.visibility='hidden'; n.dataset.v=v; n.href=l.href.split('&r=')[0]+'&r='+Date.now(); n.onload=function(){ h.style.visibility=''; }; setTimeout(function(){ l.replaceWith(n); },400*v); },true);</script>
+<link rel="stylesheet" href="comun.css?v=10">
+<link rel="stylesheet" href="estilos.css?v=10">
 </head>
 <body>
 <div id="cab"></div>
@@ -38,9 +41,9 @@ try{ if(localStorage.getItem('ts_tema')==='oscuro') document.documentElement.cla
   <section id="posts" aria-label="Recomendaciones" hidden>
     <div class="pista" id="pista" tabindex="-1"></div>
     <div class="fle" id="fle">
-      <button type="button" class="ico" data-mueve="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" class="ico" data-mueve="-1" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <span class="ptos" id="ptos" aria-hidden="true"></span>
-      <button type="button" class="ico" data-mueve="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button type="button" class="ico" data-mueve="1" aria-label="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
   </section>
   <button type="button" class="wra" id="wra" hidden><span><strong id="wraT"></strong><span id="wraS"></span></span><span>Verlo</span></button>
@@ -81,6 +84,6 @@ try{ if(localStorage.getItem('ts_tema')==='oscuro') document.documentElement.cla
 <footer class="pie"><span>© 2026 Tinta Sapphic</span></footer>
 <dialog id="wr"></dialog>
 
-<script src="comun.js?v=9"></script>
+<script src="comun.js?v=10"></script>
 </body>
 </html>
