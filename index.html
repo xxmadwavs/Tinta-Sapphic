@@ -19,8 +19,8 @@
 <script>/* el tema se pone antes de pintar, para que no parpadee */
 try{ if(localStorage.getItem('ts_tema')==='oscuro') document.documentElement.classList.add('noche'); }catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="stylesheet" href="comun.css?v=7">
-<link rel="stylesheet" href="estilos.css?v=7">
+<link rel="stylesheet" href="comun.css?v=9">
+<link rel="stylesheet" href="estilos.css?v=9">
 </head>
 <body>
 <div id="cab"></div>
@@ -49,7 +49,7 @@ try{ if(localStorage.getItem('ts_tema')==='oscuro') document.documentElement.cla
     <div><div class="rec" id="rec"></div></div>
   </section>
   <section class="caja" id="nuevas">
-    <header><div><p>Recién llegadas al catálogo</p><h2>Últimas añadidas</h2></div></header>
+    <header><div><p>Recién llegadas al catálogo</p><h2>Últimas añadidas</h2></div><a href="#explorar">Ver todas</a></header>
     <div><div class="rej" id="nuevasL"><p class="vac">Cargando el catálogo…</p></div></div>
   </section>
   <section class="caja" id="pantalla" hidden>
@@ -64,8 +64,16 @@ try{ if(localStorage.getItem('ts_tema')==='oscuro') document.documentElement.cla
     <header><div><p>Tu espacio personal</p><h2 tabindex="-1">Calendario</h2></div><a href="#">Volver al inicio</a></header>
     <div id="calC"></div>
   </section>
-  <section class="caja" id="explorar">
-    <header><div><p>Tu próximo descubrimiento</p><h2>Explorar</h2></div></header>
+  <section class="caja" id="expV" hidden>
+    <header><div><p>Libros e historias gráficas</p><h2 tabindex="-1">Explorar</h2></div><a href="#">Volver al inicio</a></header>
+    <div>
+      <div class="ex-f"><label>Género<select id="exG"></select></label><label>Orden<select id="exO"><option value="rec">Recién añadidas</option><option value="az">De la A a la Z</option><option value="azar">Al azar</option></select></label><p class="vac" id="exN" role="status"></p></div>
+      <div class="rej" id="exL"></div>
+      <button type="button" class="cta sec ex-m" id="exM">Ver más</button>
+    </div>
+  </section>
+  <section class="caja" id="accesos">
+    <header><div><p>Ve directa a lo que buscas</p><h2>Accesos rápidos</h2></div><a href="#explorar">Explorar todo</a></header>
     <div><div class="exp" id="exp"></div></div>
   </section>
 </main>
@@ -73,6 +81,6 @@ try{ if(localStorage.getItem('ts_tema')==='oscuro') document.documentElement.cla
 <footer class="pie"><span>© 2026 Tinta Sapphic</span></footer>
 <dialog id="wr"></dialog>
 
-<script src="comun.js?v=7"></script>
+<script src="comun.js?v=9"></script>
 </body>
 </html>

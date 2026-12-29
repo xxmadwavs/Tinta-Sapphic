@@ -12,7 +12,7 @@ const CAB=`<header class="top">
   <div class="bus" id="bus">
     <label class="sr" for="q">Buscar en libros e historias gráficas</label>
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
-    <input id="q" type="search" placeholder="Buscar libro, manga o autora" autocomplete="off" spellcheck="false">
+    <input id="q" name="ts-buscar" type="search" readonly data-lpignore="true" data-1p-ignore placeholder="Buscar libro, manga o autora" autocomplete="off" spellcheck="false">
     <div class="res" id="res" hidden></div>
   </div>
   <button type="button" class="ico" id="tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
@@ -21,7 +21,7 @@ const CAB=`<header class="top">
 let R=document; // donde vive la cabecera: en «libros» y «mangas» va aislada, para que sus estilos y los de la página no se mezclen
 if(SITIO){
   const e=document.createElement('div'); e.id='tsCab'; document.body.prepend(e); R=e.attachShadow({mode:'open'});
-  R.innerHTML=`<style>:host{display:contents}.top{visibility:hidden;min-height:63px}</style><link rel="stylesheet" href="${BASE}estilos.css?v=7"><style>.top{visibility:visible;z-index:310}</style>${CAB}<dialog id="wr"></dialog>`;
+  R.innerHTML=`<style>:host{display:contents}.top{visibility:hidden;min-height:63px}</style><link rel="stylesheet" href="${BASE}estilos.css?v=9"><style>.top{visibility:visible;z-index:310}</style>${CAB}<dialog id="wr"></dialog>`;
   R.querySelector('link').onload=R.querySelector('link').onerror=()=>document.documentElement.classList.remove('monta');
 }else document.getElementById('cab').outerHTML=CAB;
 const SB_LIB=['https://fteitflirsmabcasmwij.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ0ZWl0ZmxpcnNtYWJjYXNtd2lqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxMjM3MzIsImV4cCI6MjA5MjY5OTczMn0.n46OnfB74J8DN_dcDgTc-UmhZYO5SnKUQ69Gz90ybbA'];
@@ -454,17 +454,41 @@ function abrePost(p){
 
 /* ── En el radar: libros con source "radar"; historias gráficas que no están ni en Biblioteca ni en FILES ── */
 const enRadar=i=>i.tipo==='libro'?i.o.source==='radar':!i.o.in_biblioteca&&!i.o.in_files;
-const VISTAS={'#radar':'radarV','#calendario':'calV'}; // páginas propias: se pueden enlazar y funciona el botón Atrás
+const VISTAS={'#radar':'radarV','#calendario':'calV','#explorar':'expV'}; // páginas propias: se pueden enlazar y funciona el botón Atrás
 function pintaRadar(){
-  const v=VISTAS[location.hash], m=document.querySelector('main'); m.classList.toggle('en-vista',!!v); m.classList.toggle('con-filtro',v==='calV');
+  const v=VISTAS[location.hash], m=document.querySelector('main'); m.classList.toggle('en-vista',!!v); m.classList.toggle('con-filtro',v==='calV'||v==='expV');
+  $('nav').querySelectorAll(':scope>a').forEach(a=>{ const e=a.getAttribute('href')==='#explorar'; if(e?v==='expV':a.textContent==='Inicio'&&v!=='expV') a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   Object.values(VISTAS).forEach(k=>$(k).hidden=k!==v);
-  if(v==='calV') pintaCal(); if(v!=='radarV') return;
+  if(v==='calV') pintaCal(); if(v==='expV') pintaExp(); if(v!=='radarV') return;
   const r=C.filter(enRadar);
   $('radarN').textContent=r.length?(r.length===1?'1 historia':r.length+' historias')+' que tenemos vistas, pero que todavía no están en Biblioteca ni en FILES.'
     :C.length?'Ahora mismo no hay ninguna.':cargando?'Cargando el catálogo…':'No se ha podido cargar el catálogo de historias gráficas. Comprueba tu conexión y recarga la página.';
   $('radarL').innerHTML=r.map(i=>tarjeta(i)).join('');
 }
-addEventListener('hashchange',()=>{ cierra(); if(SITIO) return; if(location.hash==='#wrapped'){ abreWrapped(); return; } pintaRadar(); const v=VISTAS[location.hash]; if(v){ scrollTo(0,0); $(v).querySelector('h2').focus({preventScroll:true}); } else if(location.hash==='#explorar') $('explorar').scrollIntoView(); else scrollTo(0,0); });
+addEventListener('hashchange',()=>{ cierra(); if(SITIO) return; if(location.hash==='#wrapped'){ abreWrapped(); return; } pintaRadar(); const v=VISTAS[location.hash]; if(v){ scrollTo(0,0); $(v).querySelector('h2').focus({preventScroll:true}); } else scrollTo(0,0); });
+
+/* ── Explorar: los dos catálogos mezclados. Al volver de una ficha se queda donde estaba ── */
+let ex={g:'',o:'rec',n:48,y:0,s:1}; try{ ex={...ex,...JSON.parse(sessionStorage.getItem('ts_explora')||'{}')}; }catch(e){}
+const exGuarda=()=>{ try{ sessionStorage.setItem('ts_explora',JSON.stringify(ex)); }catch(e){} }, generos=i=>[].concat((i.tipo==='libro'?i.o.genres:i.o.tags)||[]);
+const azar=t=>{ let h=ex.s; for(const k of t) h=Math.imul(h^k.charCodeAt(0),16777619)>>>0; return h; };
+function pintaExp(){
+  if(SITIO||$('expV').hidden) return;
+  if(cargando||!(L.length+C.length)){ $('exN').textContent=cargando?'Cargando el catálogo…':'No se ha podido cargar el catálogo.'; $('exM').hidden=true; return; }
+  const l=ve('libro')?L.filter(i=>!enRadar(i)).reverse():[], c=ve('comic')?C.filter(i=>!enRadar(i)):[]; let v=[];
+  for(let n=0;n<Math.max(l.length,c.length);n++) v.push(...[l[n],c[n]].filter(Boolean)); // recién añadidas: una de cada
+  const gs=new Map(); v.forEach(i=>new Set(generos(i)).forEach(g=>gs.set(g,(gs.get(g)||0)+1))); if(ex.g&&!gs.has(ex.g)) ex.g='';
+  $('exG').innerHTML='<option value="">Todos</option>'+[...gs].sort((a,b)=>a[0].localeCompare(b[0],'es')).map(([g,n])=>`<option value="${esc(g)}"${g===ex.g?' selected':''}>${esc(g)} (${n})</option>`).join(''); $('exO').value=ex.o;
+  if(ex.g) v=v.filter(i=>generos(i).includes(ex.g));
+  if(ex.o==='az') v.sort((a,b)=>a.t.localeCompare(b.t,'es')); else if(ex.o==='azar') v=v.map(i=>[azar(i.tipo+i.id),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  $('exN').textContent=v.length===1?'1 obra':num(v.length)+' obras'; $('exL').innerHTML=v.slice(0,ex.n).map(i=>tarjeta(i,[i.k,i.a].filter(Boolean).join(' · '))).join(''); $('exM').hidden=v.length<=ex.n;
+  if(ex.y){ const y=ex.y; ex.y=0; exGuarda(); requestAnimationFrame(()=>scrollTo(0,y)); }
+}
+if(!SITIO){
+  $('exG').onchange=e=>{ ex.g=e.target.value; ex.n=48; exGuarda(); pintaExp(); };
+  $('exO').onchange=e=>{ ex.o=e.target.value; ex.n=48; if(ex.o==='azar') ex.s=1+Math.floor(Math.random()*1e9); exGuarda(); pintaExp(); };
+  $('exM').onclick=()=>{ const n=ex.n; ex.n+=48; exGuarda(); pintaExp(); const a=$('exL').children[n]; if(a) a.focus({preventScroll:true}); };
+  $('exL').addEventListener('click',()=>{ ex.y=scrollY; exGuarda(); });
+}
 
 /* ── Calendario: lo de La Estantería y lo de GL Panels en el mismo mes. Solo consulta: las fechas se cambian en cada ficha ── */
 let calM=hoy().slice(0,7), calD=''; // mes a la vista y día elegido
@@ -544,6 +568,8 @@ function buscar(){
   r.hidden=false;
 }
 let tq; $('q').addEventListener('input',()=>{ clearTimeout(tq); tq=setTimeout(buscar,120); });
+{ const q=$('q'), abre=()=>q.removeAttribute('readonly'); ['pointerdown','touchstart','focus','keydown'].forEach(k=>q.addEventListener(k,abre,{passive:true})); // hasta que se toca no se puede escribir en él: así el navegador no mete ahí el correo guardado
+  const limpia=()=>{ if(R.activeElement!==q&&q.value) q.value=''; }; [300,1000,2500].forEach(t=>setTimeout(limpia,t)); }
 $('q').addEventListener('focus',()=>{ if(SITIO&&!catalogos) cargaCat().then(buscar); buscar(); });
 
 /* ── Pintar y eventos ── */
@@ -553,10 +579,10 @@ R.addEventListener('click',e=>{
   const t=e.target.closest('button,a')||e.target, menu=t.nextElementSibling;
   if(menu&&menu.classList.contains('pan')&&t.tagName==='BUTTON'){ cierra(menu); menu.hidden=!menu.hidden; t.setAttribute('aria-expanded',!menu.hidden); return; }
   if(t.classList.contains('gr')){ [...t.parentElement.children].forEach(g=>{ if(g!==t&&g.classList.contains('gr')){ g.setAttribute('aria-expanded','false'); g.nextElementSibling.hidden=true; } }); menu.hidden=!menu.hidden; t.setAttribute('aria-expanded',!menu.hidden); return; }
-  if('buscar' in t.dataset){ cierra(); scrollTo(0,0); $('q').focus(); return; }
+  if('buscar' in t.dataset){ cierra(); scrollTo(0,0); $('q').removeAttribute('readonly'); $('q').focus(); return; }
   if(!e.target.closest('.pan')||(t.getAttribute&&(t.getAttribute('href')||'')[0]==='#')) cierra();
   if(!e.target.closest('#bus')) $('res').hidden=true;
-  if(t.dataset.f){ filtro=t.dataset.f; guarda('ts_inicio_filtro',filtro); pinta(); }
+  if(t.dataset.f){ filtro=t.dataset.f; ex.n=48; guarda('ts_inicio_filtro',filtro); pinta(); }
   else if('entrar' in t.dataset){ cierra(); entrar(); }
   else if('modo' in t.dataset) entrar(!!t.dataset.modo,$('fo').correo.value.trim());
   else if('instalar' in t.dataset){ cierra(); instala(); }
@@ -602,12 +628,14 @@ function cargaCat(fallo=[]){
 async function arranca(){
   pintaTema(); pintaCuenta(); pinta();
   const fallo=[];
-  const ses=Promise.all(['libro','comic'].map(async t=>{
+  let listo; const ses0=new Promise(r=>listo=r), ses=Promise.all(['libro','comic'].map(async t=>{
     const x=cu[t]; if(!x.sb) return;
     try{ const {data}=await x.sb.auth.getSession(); x.user=data.session&&data.session.user; }catch(e){ console.warn('['+x.nombre+'] sesión',e); }
-  })).then(()=>{ sesiones=true; pintaCuenta(); pintaRecorrido(); return Promise.all([cu.libro,cu.comic].map(lecturas)); });
+  })).then(()=>{ sesiones=true; pintaCuenta(); pintaRecorrido(); listo(); return Promise.all([cu.libro,cu.comic].map(lecturas)); });
   if(SITIO) return;
+  const main=document.querySelector('main'), ya=()=>main.classList.add('ya');
   const po=cu.libro.sb?cu.libro.sb.from('home_posts').select('*').eq('activo',true).order('created_at',{ascending:false}).limit(6).then(({data})=>{ posts=data||[]; pintaPosts(); },()=>{}):0;
+  Promise.race([Promise.all([ses0,po]),new Promise(r=>setTimeout(r,1500))]).then(ya,ya);
   await cargaCat(fallo);
   if(fallo.length){ $('aviso').hidden=false; $('aviso').textContent='No se ha podido cargar el catálogo de '+fallo.join(' ni el de ')+'. Comprueba tu conexión y recarga la página.'; }
   pintaNuevas(); pintaRadar(); await ses; await po; if(location.hash==='#wrapped'&&!$('wra').hidden) abreWrapped();
@@ -624,13 +652,23 @@ if(SITIO){
   // «Abriendo…» se quita en cuanto está lo que se pidió (o, si no existe, cuando ya se ve el catálogo)
   const h=document.documentElement, q=x=>document.querySelector(x), t0=Date.now();
   if(h.classList.contains('abre')){ const r=setInterval(()=>{
-    const hay=q('#bookPage.active,#modalWrap.open,#logrosModalWrap.open,#shelfView.active,#statsView.active,#mundoView.active,#recorridoView.active,#anioView.active,#logrosView.active,#cartasView.active,.modal-bg.open,.info-modal-bg.open');
+    const hay=q('#bookPage.active,#modalWrap.open,#logrosModalWrap.open,#shelfView.active,#statsView.active,#mundoView.active,#recorridoView.active,#anioView.active,#logrosView.active,#cartasView.active,.modal-bg.open,.info-modal-bg.open,#ruletaModalWrap.open,body.show-top10,body.in-ink')||(/[?&]tab=/.test(location.search)&&!q('.ts-esq')&&!q('#panelEstanteria')?.offsetParent);
     const cat=!q('.ts-esq,.card-skel')&&q('.book-card,.card'); if(hay) h.classList.remove('abre'); else if(cat) cat.dataset.n=+(cat.dataset.n||0)+1;
     if(hay||(cat&&cat.dataset.n>25)||Date.now()-t0>20000){ h.classList.remove('abre'); clearInterval(r); }
   },60); }
+  // si se ha llegado desde otra página de la web, «Volver» y Atrás devuelven allí, no al catálogo de esta
+  let viene=document.referrer.startsWith(BASE)&&h.classList.contains('abre'); const aqui=location.href, vuelve=()=>{ viene=false; history.back(); };
+  if(viene){
+    document.addEventListener('click',e=>{
+      if(!viene) return; const b=e.target.closest('.shelf-back-link,.bp-back,.shelf-back-btn,.logros-modal-x');
+      if(b&&location.href===aqui){ e.preventDefault(); e.stopImmediatePropagation(); vuelve(); }
+      else if(e.target.closest('[data-go]')) viene=false; // ha seguido por una etiqueta de la ficha
+    },true);
+    if(SITIO==='comic') addEventListener('popstate',()=>{ if(viene&&!/[?&](manga|view|panel)=/.test(location.search)) vuelve(); });
+  }
   // el Top 10 y la Ruleta de historias gráficas no tienen dirección propia: se abren cuando ya está el catálogo
-  const ir={top10:window.navTop10,ruleta:window.navRuleta}[new URLSearchParams(location.search).get('ir')];
-  if(ir){ const r=setInterval(()=>{ if(!q('.card-skel')&&q('.card')){ clearInterval(r); ir(); } },80); setTimeout(()=>clearInterval(r),30000); }
+  const cual=(/[?&]ir=(\w+)/.exec(performance.getEntriesByType('navigation')[0]?.name||location.href)||[])[1], ir={top10:window.navTop10,ruleta:window.navRuleta}[cual];
+  if(ir){ const r=setInterval(()=>{ if(!q('.card-skel')&&q('.card')){ clearInterval(r); ir(); if(cual==='top10') history.replaceState(history.state,'','?sec=all&ir=top10'); } },80); setTimeout(()=>clearInterval(r),30000); }
   // la altura real de la cabecera, para lo que se queda fijo debajo
   const top=R.querySelector('.top'), mide=()=>document.documentElement.style.setProperty('--cab',(getComputedStyle(top).position==='sticky'?top.offsetHeight:0)+'px');
   new ResizeObserver(mide).observe(top); addEventListener('resize',mide); mide();
