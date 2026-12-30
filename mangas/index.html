@@ -32,7 +32,7 @@ if(location.hash==='#siguiente'){ h.classList.add('elige'); try{ sessionStorage.
 addEventListener('error',function(e){ var l=e.target, h=document.documentElement; if(!l||l.tagName!=='LINK'||l.rel!=='stylesheet'||l.href.indexOf(location.origin)) return;
   var v=+(l.dataset.v||0)+1, n=l.cloneNode(); if(v>3){ h.style.visibility=''; return; } h.style.visibility='hidden'; n.dataset.v=v; n.href=l.href.split('&r=')[0]+'&r='+Date.now(); n.onload=function(){ h.style.visibility=''; }; setTimeout(function(){ l.replaceWith(n); },400*v); },true);</script>
 <link rel="preload" as="style" href="../estilos.css?v=10">
-<link rel="preload" as="script" href="../comun.js?v=10">
+<link rel="preload" as="script" href="../comun.js?v=11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
@@ -5401,9 +5401,19 @@ body.in-ink :is(.filter-strip,.mob-filter-bar){display:none!important}
 .ruleta-stage{min-height:0;padding:8px 0 16px}.ruleta-stage:has(.ruleta-die){min-height:120px}
 /* Votar en la ficha */
 .vote-none{padding:4px 0;color:var(--gl-text-muted);font-size:var(--fs-meta)}
-#starsRowM .sstar:not(.lit){color:color-mix(in srgb,var(--gl-text) 38%,transparent)}
+.qstars{display:inline-flex;align-items:center;gap:2px;vertical-align:-.14em;line-height:1}
+.qstar{display:block;width:1em;height:1em;flex:none;overflow:hidden}
+.qstar .qb{fill:color-mix(in srgb,var(--gl-text) 24%,transparent)}.qstar .qf{fill:var(--neon)}
+.avg-stars-m .qstars{font-size:15px}
+.qs{margin-bottom:8px}
+.qs-line{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
+.qs-stars{display:inline-flex;gap:4px;padding:2px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:8px;font-size:30px}
+.qs-stars:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+.qs-out{min-width:4.6em;font-size:var(--fs-meta);color:var(--gl-text-muted);font-variant-numeric:tabular-nums}
+.qs-out.has-val{color:var(--gl-text);font-weight:600}
+.qs-clear{background:none;border:0;color:var(--gl-text-muted);font:inherit;font-size:var(--fs-meta);text-decoration:underline;cursor:pointer;padding:6px 4px}
 #chilesRowM .schile:not(.lit){opacity:.55;filter:none}#chilesRowM .schile:not(.lit):not(.zero){color:color-mix(in srgb,var(--gl-text) 70%,transparent)}
-#starsRowM .sstar:disabled,#chilesRowM .schile:disabled{cursor:progress}
+#chilesRowM .schile:disabled{cursor:progress}
 .vote-btns-m:not(:has(button)){display:none}
 /* Historias como enlaces */
 .card-link{position:absolute;inset:0;z-index:8;border-radius:inherit}
@@ -5416,7 +5426,8 @@ a:is(.home-journey-book,.home-cover-btn,.home-new-item,.tt-item){color:inherit;t
 .home-rate-q{font:400 1.25rem/1.25 var(--font-display);color:var(--gl-text)}
 .home-rate-q .home-reading-t{display:inline;font:inherit;font-style:italic}
 .home-rate-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:6px}
-.home-rate-stars{display:inline-flex;gap:2px}
+.home-rate-row .qs{margin:0}
+.rd-eyebrow{color:var(--neon)}
 .home-rate-msg{font-size:.78rem;color:var(--gl-text-muted)}.home-rate-msg:empty{display:none}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
@@ -6309,6 +6320,7 @@ let currentUser   = null;
 let ratingsMap    = {};   // { manga_id: { avg, count } }
 let myRatings     = {};   // { manga_id: score }
 let pendingStar   = 0;
+let VOTO_EXACTO   = true; // false si la tabla ratings aún no tiene la columna score_exact
 let activeModalItem = null;
 let authModeState = 'login';
 
@@ -6888,13 +6900,13 @@ async function fetchAllVoteRows(table, opts = {}) {
         if (pages++ >= VOTES_MAX_PAGES) {
           return { ok: false, rows: [], error: new Error(`Límite de ${VOTES_MAX_PAGES} páginas superado en ${table}`) };
         }
-        let q = sb.from(table).select('manga_id,score', from === 0 ? { count: 'exact' } : undefined);
+        let q = sb.from(table).select(table === 'ratings' && VOTO_EXACTO ? 'manga_id,score,score_exact' : 'manga_id,score', from === 0 ? { count: 'exact' } : undefined);
         if (personal) q = q.eq('user_id', opts.userId);
         const { data, error, count } = await q
           .order('user_id', { ascending: true })
           .order('manga_id', { ascending: true })
           .range(from, from + VOTES_PAGE_SIZE - 1);
-        if (error) { lastError = error; break; }
+        if (error) { lastError = error; if (table === 'ratings' && /score_exact/.test(error.message || '')) VOTO_EXACTO = false; break; }
         if (from === 0) {
           if (!Number.isInteger(count) || count < 0) { lastError = new Error(`count no válido en ${table}: ${count}`); break; }
           total = count;
@@ -6913,7 +6925,7 @@ async function fetchAllVoteRows(table, opts = {}) {
           const worker = async () => {
             while (!failed && next < starts.length) {
               const k = next++;
-              let qq = sb.from(table).select('manga_id,score');
+              let qq = sb.from(table).select(table === 'ratings' && VOTO_EXACTO ? 'manga_id,score,score_exact' : 'manga_id,score');
               if (personal) qq = qq.eq('user_id', opts.userId);
               const r = await qq.order('user_id', { ascending: true }).order('manga_id', { ascending: true })
                 .range(starts[k], starts[k] + VOTES_PAGE_SIZE - 1);
@@ -6939,6 +6951,105 @@ async function fetchAllVoteRows(table, opts = {}) {
   }
   return { ok: false, rows: [], error: lastError };
 }
+/* ── Valoraciones con cuartos de estrella (0,25–5): el mismo código que en «libros» ──
+   score_exact guarda la nota exacta y score su redondeo a entero. Si la tabla todavía no tiene score_exact, se vota con estrellas enteras. */
+const RATING_MIN=0.25, RATING_MAX=5, RATING_STEP=0.25;
+function isValidRating(v){ return typeof v==='number' && isFinite(v) && v>=RATING_MIN && v<=RATING_MAX && Number.isInteger(v*4); }
+function legacyScore(v){ return Math.max(1,Math.min(5,Math.round(v))); } // espejo entero 1–5 (mismo criterio que el CHECK de Supabase)
+function ratingOf(row){ // fila de ratings → valor efectivo, o null si no es válida (nunca 0)
+  if(!row) return null;
+  const ex=(row.score_exact==null)?null:Number(row.score_exact);
+  if(ex!==null && isValidRating(ex)) return ex;
+  const sc=(row.score==null)?null:Number(row.score);
+  if(sc!==null && Number.isInteger(sc) && sc>=1 && sc<=5) return sc;
+  return null;
+}
+/* F6 · Formato ÚNICO de puntuaciones: siempre 2 decimales con coma (4 → «4,00» · 4,25 → «4,25»), tanto votos propios como medias. */
+function fmtRating(v){ return (Math.round(Number(v)*100)/100).toFixed(2).replace('.',','); }
+function fmtAvg(v){ return fmtRating(v); }
+/* F6 · Media sin errores de redondeo: la suma de cuartos es un entero (sum*4), así que los céntimos se calculan con aritmética entera (mitad hacia arriba). */
+function _rmEntry(sum,count){
+  const q=Math.round(sum*4);                                   // suma en cuartos: entero exacto
+  const cents=Math.floor((50*q+count)/(2*count));              // round-half-up de q*25/count, sin coma flotante
+  return {sum:sum,count:count,avg:cents/100,mean:sum/count};   // avg = 2 decimales (mostrar/ordenar) · mean = media exacta (relleno de estrellas y ranking)
+}
+/* F6 · Estrellas parciales. fill de cada estrella = clamp(valor-(i-1),0,1), cuantizado a cuartos (misma regla en todos los sitios). */
+const STAR_PATH='M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z';
+function quantizeQ(v){ v=Number(v); if(!isFinite(v)||v<=0) return 0; return Math.min(5,Math.round(v*4)/4); }
+function starSVG(fill){ // fill 0..1; el cuerpo útil de la estrella ocupa x∈[2,22] → viewBox recortado a 20 de ancho para que el relleno sea proporcional
+  const bg=`<path class="qb" d="${STAR_PATH}"/>`;
+  const fg=fill>=1?`<path class="qf" d="${STAR_PATH}"/>`
+    :fill>0?`<svg x="2" y="0" width="${(20*fill).toFixed(2)}" height="24" viewBox="2 0 ${(20*fill).toFixed(2)} 24" overflow="hidden"><path class="qf" d="${STAR_PATH}"/></svg>`:'';
+  return `<svg class="qstar" viewBox="2 0 20 24" preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden="true">${bg}${fg}</svg>`;
+}
+function ratingStarSVGs(v){ const q=quantizeQ(v); return [1,2,3,4,5].map(i=>starSVG(Math.max(0,Math.min(1,q-(i-1))))).join(''); }
+function ratingStarsHTML(v){ return `<span class="qstars" aria-hidden="true">${ratingStarSVGs(v)}</span>`; }
+
+/* F6 · Control de entrada por cuartos (compartido por ficha, modal y «he terminado de leer»).
+   Puntero: el cuarto se calcula sobre la propia estrella pulsada (ratón: vista previa al pasar; táctil: arrastrar y soltar).
+   Teclado: ←/→ ±0,25 · PgUp/PgDn ±1 · Inicio 0,25 · Fin 5. Botones −/+ para ajuste exacto. Nunca produce 0. */
+function ratingInputHTML(sliderId,value,opts){
+  opts=opts||{}; const v=quantizeQ(value);
+  return `<div class="qs"><div class="qs-line"><div class="qs-stars" id="${sliderId}" role="slider" tabindex="0" aria-label="Tu valoración de 0,25 a 5 estrellas, en pasos de 0,25" aria-valuemin="0.25" aria-valuemax="5" aria-valuenow="${v||''}" aria-valuetext="${v?fmtRating(v)+' de 5':'Sin valorar'}">${ratingStarSVGs(v)}</div><output class="qs-out${v?' has-val':''}" aria-live="polite">${v?fmtRating(v)+' / 5':'Sin elegir'}</output>${opts.clearable?`<button type="button" class="qs-clear" data-qs-clear="1">Quitar</button>`:''}</div></div>`;
+}
+function qsPaint(sliderEl,v){
+  if(!sliderEl) return; v=quantizeQ(v);
+  sliderEl.innerHTML=ratingStarSVGs(v);
+  sliderEl.setAttribute('aria-valuenow',v||'');
+  sliderEl.setAttribute('aria-valuetext',v?fmtRating(v)+' de 5':'Sin valorar');
+  const wrap=sliderEl.closest('.qs'); if(!wrap) return;
+  const out=wrap.querySelector('.qs-out'); if(out){ out.textContent=v?fmtRating(v)+' / 5':'Sin elegir'; out.classList.toggle('has-val',!!v); }
+}
+function qsValueFromX(sliderEl,clientX){ // 0,25…5 según la posición sobre la estrella; en los huecos, la estrella más cercana
+  const svgs=[...sliderEl.querySelectorAll('svg.qstar')]; if(!svgs.length) return 0.25;
+  let best=0,bd=Infinity;
+  svgs.forEach((el,i)=>{ const r=el.getBoundingClientRect(); const d=(clientX>=r.left&&clientX<=r.right)?0:Math.min(Math.abs(clientX-r.left),Math.abs(clientX-r.right)); if(d<bd){bd=d;best=i;} });
+  const r=svgs[best].getBoundingClientRect();
+  if(!VOTO_EXACTO) return best+1; // la tabla aún no guarda decimales: estrellas enteras
+  const ratio=r.width>0?Math.max(0,Math.min(1,(clientX-r.left)/r.width)):1;
+  const q=Math.max(1,Math.ceil(ratio*4-1e-9));
+  return best+q/4;
+}
+/* ctx: {get:()=>valor confirmado (0 si ninguno), set:(v)=>void, clear?:()=>void} */
+function bindRatingInput(sliderEl,ctx){
+  if(!sliderEl) return;
+  const wrap=sliderEl.closest('.qs'); let down=false;
+  const commit=v=>{ v=quantizeQ(v); if(!isValidRating(v)) return; ctx.set(v); qsPaint(sliderEl,v); };
+  const restore=()=>qsPaint(sliderEl,ctx.get());
+  sliderEl.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&e.button!==0) return; down=true; try{sliderEl.setPointerCapture(e.pointerId);}catch(_){} qsPaint(sliderEl,qsValueFromX(sliderEl,e.clientX)); e.preventDefault(); });
+  sliderEl.addEventListener('pointermove',e=>{ if(down||e.pointerType==='mouse') qsPaint(sliderEl,qsValueFromX(sliderEl,e.clientX)); });
+  sliderEl.addEventListener('pointerup',e=>{ if(!down) return; down=false; commit(qsValueFromX(sliderEl,e.clientX)); });
+  sliderEl.addEventListener('pointercancel',()=>{ down=false; restore(); });
+  sliderEl.addEventListener('pointerleave',e=>{ if(!down&&e.pointerType==='mouse') restore(); });
+  sliderEl.addEventListener('keydown',e=>{
+    const cur=quantizeQ(ctx.get()); let v=null;
+    if(e.key==='ArrowRight'||e.key==='ArrowUp') v=cur?cur+0.25:0.25;
+    else if(e.key==='ArrowLeft'||e.key==='ArrowDown') v=cur?cur-0.25:0.25;
+    else if(e.key==='PageUp') v=(cur||0)+1; else if(e.key==='PageDown') v=(cur||1)-1;
+    else if(e.key==='Home') v=0.25; else if(e.key==='End') v=5;
+    if(v===null) return; e.preventDefault(); commit(VOTO_EXACTO?Math.max(0.25,Math.min(5,v)):Math.max(1,Math.min(5,v>cur?Math.ceil(v):Math.floor(v))));
+  });
+  if(wrap){
+    const clr=wrap.querySelector('[data-qs-clear]');
+    if(clr) clr.addEventListener('click',()=>{ if(ctx.clear) ctx.clear(); qsPaint(sliderEl,ctx.get()); });
+  }
+}
+// Actualiza ratingsMap de una historia: oldVal = voto previo de esta usuaria (null si no había), newVal = voto nuevo (null si se quita)
+function _rmUpdate(id,oldVal,newVal){
+  const r=ratingsMap[id];
+  let sum=r?(typeof r.sum==='number'?r.sum:r.avg*r.count):0, count=r?r.count:0;
+  if(oldVal!=null && r){ sum-=oldVal; count-=1; }
+  if(newVal!=null){ sum+=newVal; count+=1; }
+  if(count<=0){ delete ratingsMap[id]; return null; }
+  ratingsMap[id]=_rmEntry(sum,count);
+  return ratingsMap[id];
+}
+
+function aggregateRatings(rows) {
+  const t = {};
+  rows.forEach(r => { const v = ratingOf(r); if (v === null) return; const x = t[r.manga_id] = t[r.manga_id] || [0, 0]; x[0] += v; x[1]++; });
+  return Object.fromEntries(Object.entries(t).map(([id, [s, n]]) => [id, _rmEntry(s, n)]));
+}
 function aggregateScores(rows) {
   const grouped = {};
   rows.forEach(r => { (grouped[r.manga_id] = grouped[r.manga_id] || []).push(r.score); });
@@ -6957,7 +7068,7 @@ async function loadRatings() {
   if (!SB_READY) return;
   const res = await fetchAllVoteRows('ratings');
   if (!res.ok) { console.warn('No se pudieron cargar los ratings:', res.error && res.error.message || res.error); return false; }
-  ratingsMap = aggregateScores(res.rows);
+  ratingsMap = aggregateRatings(res.rows);
   return true;
 }
 async function loadMyRatings() {
@@ -6965,7 +7076,7 @@ async function loadMyRatings() {
   const res = await fetchAllVoteRows('ratings', { userId: currentUser.id });
   if (!res.ok) { console.warn('No se pudieron cargar tus ratings:', res.error && res.error.message || res.error); return false; }
   myRatings = {};
-  res.rows.forEach(r => myRatings[r.manga_id] = r.score);
+  res.rows.forEach(r => { const v = ratingOf(r); if (v !== null) myRatings[r.manga_id] = v; });
   return true;
 }
 
@@ -6974,79 +7085,71 @@ function buildCommunityRowHTML(e) {
   if (publicVotesLoading) return LOADING_NOTE;
   const r = ratingsMap[e.id] || { avg: 0, count: 0 };
   if (!r.count) return `<div class="vote-none">Sin valoraciones aún. ¡Sé la primera!</div>`;
-  const stars = [1,2,3,4,5].map(i => `<span class="sm ${i <= Math.round(r.avg) ? 'on' : 'off'}">★</span>`).join('');
-  return `<div class="avg-big-m">${r.avg}</div><div><div class="avg-stars-m">${stars}</div><div class="avg-votes-m">${r.count} valoración${r.count !== 1 ? 'es' : ''}</div></div>`;
+  return `<div class="avg-big-m">${fmtAvg(r.avg)}</div><div><div class="avg-stars-m">${ratingStarsHTML(r.mean)}</div><div class="avg-votes-m">${r.count} ${r.count !== 1 ? 'valoraciones' : 'valoración'}</div></div>`;
 }
 function buildVoteSectionHTML(e) {
   if (!currentUser) return `<p class="login-prompt-m">Para votar, <a onclick="closeModal();openAuthModal()">inicia sesión</a>.</p>`;
   if (votesPending()) return LOADING_NOTE;
   const myScore = myRatings[e.id] || 0;
-  const stars = [1,2,3,4,5].map(n => `<button class="sstar${n <= (pendingStar || myScore) ? ' lit' : ''}" data-n="${n}" onclick="selectStar(${n})" aria-label="${n} de 5">★</button>`).join('');
+  const v = pendingStar || myScore, nueva = v > 0 && v !== myScore;
   return `
-    <p class="vote-prompt-m">${myScore ? 'Tu valoración (toca otra estrella para cambiarla)' : 'Toca una estrella para votar'}</p>
-    <div class="stars-row-m" id="starsRowM">${stars}</div>
+    <p class="vote-prompt-m">${myScore ? 'Tu valoración' : 'Pulsa sobre las estrellas: de cuarto en cuarto, de 0,25 a 5'}</p>
+    ${ratingInputHTML('starInput', v)}
     <div class="vote-btns-m">
+      <button class="btn-vote-submit" id="voteBtn" onclick="submitVote()"${nueva ? '' : ' disabled'}>${nueva ? `Guardar ${fmtRating(v)} ★` : myScore ? 'Guardado' : 'Guardar'}</button>
       ${myScore ? '<button class="btn-vote-del" id="voteDelBtn" onclick="deleteVote()">Quitar mi voto</button>' : ''}
     </div>
-    <div class="vote-feedback-m" id="voteFeedbackM"></div>`;
+    <div class="vote-feedback-m" id="voteFeedbackM" role="status"></div>`;
 }
 function attachStarEvents() {
-  document.querySelectorAll('#starsRowM .sstar').forEach(btn => {
-    btn.addEventListener('mouseenter', () => lightStars(+btn.dataset.n));
-    btn.addEventListener('mouseleave', () => lightStars(pendingStar || (activeModalItem && myRatings[activeModalItem.id]) || 0));
+  bindRatingInput(document.getElementById('starInput'), {
+    get: () => pendingStar || (activeModalItem && myRatings[activeModalItem.id]) || 0,
+    set: v => selectStar(v)
   });
 }
-function lightStars(n) {
-  document.querySelectorAll('#starsRowM .sstar').forEach(b => b.classList.toggle('lit', +b.dataset.n <= n));
-}
-function selectStar(n) {
-  if (activeModalItem && myRatings[activeModalItem.id] === n) return; // ya es su voto
-  pendingStar = n; lightStars(n);
-  submitVote();
+function selectStar(v) {
+  pendingStar = v;
+  const btn = document.getElementById('voteBtn'), igual = activeModalItem && myRatings[activeModalItem.id] === v;
+  if (btn) { btn.disabled = igual; btn.textContent = igual ? 'Guardado' : `Guardar ${fmtRating(v)} ★`; }
 }
 // Guarda (o cambia) la valoración de la usuaria y actualiza la media en pantalla. Devuelve { error }.
-async function saveRating(id, score) {
-  const existing = myRatings[id];
+async function saveRating(id, valor) {
+  const existing = myRatings[id], datos = { score: legacyScore(valor) };
+  if (VOTO_EXACTO) datos.score_exact = valor;
   const res = await (existing
-    ? sb.from('ratings').update({ score }).eq('user_id', currentUser.id).eq('manga_id', id)
-    : sb.from('ratings').insert({ user_id: currentUser.id, manga_id: id, score }));
+    ? sb.from('ratings').update(datos).eq('user_id', currentUser.id).eq('manga_id', id)
+    : sb.from('ratings').insert({ user_id: currentUser.id, manga_id: id, ...datos }));
   if (res.error) return res;
-  const r = ratingsMap[id] || { avg: 0, count: 0 };
-  const count = existing ? r.count : r.count + 1;
-  const avg = (r.avg * r.count - (existing || 0) + score) / count;
-  ratingsMap[id] = { avg: Math.round(avg * 10) / 10, count };
-  myRatings[id] = score;
+  _rmUpdate(id, existing || null, valor);
+  myRatings[id] = valor;
   refreshCardBadge(id);
   return res;
 }
 async function submitVote() {
-  if (!SB_READY || !currentUser || pendingStar === 0 || !activeModalItem) return;
+  if (!SB_READY || !currentUser || !isValidRating(pendingStar) || !activeModalItem) return;
   const item = activeModalItem, btns = document.querySelectorAll('#voteSection button'), fb = document.getElementById('voteFeedbackM');
   btns.forEach(b => { b.disabled = true; }); // sin dobles toques mientras se guarda
   if (fb) fb.textContent = 'Guardando…';
   const { error } = await saveRating(item.id, pendingStar);
   if (error) {
     btns.forEach(b => { b.disabled = false; });
-    if (activeModalItem === item) { pendingStar = 0; lightStars(myRatings[item.id] || 0); }
     if (fb) fb.textContent = 'No se ha podido guardar. Prueba otra vez.';
     return;
   }
-  if (fb) fb.textContent = 'Voto guardado';
-  if (activeModalItem === item) setTimeout(refreshVoteSection, 900);
+  if (activeModalItem !== item) return;
+  refreshVoteSection();
+  const ok = document.getElementById('voteFeedbackM'); if (ok) ok.textContent = 'Voto guardado';
 }
 async function deleteVote() {
   if (!SB_READY || !currentUser || !myRatings[activeModalItem.id]) return;
-  const delBtn = document.getElementById('voteDelBtn');
-  if (delBtn)    delBtn.disabled    = true;
-  const { error } = await withBusy([delBtn], () => sb.from('ratings').delete().eq('user_id', currentUser.id).eq('manga_id', activeModalItem.id));
+  const delBtn = document.getElementById('voteDelBtn'), id = activeModalItem.id;
+  if (delBtn) delBtn.disabled = true;
+  const { error } = await withBusy([delBtn], () => sb.from('ratings').delete().eq('user_id', currentUser.id).eq('manga_id', id));
   if (error) { if (delBtn) delBtn.disabled = false; return; }
-  const r        = ratingsMap[activeModalItem.id];
-  const oldScore = myRatings[activeModalItem.id];
-  if (r.count <= 1) delete ratingsMap[activeModalItem.id];
-  else ratingsMap[activeModalItem.id] = { avg: Math.round((r.avg * r.count - oldScore) / (r.count - 1) * 10) / 10, count: r.count - 1 };
-  delete myRatings[activeModalItem.id];
+  _rmUpdate(id, myRatings[id], null);
+  delete myRatings[id];
   pendingStar = 0;
-  refreshCardBadge(activeModalItem.id);
+  refreshCardBadge(id);
   setTimeout(refreshVoteSection, 300);
 }
 function refreshVoteSection() {
@@ -7059,7 +7162,7 @@ function refreshVoteSection() {
 function refreshCardBadge(id) {
   document.querySelectorAll(`.card[data-id="${id}"] .card-avg`).forEach(el => {
     const r = ratingsMap[id];
-    if (r) el.innerHTML = `<span class="cstar">★</span>${r.avg}`;
+    if (r) el.innerHTML = `<span class="cstar">★</span>${fmtAvg(r.avg)}`;
     else el.remove();
   });
 }
@@ -7210,7 +7313,6 @@ function renderReadDoneModal() {
   const autores = Array.isArray(e.autor) ? e.autor : (e.autor ? [e.autor] : []);
   const autorStr = autores.join(', ');
   const coverHtml = coverImgHTML('rd', e.imagen, '', { title: e.titulo });
-  const starBtns = [1,2,3,4,5].map(n => `<button class="sstar${n <= rdStar ? ' lit' : ''}" data-n="${n}" onclick="rdSelectStar(${n})">★</button>`).join('');
   const zeroBtn = `<button class="schile zero${rdSpicy === 0 ? ' lit' : ''}" data-s="0" title="${SPICY_LABELS[0]}" onclick="rdSelectSpicy(0)">Sin spicy</button>`;
   const chiles = [1,2,3,4,5].map(n => `<button class="schile${n <= rdSpicy && rdSpicy > 0 ? ' lit' : ''}" data-s="${n}" title="${SPICY_LABELS[n]}" onclick="rdSelectSpicy(${n})">${ic('flame')}</button>`).join('');
   body.innerHTML = `
@@ -7224,7 +7326,7 @@ function renderReadDoneModal() {
     </div>
     <div class="rd-block">
       <div class="rd-block-title">Tu valoración (opcional)</div>
-      <div class="stars-row-m" id="rdStarsRow">${starBtns}</div>
+      ${ratingInputHTML('rdStarInput', rdStar, { clearable: true })}
     </div>
     <div class="rd-block">
       <div class="rd-block-title">Nivel spicy (opcional)</div>
@@ -7234,10 +7336,7 @@ function renderReadDoneModal() {
       <button class="rd-btn-skip" onclick="closeReadDoneModal()">Ahora no</button>
       <button class="rd-btn-save" onclick="saveReadDoneModal()">GUARDAR</button>
     </div>`;
-}
-function rdSelectStar(n) {
-  rdStar = (rdStar === n) ? 0 : n; // clic en la misma estrella la desmarca
-  document.querySelectorAll('#rdStarsRow .sstar').forEach(b => b.classList.toggle('lit', +b.dataset.n <= rdStar));
+  bindRatingInput(document.getElementById('rdStarInput'), { get: () => rdStar, set: v => { rdStar = v; }, clear: () => { rdStar = 0; } });
 }
 function rdSelectSpicy(n) {
   rdSpicy = (rdSpicy === n) ? -1 : n; // clic en el mismo nivel lo desmarca
@@ -7254,21 +7353,7 @@ async function _saveReadDoneModal() {
   if (!SB_READY || !currentUser || !activeModalItem) { closeReadDoneModal(); return; }
   const id = activeModalItem.id;
   // Valoración por estrellas (solo si se ha elegido alguna)
-  if (rdStar > 0) {
-    const existing = myRatings[id];
-    const { error } = existing
-      ? await sb.from('ratings').update({ score: rdStar }).eq('user_id', currentUser.id).eq('manga_id', id)
-      : await sb.from('ratings').insert({ user_id: currentUser.id, manga_id: id, score: rdStar });
-    if (!error) {
-      const r = ratingsMap[id] || { avg: 0, count: 0 };
-      const oldScore = existing || 0;
-      const newCount = existing ? r.count : r.count + 1;
-      const newAvg   = existing ? (r.avg * r.count - oldScore + rdStar) / newCount : (r.avg * r.count + rdStar) / newCount;
-      ratingsMap[id] = { avg: Math.round(newAvg * 10) / 10, count: newCount };
-      myRatings[id]  = rdStar;
-      refreshCardBadge(id);
-    }
-  }
+  if (rdStar > 0) await saveRating(id, rdStar);
   // Nivel spicy (solo si se ha elegido alguno, incluido 🚫 = 0)
   if (rdSpicy >= 0) {
     const existing = mySpicyVotes.hasOwnProperty(id) ? mySpicyVotes[id] : undefined;
@@ -8458,27 +8543,23 @@ function homeRateRender(entries, dateOf) {
   const id = esc(String(x.e.id)), t = esc(x.e.titulo);
   box.innerHTML = `<a class="home-cover-btn" data-ficha href="${esc(fichaURL(x.e.id))}" data-home-open="${id}" aria-label="Abrir la ficha de ${t}">${homeCover(x.e)}</a>
     <div class="home-rate-body"><p class="home-rate-q">¿Qué te pareció <a class="home-reading-t" data-ficha href="${esc(fichaURL(x.e.id))}" data-home-open="${id}">${t}</a>?</p>
-      <div class="home-rate-row"><span class="home-rate-stars" role="group" aria-label="Tu valoración">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="sstar" data-home-rate="${n}" data-id="${id}" aria-label="${n} de 5">★</button>`).join('')}</span>
+      <div class="home-rate-row">${ratingInputHTML('homeRateInput', 0)}<button type="button" class="home-next-btn" id="homeRateBtn" data-id="${id}" disabled>Guardar</button>
       <button type="button" class="home-next-btn" data-home-rate-skip="${id}">Ahora no</button></div><p class="home-rate-msg" id="homeRateMsg"></p></div>`;
+  let v = 0; const b = document.getElementById('homeRateBtn');
+  bindRatingInput(document.getElementById('homeRateInput'), { get: () => v, set: n => { v = n; b.disabled = false; b.textContent = `Guardar ${fmtRating(n)} ★`; } });
+  b.addEventListener('click', () => homeRateSave(b, v));
 }
-async function homeRateSave(btn) {
-  const all = document.querySelectorAll('#homeRate button'), n = Number(btn.dataset.homeRate);
+async function homeRateSave(btn, n) {
+  const all = document.querySelectorAll('#homeRate button');
   all.forEach(b => { b.disabled = true; });
-  document.querySelectorAll('#homeRate .sstar').forEach(s => s.classList.toggle('lit', Number(s.dataset.homeRate) <= n));
   const { error } = await saveRating(btn.dataset.id, n);
   if (error) { all.forEach(b => { b.disabled = false; }); document.getElementById('homeRateMsg').textContent = 'No se ha podido guardar. Prueba otra vez.'; return; }
   document.getElementById('homeRateMsg').textContent = '¡Gracias! Ya cuenta para el Top 10.';
   setTimeout(renderHomeStats, 1200);
 }
 document.addEventListener('click', e => {
-  const r = e.target.closest('[data-home-rate]');
-  if (r) { homeRateSave(r); return; }
   const k = e.target.closest('[data-home-rate-skip]');
   if (k) { try { localStorage.setItem(homeRateKey(), JSON.stringify([...homeRateSkipped(), k.dataset.homeRateSkip])); } catch (err) {} k.closest('#homeRate').hidden = true; renderHomeStats(); }
-});
-document.addEventListener('mouseover', e => {
-  const r = e.target.closest('[data-home-rate]'), box = e.target.closest('#homeRate');
-  if (box && !(r || box.querySelector('.sstar')).disabled) box.querySelectorAll('.sstar').forEach(s => s.classList.toggle('lit', !!r && Number(s.dataset.homeRate) <= Number(r.dataset.homeRate)));
 });
 
 function homeRender() {
@@ -9087,7 +9168,7 @@ function renderInkGrid() {
         ${cardSubHTML(e, true)}
         ${shelfBadge}
       </div>
-      ${ratingsMap[e.id] ? `<div class="card-avg"><span class="cstar">★</span>${ratingsMap[e.id].avg}</div>` : ''}
+      ${ratingsMap[e.id] ? `<div class="card-avg"><span class="cstar">★</span>${fmtAvg(ratingsMap[e.id].avg)}</div>` : ''}
       ${spicyMap[e.id] && spicyMap[e.id].avg > 0 ? `<div class="card-spicy">${ic('flame')} ${spicyMap[e.id].avg}/5</div>` : ''}`;
     d.addEventListener('click', () => openModal(e));
     grid.appendChild(d);
@@ -9617,7 +9698,7 @@ function buildCard(e, bgColor, opts) {
       ${cardSubHTML(e, opts && opts.showType)}
       ${shelfBadge}
     </div>
-    ${ratingsMap[e.id] ? `<div class="card-avg"><span class="cstar">★</span>${ratingsMap[e.id].avg}</div>` : ''}
+    ${ratingsMap[e.id] ? `<div class="card-avg"><span class="cstar">★</span>${fmtAvg(ratingsMap[e.id].avg)}</div>` : ''}
     ${spicyMap[e.id] && spicyMap[e.id].avg > 0 ? `<div class="card-spicy">${ic('flame')} ${spicyMap[e.id].avg}/5</div>` : ''}`;
 
   d.addEventListener('click', () => openModal(e));
@@ -10410,7 +10491,7 @@ function renderTop10() {
           <span class="tt-title">${esc(e.titulo)}</span>
           <span class="tt-author">${autora ? esc(autora) + ' · ' : ''}${esc(e.seccion)}${e.adult ? ' ' + adultChipHTML() : ''}</span>
         </span>
-        <span class="tt-score"><span class="tt-avg">★ ${r.avg.toFixed(1)}</span><span class="tt-votes">${r.count} voto${r.count === 1 ? '' : 's'}</span></span>
+        <span class="tt-score"><span class="tt-avg">★ ${fmtAvg(r.avg)}</span><span class="tt-votes">${r.count} voto${r.count === 1 ? '' : 's'}</span></span>
       </a>`;
   }).join('');
   list.querySelectorAll('.tt-item').forEach(b => {
@@ -11523,6 +11604,6 @@ document.addEventListener('keydown', function(e) {
   });
 })();
 </script>
-<script src="../comun.js?v=10"></script>
+<script src="../comun.js?v=11"></script>
 </body>
 </html>

@@ -2264,6 +2264,7 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
             <div class="row-inp row-end"><button type="button" class="tb-btn" onclick="pegarFicha()">Rellenar la ficha</button></div>
             <div class="fhint" id="pasteStatus" role="status"></div>
             <p class="glp-ayuda">¿Está en MangaDex o en Comix? Abre allí la historia, pulsa <b>Ctrl + A</b> y <b>Ctrl + C</b>, vuelve aquí y pulsa <b>Ctrl + V</b> en el cuadro. Se rellena sola. En Comix, pulsa antes <b>more</b> junto a «Tags» si sale, para que no falten etiquetas.</p>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:10px"><a id="tsMarca" class="tb-btn" draggable="true" style="flex:none;border-style:dashed;cursor:grab;text-decoration:none">Copiar ficha</a><p class="glp-ayuda" style="margin:0;padding:0;border:0">Para no usar Ctrl + A y Ctrl + C: arrastra este botón a tu barra de marcadores (se muestra con <b>Ctrl + Mayús + B</b>). Púlsalo en la página de MangaDex o de Comix y aquí solo tendrás que pegar. En Comix abre él solo las etiquetas. <b>Es el mismo que el del admin de libros:</b> si ya lo tienes, no hace falta otro.</p></div>
           </div>
         </div>
         <div class="acc-group" id="secBasicos">
@@ -4073,6 +4074,27 @@ function leePagina(html){
   }
   return l.join('\n');
 }
+/* Botón para la barra de marcadores: el mismo que el del admin de libros. No lleva comentarios porque su código viaja dentro del propio marcador */
+function marcadorLibros(){
+  var d=document,v=d.getElementById('tsCopia');if(v)v.remove();
+  var c=d.createElement('div');c.id='tsCopia';c.style.cssText='position:fixed;z-index:2147483647;top:20px;right:20px;max-width:320px;padding:16px 18px;border-radius:12px;background:#1b1622;color:#f3ecf5;font:15px/1.5 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)';
+  var di=function(t){c.textContent=t;d.body.appendChild(c);},quita=function(){setTimeout(function(){c.remove();},6000);};
+  var copia=function(){
+    c.remove();var s=getSelection(),ok=false;s.removeAllRanges();s.selectAllChildren(d.body);
+    try{ok=d.execCommand('copy');}catch(e){}
+    s.removeAllRanges();return ok;
+  };
+  var bien=function(){di('Página copiada. Ve al admin y pulsa Ctrl + V en el cuadro de pegar.');quita();};
+  [].forEach.call(d.querySelectorAll('.mpage__tags-more,.BookDetails button[aria-expanded="false"],button[aria-label*="Book details"]'),function(b){if(b.getAttribute('aria-expanded')!=='true')b.click();});
+  di('Copiando…');
+  setTimeout(function(){
+    if(copia()){bien();return;}
+    di('Falta un paso: ');var b=d.createElement('button');b.textContent='Copiar esta página';b.style.cssText='display:block;margin-top:10px;padding:9px 14px;border:0;border-radius:8px;background:#c06fc4;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer';
+    b.onclick=function(){if(copia())bien();else di('El navegador no deja copiar aquí. Hazlo a mano: Ctrl + A y Ctrl + C.');};c.appendChild(b);
+  },900);
+}
+{const m=document.getElementById('tsMarca');m.href='javascript:'+encodeURIComponent('('+marcadorLibros+')()');
+  m.addEventListener('click',e=>{e.preventDefault();alMsg('pasteStatus','Aquí no se pulsa: arrástralo a la barra de marcadores.',true);});}
 document.getElementById('pasteInput').addEventListener('paste',ev=>{
   const html=ev.clipboardData.getData('text/html'),inp=ev.target,t=html?leePagina(html):'';
   if(t){ev.preventDefault();inp.value=t;pegarFicha();return;}
