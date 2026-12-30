@@ -286,7 +286,7 @@ async function leeAnio(tipos){ // lecturas terminadas y tus notas, de las dos cu
     try{
       const [le,ra,sp]=t==='libro'
         ?await Promise.all([filas(x.sb,'reading_log','id,book_id,read_at,read_precision',u,'id'),opc(filas(x.sb,'ratings','book_id,score,score_exact',u,'book_id')),opc(filas(x.sb,'spicy_votes','book_id,level',u,'book_id'))])
-        :await Promise.all([filas(x.sb,'reading_status','book_id,status,end_date',u,'book_id'),opc(filas(x.sb,'ratings','manga_id,score',u,'manga_id')),opc(filas(x.sb,'spicy_votes','manga_id,score',u,'manga_id'))]);
+        :await Promise.all([filas(x.sb,'reading_status','book_id,status,end_date',u,'book_id'),opc(filas(x.sb,'ratings','manga_id,score,score_exact',u,'manga_id').catch(()=>filas(x.sb,'ratings','manga_id,score',u,'manga_id'))),opc(filas(x.sb,'spicy_votes','manga_id,score',u,'manga_id'))]);
       le.forEach(e=>{
         const f=/^(\d{4})-(\d\d)-(\d\d)/.exec((t==='libro'?e.read_at:e.status==='read'&&e.end_date)||''); if(!f) return;
         const p=t==='libro'?e.read_precision:'', m=p==='year'?0:+f[2], d=p==='year'||p==='month'?0:+f[3], b=+f[1]*10000;
