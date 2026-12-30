@@ -2504,7 +2504,7 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../comun.css?v=10">
+<link rel="stylesheet" href="../comun.css?v=11">
 </head>
 <body>
 <div id="tsCarga" role="status"><div><span></span><p>Abriendo…</p></div></div>
@@ -2986,7 +2986,7 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
     <div class="filter-top">
       <select class="sort-select" id="sortSel" onchange="applyFilters()">
         <option value="nuevo">Recién añadidos</option>
-        <option value="top">🏆 Mejor valorados</option>
+        <option value="top">🏆 Mejor valorados (Top 10)</option>
         <option value="votes">Más votados</option>
         <option value="az">A → Z</option>
         <option value="za">Z → A</option>
@@ -6837,12 +6837,8 @@ function applyFilters(resetPage=true){
   const sort=document.getElementById('sortSel').value;
   if(sort==='nuevo') books=sortByAddedDesc(books); // posición en books_data.json (último del archivo = más reciente)
   else if(sort==='top'){
-    books.sort((a,b)=>{
-      const ra=ratingsMap[a.id], rb=ratingsMap[b.id];
-      const avgA=ra?.mean||0, avgB=rb?.mean||0; // F6: media exacta (sin redondeo previo)
-      if(avgB!==avgA) return avgB-avgA;
-      return (rb?.count||0)-(ra?.count||0);
-    });
+    const nota=notaPonderada(booksOfSection(activeSection)); // la misma cuenta que el Top 10 Thais
+    books.sort((a,b)=>nota(b)-nota(a)||(ratingsMap[b.id]?.count||0)-(ratingsMap[a.id]?.count||0)||(ratingsMap[a.id]?.count&&ratingsMap[b.id]?.count?a.title.localeCompare(b.title,'es'):0));
   }
   else if(sort==='votes') books.sort((a,b)=>(ratingsMap[b.id]?.count||0)-(ratingsMap[a.id]?.count||0));
   else if(sort==='az') books.sort((a,b)=>a.title.localeCompare(b.title,'es'));
@@ -6859,11 +6855,17 @@ function applyFilters(resetPage=true){
   document.getElementById('resultsCount').innerHTML=total===secAll?`${total}<span class="rc-de">&nbsp;de ${secAll}</span>&nbsp;libros`:`${total} de ${secAll} libros`;
   ddSheetCount(total); // botón «Ver N libros» de las hojas de filtros en el móvil
   const start=(currentPage-1)*PAGE_SIZE;
-  renderGrid(books.slice(start,start+PAGE_SIZE), total, totalPages);
+  renderGrid(books.slice(start,start+PAGE_SIZE), total, totalPages, sort==='top'&&books.some(b=>ratingsMap[b.id]?.count>0)?{start,votados:books.filter(b=>ratingsMap[b.id]?.count>0).length,filtrado:total!==secAll}:null);
   pushState();
 }
 
-function renderGrid(books, total, totalPages){
+/* Nota ponderada: (v·R + m·C) / (v + m), v = votos, R = media, C = media de todos los votados del grupo, m = votos mínimos (al menos 3) */
+function notaPonderada(grupo){
+  const v=grupo.filter(b=>ratingsMap[b.id]?.count>0); if(!v.length) return ()=>0;
+  const C=v.reduce((s,b)=>s+ratingsMap[b.id].mean,0)/v.length, n=v.map(b=>ratingsMap[b.id].count).sort((a,b)=>a-b), m=Math.max(3,n[Math.floor(n.length*0.25)]||3);
+  return b=>{ const r=ratingsMap[b.id]; return r?.count>0?(r.count*r.mean+m*C)/(r.count+m):0; };
+}
+function renderGrid(books, total, totalPages, top){
   const c=document.getElementById('booksContainer');
   // Update section tab counts (always from full filtered books before section split)
   const _all=[...allBooks];
@@ -6889,7 +6891,7 @@ function renderGrid(books, total, totalPages){
   const guestNote=currentUser?'':`<div class="guest-note"><span>${ICO.candado} Inicia sesión para valorar, ver el nivel spicy y guardar libros en tu estantería.</span><button type="button" class="guest-note-btn" onclick="openAuthModal()">Entrar o registrarme</button></div>`;
   // En móvil el aviso va entre los libros (tras los cuatro primeros), no encima: el CSS muestra solo una de las dos copias
   const guestNoteIn=guestNote.replace('class="guest-note"','class="guest-note guest-note-in"').replace('el nivel spicy y','el nivel spicy, usar más filtros y'), guestPos=Math.min(3,books.length-1);
-  let html=guestNote+`<div class="books-grid">${books.map((b,i)=>{
+  const fichas=books.map((b,i)=>{
     const r=ratingsMap[b.id]||{avg:0,count:0};
     const authorStr=(b.authors||[]).join(', ')||'—';
     const coverEl=b.cover?`<img class="book-cover" src="${b.cover}" alt="${escHtml(b.title)}" data-cover-state="loading" loading="lazy" decoding="async" onload="this.dataset.coverState='loaded';this.parentElement.classList.remove('cover-pending')" onerror="this.parentElement.classList.remove('cover-pending');this.parentElement.classList.add('cover-error');this.outerHTML='<div class=book-cover-ph>✦</div>'">`:`<div class="book-cover-ph book-cover-ph--missing" role="img" aria-label="Portada no disponible"><span aria-hidden="true">✦</span><small>Portada no disponible</small></div>`;
@@ -6906,8 +6908,16 @@ function renderGrid(books, total, totalPages){
         <a class="book-title ts-book-link" href="#libro/${encodeURIComponent(b.id)}" onclick="openBookPage('${b.id}');return false;">${escHtml(b.title)}</a>
         <div class="book-author">${escHtml(authorStr)}</div>
       </div>
-    </div>${i===guestPos?guestNoteIn:''}`;
-  }).join('')}</div>`;
+    </div>${i===guestPos&&!top?guestNoteIn:''}`;
+  });
+  let html=guestNote;
+  if(!top) html+=`<div class="books-grid">${fichas.join('')}</div>`;
+  else{
+    const cab=(t,p)=>`<div class="top-h"><h3>${t}</h3>${p?`<p>${p}</p>`:''}</div>`, k=Math.max(0,Math.min(10,top.votados)-top.start); // cuántos de esta página van numerados
+    if(k) html+=cab(top.votados>=10?'Top 10'+(top.filtrado?' con tus filtros':''):'Mejor valorados'+(top.filtrado?' con tus filtros':''),'Cuentan la nota y los votos: con más votos, la nota pesa más.')+`<div class="top-g">${fichas.slice(0,k).map((h,i)=>{ const r=ratingsMap[books[i].id]; return `<div class="top-it${i<3?' t3':''}"><div class="top-n"><b>${i+1}</b><span><strong>★ ${fmtAvg(r.avg)}</strong> · ${r.count} voto${r.count===1?'':'s'}</span></div>${h}</div>`; }).join('')}</div>`;
+    if(fichas.length>k) html+=`<div class="books-grid">${fichas.slice(k).map((h,j)=>{ const p=top.start+k+j; return (p===10&&p<top.votados?cab('Siguen en la lista'):p===top.votados?cab('Todavía sin votos'):'')+h; }).join('')}</div>`;
+    html+=guestNoteIn;
+  }
 
   if(totalPages>1){
     const p=currentPage;
@@ -10813,7 +10823,7 @@ function renderTop10(){
     return (v/(v+m))*R + (m/(v+m))*C;
   }
   const ranked=thaisRated
-    .sort((a,b)=>weightedScore(b)-weightedScore(a))
+    .sort((a,b)=>weightedScore(b)-weightedScore(a)||ratingsMap[b.id].count-ratingsMap[a.id].count||a.title.localeCompare(b.title,'es'))
     .slice(0,10);
 
   function coverEl(b,cls){
