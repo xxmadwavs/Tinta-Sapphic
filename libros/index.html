@@ -29,7 +29,7 @@ window._libros=fetch('books_data.json',{cache:'no-cache'}); window._libros.catch
 addEventListener('error',function(e){ var l=e.target, h=document.documentElement; if(!l||l.tagName!=='LINK'||l.rel!=='stylesheet'||l.href.indexOf(location.origin)) return;
   var v=+(l.dataset.v||0)+1, n=l.cloneNode(); if(v>3){ h.style.visibility=''; return; } h.style.visibility='hidden'; n.dataset.v=v; n.href=l.href.split('&r=')[0]+'&r='+Date.now(); n.onload=function(){ h.style.visibility=''; }; setTimeout(function(){ l.replaceWith(n); },400*v); },true);</script>
 <link rel="preload" as="style" href="../estilos.css?v=10">
-<link rel="preload" as="script" href="../comun.js?v=10">
+<link rel="preload" as="script" href="../comun.js?v=11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Instrument+Sans:wght@300;400;500;600&family=Cinzel:wght@400;500;600;700&family=Pirata+One&display=swap" rel="stylesheet">
@@ -20224,6 +20224,6 @@ body #booksContainer .book-cover-wrap,.rec-item-cover,.similar-item-cover{box-sh
   #booksContainer .guest-note-in{display:flex;grid-column:1/-1;margin:.2rem 0 .4rem;padding:.9rem 0;border:0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);border-radius:0;background:none}
 }
 </style>
-<script src="../comun.js?v=10"></script>
+<script src="../comun.js?v=11"></script>
 </body>
 </html>
