@@ -112,3 +112,20 @@
 /* «Abriendo…» solo aparece si la espera pasa de medio segundo: si es corta, no hay parpadeo */
 #tsCarga>div{animation:tsSale .25s .5s both}
 @keyframes tsSale{from{opacity:0}to{opacity:1}}
+
+/* «Mejor valorados»: los 10 primeros van numerados; debajo, el resto y lo que aún no tiene votos */
+.top-h{grid-column:1/-1;margin:.4rem 0 .1rem;color:var(--t)}
+.top-h h3{margin:0;font:700 clamp(1.6rem,3vw,2.1rem)/1.1 'Cormorant Garamond',Georgia,serif}
+.noche .top-h h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.top-h p{margin:.25rem 0 0;font-size:.85rem;color:var(--m)}
+.top-g+*>.top-h:first-child,.top-g+.top-h{margin-top:2rem}
+.top-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4rem 1rem;margin:1rem 0 0}
+.top-g .top-h{margin-bottom:-.5rem}
+.top-it{display:flex;flex-direction:column;min-width:0}.top-it>:last-child{flex:1}
+.top-n{min-height:3.1rem;display:flex;align-items:flex-end;justify-content:space-between;gap:.5rem;padding:0 .15rem .4rem;color:var(--m);font-size:.8rem;white-space:nowrap}
+.top-n b{font:700 2.3rem/.9 'Cormorant Garamond',Georgia,serif;color:var(--t)}.noche .top-n b{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.top-n strong{color:var(--t);font-weight:600}
+.top-it.t3 .top-n b{font-size:3.1rem;color:var(--a)}
+.top-it :is(.avg-badge,.card-avg){display:none}
+@media (max-width:900px){.top-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.top-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem .75rem}.top-n{min-height:2.6rem}.top-n b{font-size:1.9rem}.top-it.t3 .top-n b{font-size:2.5rem}}
