@@ -5431,7 +5431,7 @@ a:is(.home-journey-book,.home-cover-btn,.home-new-item,.tt-item){color:inherit;t
 .home-rate-msg{font-size:.78rem;color:var(--gl-text-muted)}.home-rate-msg:empty{display:none}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../comun.css?v=10">
+<link rel="stylesheet" href="../comun.css?v=11">
 </head>
 <body>
 <div id="tsCarga" role="status"><div><span></span><p>Abriendo…</p></div></div>
@@ -6067,7 +6067,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
   </div><!-- /legacy-fdrops -->
 
     <span class="filter-count" id="filterCount"></span>
-    <label class="sort-lbl">Ordenar <select class="shelf-select js-sort" aria-label="Ordenar las historias"><option value="recent">Recientes</option><option value="rating">Más valoradas</option><option value="spicy">Más spicy</option><option value="az">A–Z</option></select></label>
+    <label class="sort-lbl">Ordenar <select class="shelf-select js-sort" aria-label="Ordenar las historias"><option value="recent">Recientes</option><option value="rating">Más valoradas (Top 10)</option><option value="spicy">Más spicy</option><option value="az">A–Z</option></select></label>
   </div>
   <!-- FASE 6.3: filtros activos (escritorio); misma función que el móvil y la hoja -->
   <div class="active-filters" id="activeFilters" role="group" aria-label="Filtros activos"></div>
@@ -6079,7 +6079,7 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
     <span class="mfb-icon"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg></span> Filtros
     <span class="mob-active-dot" id="mobActiveDot"></span>
   </button>
-  <label class="sort-lbl">Ordenar <select class="shelf-select js-sort" aria-label="Ordenar las historias"><option value="recent">Recientes</option><option value="rating">Más valoradas</option><option value="spicy">Más spicy</option><option value="az">A–Z</option></select></label>
+  <label class="sort-lbl">Ordenar <select class="shelf-select js-sort" aria-label="Ordenar las historias"><option value="recent">Recientes</option><option value="rating">Más valoradas (Top 10)</option><option value="spicy">Más spicy</option><option value="az">A–Z</option></select></label>
   <div id="mobActiveChips" role="group" aria-label="Filtros activos" style="display:contents"></div>
 </div>
 
@@ -9309,7 +9309,7 @@ function sortItems(items) {
     return items.slice().sort((a, b) => {
       const ra = ratingsMap[a.id], rb = ratingsMap[b.id];
       if (!ra && !rb) return 0; if (!ra) return 1; if (!rb) return -1;
-      return score(b) - score(a) || rb.count - ra.count;
+      return score(b) - score(a) || rb.count - ra.count || a.titulo.localeCompare(b.titulo, 'es');
     });
   } else if (activeSort === 'spicy') {
     return items.slice().sort((a, b) => {
@@ -9575,9 +9575,30 @@ function renderSecPage(s, matched) {
   const pageItems = matched.slice(start, start + perPage);
   const palList = GEN_PALETTES[s] || ['var(--bg)'];
 
+  // «Más valoradas»: los 10 primeros, numerados; después el resto y lo que aún no tiene votos
+  const votados = activeSort === 'rating' ? matched.filter(e => ratingsMap[e.id] && ratingsMap[e.id].count > 0).length : 0;
+  const numerados = Math.max(0, Math.min(10, votados) - start);
+  const cabTop = (t, p) => `<div class="top-h"><h3>${t}</h3>${p ? `<p>${p}</p>` : ''}</div>`;
+  grid.parentElement.querySelectorAll(':scope > .top-g, :scope > .top-h').forEach(n => n.remove());
+  let topG = null;
+  if (numerados) {
+    const filtrado = total < (s === '__all__' ? allData : allData.filter(e => e.seccion === s)).length;
+    grid.insertAdjacentHTML('beforebegin', cabTop((votados >= 10 ? 'Top 10' : 'Mejor valoradas') + (filtrado ? ' con tus filtros' : ''), 'Cuentan la nota y los votos: con más votos, la nota pesa más.') + '<div class="top-g"></div>');
+    topG = grid.previousElementSibling;
+  }
   grid.innerHTML = '';
   pageItems.forEach((e, idx) => {
-    grid.appendChild(buildCard(e, palList[(start + idx) % palList.length], { showType: s === '__all__' }));
+    const card = buildCard(e, palList[(start + idx) % palList.length], { showType: s === '__all__' });
+    if (idx < numerados) {
+      const r = ratingsMap[e.id], it = document.createElement('div');
+      it.className = 'top-it' + (idx < 3 ? ' t3' : '');
+      it.innerHTML = `<div class="top-n"><b>${idx + 1}</b><span><strong>★ ${fmtAvg(r.avg)}</strong> · ${r.count} voto${r.count === 1 ? '' : 's'}</span></div>`;
+      it.append(card); topG.append(it); return;
+    }
+    const p = start + idx;
+    if (votados && p === votados) grid.insertAdjacentHTML('beforeend', cabTop('Todavía sin votos'));
+    else if (p === 10 && p < votados) grid.insertAdjacentHTML('beforeend', cabTop('Siguen en la lista'));
+    grid.appendChild(card);
   });
 
   // pagination info
