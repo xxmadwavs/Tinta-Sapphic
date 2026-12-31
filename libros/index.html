@@ -38,7 +38,7 @@ window._libros=fetch('books_data.json',{cache:'no-cache'}); window._libros.catch
 addEventListener('error',function(e){ var l=e.target, h=document.documentElement; if(!l||l.tagName!=='LINK'||l.rel!=='stylesheet'||l.href.indexOf(location.origin)) return;
   var v=+(l.dataset.v||0)+1, n=l.cloneNode(); if(v>3){ h.style.visibility=''; return; } h.style.visibility='hidden'; n.dataset.v=v; n.href=l.href.split('&r=')[0]+'&r='+Date.now(); n.onload=function(){ h.style.visibility=''; }; setTimeout(function(){ l.replaceWith(n); },400*v); },true);</script>
 <link rel="preload" as="style" href="../estilos.css?v=10">
-<link rel="preload" as="script" href="../comun.js?v=14">
+<link rel="preload" as="script" href="../comun.js?v=15">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Instrument+Sans:wght@300;400;500;600&family=Cinzel:wght@400;500;600;700&family=Pirata+One&display=swap" rel="stylesheet">
@@ -10583,9 +10583,18 @@ function ptDias(p){
   const d=(p.dias||[]).map(x=>{ x=x.toLowerCase(); return x.endsWith('s')?x:x+'s'; });
   return d.length>1?d.slice(0,-1).join(', ')+' y '+d[d.length-1]:(d[0]||'');
 }
-function ptGrupos(){
+// Historias gráficas con anime, serie o película: se leen de mangas/manga_data.json la primera vez que se abre la página
+let ptComics=[], ptPide=null, ptTipo=/[?&]de=historias/.test(location.search)?'comic':'todo';
+function ptCargaComics(){
+  return ptPide||(ptPide=fetch('../mangas/manga_data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(d=>{
+    ptComics=d.filter(e=>/^Tiene (anime|serie|película)$/.test(e.adaptacion||'')).map(e=>({id:e.id,title:e.titulo,authors:[].concat(e.autor||[]),cover:e.imagen||'',adaptacion:e.adaptacion,pantalla:e.pantalla||{},comic:true}));
+    if(activeTab==='pantalla') renderPantalla();
+  }).catch(e=>{ ptPide=null; console.warn('[pantalla]',e); }));
+}
+function ptGrupos(conComics){
   const g={emision:[],proximo:[],emitida:[],'':[]};
-  allBooks.forEach(b=>{ if(b.adaptacion==='Tiene serie'||ptEsPeli(b)) g[ptEstado(b)].push(b); });
+  const lista=!conComics?allBooks:ptTipo==='comic'?ptComics:ptTipo==='libro'?allBooks:allBooks.concat(ptComics);
+  lista.forEach(b=>{ if(b.adaptacion==='Tiene serie'||b.adaptacion==='Tiene anime'||ptEsPeli(b)) g[ptEstado(b)].push(b); });
   const ini=b=>ptUltimoDia((b.pantalla||{}).estreno), fin=b=>ptUltimoDia(b.pantalla.final)||ini(b);
   g.emision.sort((a,b)=>ini(b).localeCompare(ini(a)));
   g.proximo.sort((a,b)=>(ini(a)||'9999').localeCompare(ini(b)||'9999')); // «por confirmar», al final
@@ -10601,15 +10610,15 @@ function ptDato(b){ // el único dato bajo el título: día de emisión, fecha d
   const p=b.pantalla||{}, est=ptEstado(b), dias=ptDias(p);
   if(est==='emision') return dias?dias.charAt(0).toUpperCase()+dias.slice(1):'Desde '+(p.estreno.length===10?'el ':'')+ptFecha(p.estreno);
   if(est==='proximo'&&p.estreno) return ptFecha(p.estreno);
-  return p.titulo?(ptEsPeli(b)?'Película: ':'Serie: ')+escHtml(p.titulo):escHtml((b.authors||[]).join(', '));
+  return p.titulo?(ptEsPeli(b)?'Película: ':b.adaptacion==='Tiene anime'?'Anime: ':'Serie: ')+escHtml(p.titulo):b.comic?b.adaptacion.slice(6).replace(/^./,x=>x.toUpperCase()):escHtml((b.authors||[]).join(', '));
 }
 // Sin portada (o si no carga): el título sobre fondo liso
 const _ptTitulo=t=>'<span class="pt-ph" aria-hidden="true">'+escHtml(t)+'</span>';
 function ptPortada(b,titulo){
-  return '<span class="rec-item-cover">'+(b.cover?'<img src="'+escHtml(b.cover)+'" alt="" data-titulo="'+escHtml(titulo)+'" loading="lazy" decoding="async" onerror="this.outerHTML=_ptTitulo(this.dataset.titulo)">':_ptTitulo(titulo))+'</span>';
+  return '<span class="rec-item-cover">'+(b.cover?'<img src="'+escHtml(b.cover)+'" alt="" data-titulo="'+escHtml(titulo)+'" loading="lazy" decoding="async"'+(b.comic?' referrerpolicy="no-referrer"':'')+' onerror="'+(b.comic?"if(!this.dataset.p){this.dataset.p=1;this.src='https://wsrv.nl/?w=400&output=webp&url='+encodeURIComponent(this.src);return}":'')+'this.outerHTML=_ptTitulo(this.dataset.titulo)">':_ptTitulo(titulo))+'</span>';
 }
 function ptItemsHTML(items){
-  return items.map(b=>'<a class="rec-item" href="#libro/'+encodeURIComponent(b.id)+'" onclick="event.preventDefault();openBookPage(\''+String(b.id).replace(/'/g,"\\'")+'\')">'
+  return items.map(b=>(b.comic?'<a class="rec-item" href="../mangas/?manga='+encodeURIComponent(b.id)+'">':'<a class="rec-item" href="#libro/'+encodeURIComponent(b.id)+'" onclick="event.preventDefault();openBookPage(\''+String(b.id).replace(/'/g,"\\'")+'\')">')
     +ptPortada(b,b.title)
     +'<span class="rec-item-title" title="'+escHtml(b.title)+'">'+escHtml(b.title)+'</span><span class="rec-item-meta">'+ptDato(b)+'</span></a>').join('');
 }
@@ -10638,17 +10647,18 @@ function ptAbrirSaga(btn){
 }
 let ptVista='', ptAnio='';
 function ptElegir(tipo,valor){ // pestañas y años: repinta y devuelve el foco al botón pulsado
-  if(tipo==='anio') ptAnio=valor; else ptVista=valor;
+  if(tipo==='anio') ptAnio=valor; else if(tipo==='tipo') ptTipo=valor; else ptVista=valor;
   renderPantalla();
   document.querySelector('#pantallaContainer [data-pt="'+tipo+'-'+valor+'"]')?.focus({preventScroll:true});
 }
 function renderPantalla(){
-  const g=ptGrupos(), grid=ptGridHTML;
+  ptCargaComics();
+  const g=ptGrupos(true), grid=ptGridHTML;
   const tab=(tipo,valor,txt,on)=>'<button type="button" class="pt-tab" data-pt="'+tipo+'-'+valor+'" aria-pressed="'+on+'" onclick="ptElegir(\''+tipo+'\',\''+valor+'\')">'+txt+'</button>';
   g.otras=g[''];
   const vistas=[['emision','En emisión'],['proximo','Próximos'],['emitida','Ya emitidos'],['otras','Otras']].filter(v=>g[v[0]].length);
-  const hero=recHeroHTML('pantalla','Del libro a la','pantalla','Los libros que tienen serie o película, y cuándo se emite.'), c=document.getElementById('pantallaContainer');
-  if(!vistas.length){ c.innerHTML=hero+'<div class="safi-empty">Aún no hay libros con serie o película.</div>'; return; }
+  const hero=recHeroHTML('pantalla','Del libro a la','pantalla','Los libros y las historias gráficas que tienen serie, película o anime, y cuándo se emiten.')+(ptComics.length||ptTipo!=='todo'?'<div class="pt-tabs" role="group" aria-label="Qué ver">'+[['todo','Todo'],['libro','Libros'],['comic','Historias gráficas']].map(v=>tab('tipo',v[0],v[1],v[0]===ptTipo)).join('')+'</div>':''), c=document.getElementById('pantallaContainer');
+  if(!vistas.length){ c.innerHTML=hero+'<div class="safi-empty">'+(ptTipo==='comic'&&!ptComics.length?'Cargando…':'Aún no hay nada con serie o película.')+'</div>'; return; }
   if(!vistas.some(v=>v[0]===ptVista)) ptVista=vistas[0][0];
   const items=g[ptVista];
   let html;
@@ -20327,6 +20337,6 @@ body #booksContainer .book-cover-wrap,.rec-item-cover,.similar-item-cover{box-sh
   #booksContainer .guest-note-in{display:flex;grid-column:1/-1;margin:.2rem 0 .4rem;padding:.9rem 0;border:0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);border-radius:0;background:none}
 }
 </style>
-<script src="../comun.js?v=14"></script>
+<script src="../comun.js?v=15"></script>
 </body>
 </html>
