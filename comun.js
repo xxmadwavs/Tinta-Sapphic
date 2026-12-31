@@ -59,6 +59,15 @@ R.addEventListener('error',e=>{
   if('wi' in im.dataset){ im.remove(); return; }
   const s=document.createElement('span'); s.className='sin'; s.setAttribute('aria-hidden','true'); s.textContent=im.dataset.t; im.replaceWith(s);
 },true);
+const PO=window.tsPortadas||(window.tsPortadas=(function(u){ // portadas que van aparte: en books_data.json pone «portada:ID» y la imagen está en portadas.json
+  var H='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%202%203%22%3E%3Cdesc%3E', F='%3C/desc%3E%3C/svg%3E', v=null, p=null, esp=[], av=[];
+  function trae(){ return p||(p=fetch(u,{cache:'no-cache'}).then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; }).then(function(d){
+    v=d; esp.forEach(function(x){ x[0].cover=v[x[1]]||''; }); esp=[]; av.forEach(function(f){ f(); }); })); }
+  return { prepara:function(l){ l.forEach(function(b){ if(!/^portada:/.test(b.cover||'')) return; var id=b.cover.slice(8); if(v) b.cover=v[id]||''; else { b.cover=H+encodeURIComponent(id)+F; esp.push([b,id]); } }); return l; },
+    mira:function(r){ r.addEventListener('load',function(e){ var i=e.target, s=i.tagName==='IMG'&&i.getAttribute('src'); if(!s||s.indexOf(H)) return;
+      trae().then(function(){ if(i.getAttribute('src')===s) i.src=v[decodeURIComponent(s.slice(H.length,-F.length))]||'data:,'; }); },true); },
+    alLlegar:function(f){ av.push(f); } };
+})(LIB+'portadas.json')); PO.mira(R);
 const tarjeta=(i,d)=>`<a class="it" href="${esc(i.u)}">${cov(i)}<span><strong>${esc(i.t)}</strong><small>${esc(d||i.k)}</small></span></a>`;
 
 /* ── Menús ── */
@@ -180,7 +189,7 @@ async function envia(ev){
 }
 const lecturas=x=>SITIO?0:cargaLecturas(x,x===cu.libro?'libro':'comic').then(()=>{ pintaRecorrido(); pintaWrapped(); pintaCal(); });
 async function salir(){
-  await Promise.all([cu.libro,cu.comic].filter(x=>x.user).map(async x=>{ try{ await x.sb.auth.signOut({scope:'local'}); }catch(e){ console.warn('['+x.nombre+'] salir',e); } x.user=null; x.lec=null; }));
+  await Promise.all([cu.libro,cu.comic].filter(x=>x.user).map(async x=>{ try{ localStorage.removeItem('ts_rec'); }catch(e){} try{ await x.sb.auth.signOut({scope:'local'}); }catch(e){ console.warn('['+x.nombre+'] salir',e); } x.user=null; x.lec=null; }));
   if(SITIO){ location.reload(); return; }
   pintaCuenta(); pinta();
 }
@@ -241,13 +250,27 @@ function progreso(i,r){
   const pc=p.progress_pct!=null?Number(p.progress_pct):p.last_page&&tot>=p.last_page?p.last_page/tot*100:null;
   return `<p>${pc!=null?`<strong>${num(pc)} %</strong> &nbsp;`:''}${p.last_page!=null?'p. '+p.last_page+(tot?' de '+tot:'')+' &nbsp;':''}${fecha(p.read_date)}</p><div class="bar"><i style="width:${Math.max(0,Math.min(100,pc||0))}%"></i></div>`;
 }
+/* Copia de «Tu recorrido» en este navegador, por cuenta y filtro: se enseña mientras llegan los datos. Solo vale si la sesión de esa cuenta sigue abierta */
+let recH='';
+const ponRec=h=>{ if(h!==recH){ recH=h; $('rec').innerHTML=h; } };
+const recU=()=>[cu.libro,cu.comic].map(x=>x.user?x.user.id:'').join('|');
+function recCopia(){
+  try{
+    const g=JSON.parse(lee('ts_rec')); if(!g||!g.h[filtro]) return '';
+    if(sesiones) return g.u===recU()?g.h[filtro]:'';
+    return g.u.split('|').every((id,n)=>!id||(lee('sb-'+new URL([SB_LIB,SB_GLP][n][0]).hostname.split('.')[0]+'-auth-token')||'').includes(id))?g.h[filtro]:'';
+  }catch(e){ return ''; }
+}
+function recGuarda(h){ let g=null; try{ g=JSON.parse(lee('ts_rec')); }catch(e){} if(!g||g.u!==recU()) g={u:recU(),h:{}}; if(g.h[filtro]!==h){ g.h[filtro]=h; guarda('ts_rec',JSON.stringify(g)); } }
 function pintaRecorrido(){ if(SITIO) return;
+  if(!sesiones){ const h=recCopia(); if(h){ $('recorrido').hidden=false; $('hola').hidden=true; ponRec(h); return; } }
   const den=[['libro',cu.libro],['comic',cu.comic]].filter(([t,x])=>x.user&&ve(t));
   const algun=cu.libro.user||cu.comic.user;
   $('recorrido').hidden=!algun; $('hola').hidden=!!algun||!sesiones;
   if(!algun) return;
-  if(!den.length){ const x=cu[filtro]; $('rec').innerHTML=`<p class="vac">Entra en ${x.nombre} para ver aquí tus lecturas. &nbsp;<button type="button" class="lk" data-entrar>Entrar</button></p>`; return; }
+  if(!den.length){ const x=cu[filtro]; ponRec(`<p class="vac">Entra en ${x.nombre} para ver aquí tus lecturas. &nbsp;<button type="button" class="lk" data-entrar>Entrar</button></p>`); return; }
   const falta=den.some(([t,x])=>!x.err&&(!x.lec||!(t==='libro'?L:C).length));
+  if(falta){ const h=recCopia(); if(h){ ponRec(h); return; } }
   let ant=null, sig=null, ley=[], hayQ=false;
   den.forEach(([t,x])=>{
     if(!x.lec) return;
@@ -257,12 +280,13 @@ function pintaRecorrido(){ if(SITIO) return;
     x.lec.ley.forEach(r=>{ const i=busca(t,r.id); if(i) ley.push({i,r,f:t==='libro'?(r.dia[0]||{}).read_date||'':r.ini||''}); });
   });
   ley.sort((a,b)=>b.f.localeCompare(a.f)||a.i.t.localeCompare(b.i.t,'es'));
-  const casa=den[0][1], card=(i,d)=>`<a href="${esc(i.u)}" tabindex="-1" aria-hidden="true">${cov(i)}</a><div><a class="nom" href="${esc(i.u)}">${esc(i.t)}</a><small>${esc(i.a)}</small></div>${d}`;
-  $('rec').innerHTML=`<section class="lado"><h3>Anterior</h3><div>${ant?card(ant.i,'<small>Terminado el '+fecha(ant.f)+'</small>'):`<p class="vac">${falta?'Cargando…':'Tu última lectura terminada aparecerá aquí.'}</p>`}</div></section>
+  const casa=den[0][1], card=(i,d)=>`<a href="${esc(i.u)}" tabindex="-1" aria-hidden="true">${cov(i,false)}</a><div><a class="nom" href="${esc(i.u)}">${esc(i.t)}</a><small>${esc(i.a)}</small></div>${d}`;
+  const h=`<section class="lado"><h3>Anterior</h3><div>${ant?card(ant.i,'<small>Terminado el '+fecha(ant.f)+'</small>'):`<p class="vac">${falta?'Cargando…':'Tu última lectura terminada aparecerá aquí.'}</p>`}</div></section>
   <section class="ley"><header><h3>Leyendo ahora ${ley.length?`<small>(${ley.length})</small>`:''}</h3><span>${den.map(([,x])=>`<a class="enl" href="${x.base}${esc(x.est)}">${den.length>1?(x===cu.libro?'Mis libros':'Mis historias'):'Mi estantería'}</a>`).join('')}</span></header>
-  ${ley.slice(0,5).map(({i,r})=>`<article class="fic">${cov(i)}<div><h4><a href="${esc(i.u)}">${esc(i.t)}</a></h4><p>${esc([i.a,i.k].filter(Boolean).join(' · '))}</p>${progreso(i,r)}<div class="acc">${i.tipo==='libro'?`<a class="cta" href="${esc(i.u)}">Actualizar<span class="pg">&nbsp;progreso</span></a>`:''}<a class="cta sec" href="${esc(i.u)}">Ficha</a></div></div></article>`).join('')||`<p class="vac">${falta?'Cargando tus lecturas…':'No tienes ninguna lectura en curso.'}</p>`}
+  ${ley.slice(0,5).map(({i,r})=>`<article class="fic">${cov(i,false)}<div><h4><a href="${esc(i.u)}">${esc(i.t)}</a></h4><p>${esc([i.a,i.k].filter(Boolean).join(' · '))}</p>${progreso(i,r)}<div class="acc">${i.tipo==='libro'?`<a class="cta" href="${esc(i.u)}">Actualizar<span class="pg">&nbsp;progreso</span></a>`:''}<a class="cta sec" href="${esc(i.u)}">Ficha</a></div></div></article>`).join('')||`<p class="vac">${falta?'Cargando tus lecturas…':'No tienes ninguna lectura en curso.'}</p>`}
   ${den.filter(([,x])=>x.err).map(([,x])=>`<p class="vac">No se han podido cargar tus lecturas de ${x.nombre}. Recarga la página para probar otra vez.</p>`).join('')}</section>
   <section class="lado"><h3>Siguiente</h3><div>${sig?card(sig,`<a class="cta sec" href="${(sig.tipo==='libro'?LIB:GLP)+'#siguiente'}">Cambiar</a>`):falta?'<p class="vac">Cargando…</p>':`<p class="vac">${hayQ?'Elige cuál será tu próxima lectura.':'Añade algo a «Quiero leer» para poder elegirlo.'}</p><a class="cta sec" href="${casa.base+(hayQ?'#siguiente':casa===cu.libro?'?section=all':'?sec=all')}">${hayQ?'Elegir':'Ver '+casa.nombre}</a>`}</div></section>`;
+  ponRec(h); if(!falta&&!den.some(([,x])=>x.err)) recGuarda(h);
 }
 /* ── Wrapped: tu año con libros e historias gráficas juntos. Del 1 de diciembre al 31 de enero. Solo consulta.
    Mismas reglas que el de La Estantería: cada pantalla sale solo si hay datos fiables y los empates no se parten ── */
@@ -618,9 +642,11 @@ if(!SITIO&&'serviceWorker' in navigator&&/^http/.test(location.protocol)) addEve
 
 /* ── Arranque: cada cosa se pinta en cuanto llega y, si una web falla, la otra sigue ── */
 async function json(u){ const r=await fetch(u,{cache:'no-cache'}); if(!r.ok) throw new Error(r.status); const d=await r.json(); if(!Array.isArray(d)) throw new Error('formato'); return d; }
+PO.alLlegar(()=>{ L.forEach(i=>i.c=i.o.cover||''); pintaRecorrido(); });
 function cargaCat(fallo=[]){
   const c=json(GLP+'manga_data.json').then(d=>{ C=d.map(comic); pinta(); },()=>fallo.push('historias gráficas'));
   const l=json(LIB+'books_data.json').then(d=>{
+    PO.prepara(d);
     const h=hoy(), v=d.filter(b=>!b.publicar_desde||b.publicar_desde<=h);
     const ll=v.filter(b=>b.source==='radar'&&b.radar_llega&&b.radar_llega<=h&&b.radar_destino&&b.radar_destino!=='radar').sort((a,b)=>a.radar_llega.localeCompare(b.radar_llega)); // los del radar que ya han llegado
     ll.forEach(b=>b.source=b.radar_destino); const s=new Set(ll);
@@ -629,6 +655,7 @@ function cargaCat(fallo=[]){
   return catalogos=Promise.all([c,l]).then(()=>{ cargando=false; });
 }
 async function arranca(){
+  if(!SITIO) try{ posts=JSON.parse(lee('ts_posts'))||[]; }catch(e){}
   pintaTema(); pintaCuenta(); pinta();
   const fallo=[];
   let listo; const ses0=new Promise(r=>listo=r), ses=Promise.all(['libro','comic'].map(async t=>{
@@ -637,8 +664,8 @@ async function arranca(){
   })).then(()=>{ sesiones=true; pintaCuenta(); pintaRecorrido(); listo(); return Promise.all([cu.libro,cu.comic].map(lecturas)); });
   if(SITIO) return;
   const main=document.querySelector('main'), ya=()=>main.classList.add('ya');
-  const po=cu.libro.sb?cu.libro.sb.from('home_posts').select('*').eq('activo',true).order('created_at',{ascending:false}).limit(6).then(({data})=>{ posts=data||[]; pintaPosts(); },()=>{}):0;
-  Promise.race([Promise.all([ses0,po]),new Promise(r=>setTimeout(r,1500))]).then(ya,ya);
+  const po=cu.libro.sb?cu.libro.sb.from('home_posts').select('*').eq('activo',true).order('created_at',{ascending:false}).limit(6).then(({data})=>{ if(!data) return; posts=data; guarda('ts_posts',JSON.stringify(data)); pintaPosts(); },()=>{}):0;
+  Promise.race([Promise.all([ses0,po]),new Promise(r=>setTimeout(r,1500))]).then(ya,ya); if(recH&&posts.length) ya();
   await cargaCat(fallo);
   if(fallo.length){ $('aviso').hidden=false; $('aviso').textContent='No se ha podido cargar el catálogo de '+fallo.join(' ni el de ')+'. Comprueba tu conexión y recarga la página.'; }
   pintaNuevas(); pintaRadar(); await ses; await po; if(location.hash==='#wrapped'&&!$('wra').hidden) abreWrapped();

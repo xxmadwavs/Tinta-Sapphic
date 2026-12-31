@@ -129,3 +129,12 @@
 .top-it :is(.avg-badge,.card-avg){display:none}
 @media (max-width:900px){.top-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){.top-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem .75rem}.top-n{min-height:2.6rem}.top-n b{font-size:1.9rem}.top-it.t3 .top-n b{font-size:2.5rem}}
+
+/* «BIB» y «FILE» sobre la portada: fondo oscuro y letra blanca en los dos modos */
+body .card .sbadge{color:#fff;background:rgba(24,16,20,.86);border-color:rgba(255,255,255,.28);text-shadow:none}
+
+/* La nota sobre la portada, en oscuro: fondo oscuro como el resto (el tema de temporada le ponía uno crema) */
+.en-libros.noche body:not(#z) .avg-badge{background:rgba(17,17,24,.92);color:var(--t);border-color:rgba(245,240,232,.28);box-shadow:none}
+/* En claro: el puesto 2 del Top 10 y la estrella de los clubes, más oscuros */
+.en-libros:not(.noche) body .top10-silver-row .t10-pos{color:#5F6872!important}
+.en-libros:not(.noche) body .rec-item-rate span{color:var(--gold)!important}
