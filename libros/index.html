@@ -2513,7 +2513,7 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../comun.css?v=14">
+<link rel="stylesheet" href="../comun.css?v=15">
 </head>
 <body>
 <div id="tsCarga" role="status"><div><span></span><p>Abriendo…</p></div></div>
@@ -3660,6 +3660,21 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
       <div class="lg-section-head"><h2 class="logros-section-label">Logros de lectura</h2><span class="lg-section-count" id="lgCountLectura"></span></div>
       <div id="lgBarLectura"></div>
       <div class="lg-grid" id="logrosLecturaGrid"><div class="logros-empty">Cargando…</div></div>
+    </section>
+    <section class="lg-section" id="lgSecGenero" hidden>
+      <div class="lg-section-head"><h2 class="logros-section-label">Por género</h2><span class="lg-section-count" id="lgCountGenero"></span></div>
+      <div id="lgBarGenero"></div>
+      <div class="lg-grid" id="logrosGeneroGrid"></div>
+    </section>
+    <section class="lg-section" id="lgSecTropo" hidden>
+      <div class="lg-section-head"><h2 class="logros-section-label">Por tropo</h2><span class="lg-section-count" id="lgCountTropo"></span></div>
+      <div id="lgBarTropo"></div>
+      <div class="lg-grid" id="logrosTropoGrid"></div>
+    </section>
+    <section class="lg-section" id="lgSecDivertido" hidden>
+      <div class="lg-section-head"><h2 class="logros-section-label">Divertidos</h2><span class="lg-section-count" id="lgCountDivertido"></span></div>
+      <div id="lgBarDivertido"></div>
+      <div class="lg-grid" id="logrosDivertidoGrid"></div>
     </section>
     <section class="lg-section">
       <div class="lg-section-head"><h2 class="logros-section-label">Insignias</h2><span class="lg-section-count" id="lgCountGeneral"></span></div>
@@ -12108,6 +12123,7 @@ function ruletaSpin() {
       ruletaDraw(winnerIdx);
       document.getElementById('ruletaSpinBtn').disabled = false;
       ruletaShowResult(winner);
+      ruletaApunta(winner);
     }
   }
   requestAnimationFrame(animate);
@@ -12452,6 +12468,7 @@ async function addReadLogEntry(bookId, dateValue, startDateValue){
   if(myReadingStatus[bookId]!=='read'){
     await sb.from('reading_status').upsert({user_id:currentUser.id, book_id:bookId, status:'read'},{onConflict:'user_id,book_id'});
     myReadingStatus[bookId]='read';
+    checkNewLogros();
   }
   _refreshShelfUI(bookId);
   showToast(completed.length>1?'Relectura añadida 📅':'Fecha de lectura guardada 📅','success');
@@ -12741,6 +12758,7 @@ function openReadDoneModal(bookId){
 function closeReadDoneModal(){
   closeAnimatedModalBg(document.getElementById('readDoneModal'));
   rdBookId=null;rdStar=0;rdSpicy=-1;
+  setTimeout(checkNewLogros,350); // el libro recién leído puede dar un logro
 }
 
 function renderReadDoneModal(){
@@ -14089,6 +14107,54 @@ async function loadLogrosCatalog(){
   }
 }
 
+/* Logros fijos. Se cuentan los libros marcados como «Leído» (cada libro una vez) según sus etiquetas del catálogo.
+   Los libros están en books_data.json y no en Supabase, así que la cuenta se hace aquí y Supabase la guarda (función reclamar_logros).
+   Si cambias un número, cámbialo también en el SQL. */
+const _lfTiene=(campo,...v)=>b=>(b[campo]||[]).some(x=>v.includes(x));
+const LOGROS_FIJOS=[
+  ['romantica-empedernida','Genero',50,_lfTiene('genres','Romance','Comedia Romántica')],
+  ['dark-romance','Genero',25,_lfTiene('subgenres','Dark Romance')],
+  ['fantasy-gl','Genero',25,_lfTiene('genres','Fantasía','Fantasía Urbana')],
+  ['sci-fi-lover','Genero',25,_lfTiene('genres','Ciencia Ficción')],
+  ['oscura','Genero',25,_lfTiene('genres','Horror','Thriller')],
+  ['enemies-to-lovers','Tropo',15,_lfTiene('tropes','Enemies to Lovers')],
+  ['fake-dating','Tropo',15,_lfTiene('tropes','Fake Relationship')],
+  ['friends-to-lovers','Tropo',15,_lfTiene('tropes','Friends to Lovers')],
+  ['workplace-romance','Tropo',15,_lfTiene('tropes','Workplace Romance')],
+  ['slow-burn-survivor','Tropo',15,_lfTiene('tropes','Slow Burn')],
+  ['que-decida-el-destino','Divertido',1,b=>ruletaElegidos.has(String(b.id))],
+  ['thai-gl-addict','Divertido',25,b=>b.source==='thais'||_lfTiene('subgenres','GL Thai 🇹🇭')(b)],
+  ['lagrimas-garantizadas','Divertido',25,_lfTiene('genres','Drama')]
+].map(([slug,sec,n,vale])=>({slug,sec,n,vale}));
+const logroFijo=l=>LOGROS_FIJOS.find(f=>f.slug===l.slug);
+const _lfLeidos=()=>allBooks.filter(b=>myReadingStatus[b.id]==='read');
+const _lfMio=slug=>{ const l=logrosCatalog.find(x=>x.slug===slug); return !!l&&userLogros.some(u=>u.logro_id===l.id); };
+let ruletaElegidos=new Set(), _ruletaDe='';
+async function cargaRuletaElegidos(){ // lo que te ha tocado en la ruleta; se pide una vez por sesión
+  if(_ruletaDe===currentUser.id) return;
+  const {data,error}=await sb.from('ruleta_elegidos').select('book_id').eq('user_id',currentUser.id);
+  if(error) return; ruletaElegidos=new Set((data||[]).map(r=>String(r.book_id))); _ruletaDe=currentUser.id;
+}
+async function ruletaApunta(b){ // solo hasta que consigues el logro, y solo si aún no lo habías leído
+  try{
+    if(!currentUser||myReadingStatus[b.id]==='read') return;
+    if(!logrosCatalog.length) await Promise.all([loadLogrosCatalog(),loadUserLogros()]);
+    if(!logrosCatalog.some(l=>l.slug==='que-decida-el-destino')||_lfMio('que-decida-el-destino')) return;
+    await cargaRuletaElegidos(); if(ruletaElegidos.has(String(b.id))) return;
+    const {error}=await sb.from('ruleta_elegidos').insert({user_id:currentUser.id,book_id:String(b.id)}); if(!error) ruletaElegidos.add(String(b.id));
+  }catch(e){ console.warn('[ruleta]',e); }
+}
+async function reclamaLogrosFijos(){ // guarda los que ya cumples y no tienes
+  try{
+    if(!currentUser||!readingStatusLoaded||!allBooks.length) return;
+    const faltan=LOGROS_FIJOS.filter(f=>logrosCatalog.some(l=>l.slug===f.slug)&&!_lfMio(f.slug)); if(!faltan.length) return;
+    if(faltan.some(f=>f.slug==='que-decida-el-destino')) await cargaRuletaElegidos();
+    const leidos=_lfLeidos(), si=faltan.filter(f=>leidos.filter(f.vale).length>=f.n).map(f=>f.slug); if(!si.length) return;
+    const {error}=await sb.rpc('reclamar_logros',{p_slugs:si}); if(error){ console.warn('[logros]',error); return; }
+    await loadUserLogros();
+  }catch(e){ console.warn('[logros]',e); }
+}
+
 async function loadUserLogros(){
   if(!currentUser){ userLogros=[]; return; }
   try{
@@ -14130,7 +14196,8 @@ function playNextLogroHito(){
 async function checkNewLogros(){
   if(!currentUser) return;
   await Promise.all([loadLogrosCatalog(),loadUserLogros()]);
-  if(!userLogros.length) return;
+  await reclamaLogrosFijos();
+  if(!currentUser||!userLogros.length) return;
   const seenKey='logrosSeenIds_'+currentUser.id;
   const rawSeen=localStorage.getItem(seenKey);
   const allIds=userLogros.map(ul=>ul.logro_id);
@@ -14148,7 +14215,9 @@ async function checkNewLogros(){
     .filter(Boolean);
   localStorage.setItem(seenKey, JSON.stringify(allIds));
   if(!nuevos.length) return;
-  logroQueue.push(...nuevos);
+  // si llegan muchos de golpe (lo que ya llevabas leído), una sola ventana para todos
+  if(nuevos.length>3) logroQueue.push({nombre:nuevos.length+' logros nuevos',icono:nuevos[0].icono,descripcion:nuevos.map(l=>l.nombre).join(' · ')});
+  else logroQueue.push(...nuevos);
   if(!document.getElementById('hitoModal').classList.contains('open')) playNextLogroHito();
 }
 
@@ -14200,6 +14269,11 @@ function lgEditionState(ch,tipo){
   const done=(tipo==='linea')?(typeof bingoCheckLine==='function'&&bingoCheckLine(cas,marked)):(marked.size===cas.length);
   return done?'missed':'pending';
 }
+function lgProgresoHtml(l,got){ // cuánto llevas en los logros fijos
+  const f=logroFijo(l); if(!f||got||f.n<2||!readingStatusLoaded||!allBooks.length) return '';
+  const v=Math.min(f.n,_lfLeidos().filter(f.vale).length);
+  return `<div class="lg-prog">${lgBarHtml(v,f.n,'sm',l.nombre)}<span>${v} de ${f.n}</span></div>`;
+}
 function lgCardHtml(l){
   const ul=userLogros.find(u=>u.logro_id===l.id);
   const got=!!ul, star=logroEsDestacado(l);
@@ -14209,6 +14283,7 @@ function lgCardHtml(l){
       ${star?'<div class="lg-kicker"><span aria-hidden="true">✦</span> Destacado</div>':''}
       <h3 class="lg-name">${escHtml(l.nombre)}</h3>
       ${l.descripcion?`<p class="lg-desc">${escHtml(l.descripcion)}</p>`:''}
+      ${lgProgresoHtml(l,got)}
       <div class="lg-foot">${lgStatusHtml(got?'got':'pending',lgFmtDate(ul&&ul.awarded_at))}</div>
     </div>
   </article>`;
@@ -14268,7 +14343,12 @@ function renderLogrosGeneralGrid(){
       :shown.length?shown.map(lgCardHtml).join(''):`<div class="logros-empty">${lgEmptyMsg()}</div>`;
   };
   fill(logrosCatalog.filter(l=>l.categoria==='lectura'),gridLectura,'lgCountLectura','lgBarLectura','Todavía no hay insignias de lectura disponibles.','Logros de lectura conseguidos');
-  fill(logrosCatalog.filter(l=>l.categoria!=='lectura'),grid,'lgCountGeneral','lgBarGeneral','Todavía no hay insignias disponibles.','Insignias conseguidas');
+  ['Genero','Tropo','Divertido'].forEach(s=>{
+    const lista=LOGROS_FIJOS.filter(f=>f.sec===s).map(f=>logrosCatalog.find(l=>l.slug===f.slug)).filter(Boolean);
+    document.getElementById('lgSec'+s).hidden=!lista.length;
+    if(lista.length) fill(lista,document.getElementById('logros'+s+'Grid'),'lgCount'+s,'lgBar'+s,'','Logros conseguidos');
+  });
+  fill(logrosCatalog.filter(l=>l.categoria!=='lectura'&&!logroFijo(l)),grid,'lgCountGeneral','lgBarGeneral','Todavía no hay insignias disponibles.','Insignias conseguidas');
 }
 
 let _logrosPrevState=null;
@@ -14299,7 +14379,8 @@ async function openLogrosModal(silent){
   ['lgBarLectura','lgBarGeneral','lgBarBingo'].forEach(id=>{const e=document.getElementById(id); if(e) e.innerHTML='';});
   if(!silent) viewUrlSync('logros',true,_logrosPrevState);
   lgFilter='all';
-  await Promise.all([bingoLoadHitos(), bingoLoadAllChallenges(), bingoLoadProgress(), loadLogrosCatalog(), loadUserLogros()]);
+  await Promise.all([bingoLoadHitos(), bingoLoadAllChallenges(), bingoLoadProgress(), loadLogrosCatalog(), loadUserLogros(), readingStatusLoaded?0:loadMyReadingStatus()]);
+  await reclamaLogrosFijos();
   renderLogrosSummary();
   renderLogrosGeneralGrid();
   renderLogrosModal();
