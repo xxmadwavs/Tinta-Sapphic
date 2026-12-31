@@ -138,3 +138,10 @@ body .card .sbadge{color:#fff;background:rgba(24,16,20,.86);border-color:rgba(25
 /* En claro: el puesto 2 del Top 10 y la estrella de los clubes, más oscuros */
 .en-libros:not(.noche) body .top10-silver-row .t10-pos{color:#5F6872!important}
 .en-libros:not(.noche) body .rec-item-rate span{color:var(--gold)!important}
+
+/* Insignias de bingo: son marcapáginas altos, así que llevan más sitio que las redondas */
+.lg-steps .lg-card .lg-icon.lg-marca{width:84px;height:200px}
+.lg-steps .lg-card{align-items:center!important}
+.lg-steps .lg-card.is-pending .lg-marca img,.lg-steps .lg-card.is-missed .lg-marca img{opacity:.55}
+.hito-card:is(.linea,.bingo) .hito-pin-wrap{margin-top:1.1rem}
+@media (max-width:600px){.lg-steps .lg-card .lg-icon.lg-marca{width:70px;height:166px}}
