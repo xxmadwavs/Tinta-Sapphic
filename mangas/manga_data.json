@@ -1051,7 +1051,12 @@
       "Shouichi Taguchi"
     ],
     "anio_inicio": 2019,
-    "content_rating": "safe"
+    "content_rating": "safe",
+    "adaptacion": "Tiene serie",
+    "pantalla": {
+      "estreno": "2025-10-05",
+      "final": "2025-12-07"
+    }
   },
   {
     "id": "gl_1798454973715_uwl",
@@ -1248,7 +1253,18 @@
       "Nachi Aono"
     ],
     "anio_inicio": 2018,
-    "content_rating": "safe"
+    "content_rating": "safe",
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "estreno": "2026-07-07",
+      "final": "2026-09-29",
+      "donde": [
+        {
+          "nombre": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GT00374354/i-want-to-love-you-till-your-dying-day"
+        }
+      ]
+    }
   },
   {
     "id": "gl_1798401141447_iqw",
@@ -1288,7 +1304,18 @@
     ],
     "anio_inicio": 2020,
     "content_rating": "safe",
-    "demografico": "seinen"
+    "demografico": "seinen",
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "estreno": "2025-10-02",
+      "final": "2025-12-25",
+      "donde": [
+        {
+          "nombre": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GT00362279/this-monster-wants-to-eat-me"
+        }
+      ]
+    }
   },
   {
     "id": "gl_1792572300839_b3p",
@@ -2366,7 +2393,12 @@
     ],
     "anio_inicio": 2021,
     "content_rating": "safe",
-    "demografico": "josei"
+    "demografico": "josei",
+    "adaptacion": "Tiene serie",
+    "pantalla": {
+      "estreno": "2022-11-29",
+      "final": "2024-02-29"
+    }
   },
   {
     "id": "gl_1789763076078_nuv",
@@ -2798,7 +2830,23 @@
     ],
     "anio_inicio": 2013,
     "content_rating": "sugestiva",
-    "demografico": "seinen"
+    "demografico": "seinen",
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "titulo": "Miss Kobayashi's Dragon Maid",
+      "estreno": "2017-01-12",
+      "final": "2017-04-06",
+      "donde": [
+        {
+          "nombre": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/miss-kobayashis-dragon-maid"
+        },
+        {
+          "nombre": "Netflix",
+          "url": "https://www.netflix.com/title/80186349"
+        }
+      ]
+    }
   },
   {
     "id": "gl_1788552647869_nxs",
@@ -2838,7 +2886,19 @@
     "anio_inicio": 2020,
     "content_rating": "sugestiva",
     "demografico": "seinen",
-    "capitulos_totales": 85
+    "capitulos_totales": 85,
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "titulo": "There's No Freaking Way I'll Be Your Lover! Unless…",
+      "estreno": "2025-07-08",
+      "final": "2025-09-23",
+      "donde": [
+        {
+          "nombre": "Prime Video",
+          "url": "https://www.amazon.com/gp/video/detail/B0GGTPR5Z2/"
+        }
+      ]
+    }
   },
   {
     "id": "gl_1788552421180_j4u",
@@ -3047,7 +3107,12 @@
     "autor": [
       "Sakurazawa Erica"
     ],
-    "anio_inicio": 1996
+    "anio_inicio": 1996,
+    "adaptacion": "Tiene película",
+    "pantalla": {
+      "titulo": "Kakera: A Piece of Our Life",
+      "estreno": "2010-04-03"
+    }
   },
   {
     "id": "gl_1787934764056_de2",
@@ -4519,7 +4584,17 @@
       "Brian K. Vaughan"
     ],
     "anio_inicio": 2016,
-    "content_rating": "safe"
+    "content_rating": "safe",
+    "adaptacion": "Tiene serie",
+    "pantalla": {
+      "estreno": "2022-07-29",
+      "final": "2022-07-29",
+      "donde": [
+        {
+          "nombre": "Prime Video"
+        }
+      ]
+    }
   },
   {
     "id": "gl_1782592185474_k3u",
@@ -4737,7 +4812,12 @@
     "autor": [
       "Isabel Greenberg"
     ],
-    "anio_inicio": 2016
+    "anio_inicio": 2016,
+    "adaptacion": "Tiene película",
+    "pantalla": {
+      "titulo": "100 Nights of Hero",
+      "estreno": "2025-12-05"
+    }
   },
   {
     "id": "gl_1778224294242_ci0",
@@ -5308,7 +5388,19 @@
         "url": "https://ebookjapan.yahoo.co.jp/books/472277",
         "id": "gl_19f64b14eeatw1ft"
       }
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "titulo": "Otherside Picnic",
+      "estreno": "2021-01-04",
+      "final": "2021-03-22",
+      "donde": [
+        {
+          "nombre": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/otherside-picnic"
+        }
+      ]
+    }
   },
   {
     "id": "gl_1778059815704_6u7",
@@ -5397,7 +5489,19 @@
     "subgeneros": [
       "Magia",
       "Slice of Life"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "titulo": "ROLL OVER AND DIE",
+      "estreno": "2026-01-09",
+      "final": "2026-03-27",
+      "donde": [
+        {
+          "nombre": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GT00365592/roll-over-and-die-i-will-fight-for-an-ordinary-life-with-my-love-and-cursed-sword"
+        }
+      ]
+    }
   },
   {
     "id": "gl_1778059751150_pt1",
@@ -6446,7 +6550,19 @@
     "subgeneros": [
       "Crossdressing",
       "Slice of Life"
-    ]
+    ],
+    "adaptacion": "Tiene serie",
+    "pantalla": {
+      "titulo": "Jeongnyeon: The Star Is Born",
+      "estreno": "2024-10-12",
+      "final": "2024-11-17",
+      "donde": [
+        {
+          "nombre": "Disney+",
+          "url": "https://www.disneyplus.com/en-al/series/jeongnyeon-the-star-is-born/uceWREReG1TI"
+        }
+      ]
+    }
   },
   {
     "id": "kill_me_now_15",
@@ -11591,7 +11707,19 @@
     ],
     "anio_inicio": 2021,
     "content_rating": "sugestiva",
-    "demografico": "seinen"
+    "demografico": "seinen",
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "titulo": "The Vexations of a Shut-In Vampire Princess",
+      "estreno": "2023-10-07",
+      "final": "2023-12-30",
+      "donde": [
+        {
+          "nombre": "HIDIVE",
+          "url": "https://www.hidive.com/tv/the-vexations-of-a-shut-in-vampire-princess"
+        }
+      ]
+    }
   },
   {
     "id": "adachi_and_shimamura_138",
@@ -11653,7 +11781,18 @@
     "subgeneros": [
       "Vida Escolar",
       "Slice of Life"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "estreno": "2020-10-09",
+      "final": "2020-12-25",
+      "donde": [
+        {
+          "nombre": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/adachi-and-shimamura"
+        }
+      ]
+    }
   },
   {
     "id": "a_story_about_how_she_grew_conscious_of__139",
@@ -11763,7 +11902,11 @@
     "subgeneros": [
       "Vida Escolar",
       "Slice of Life"
-    ]
+    ],
+    "adaptacion": "Tiene película",
+    "pantalla": {
+      "estreno": "2003-03-29"
+    }
   },
   {
     "id": "osananajimi_biglove_142",
@@ -12443,7 +12586,19 @@
     ],
     "advertencias": [
       "Contenido Adulto (R18)"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "titulo": "Gushing Over Magical Girls",
+      "estreno": "2024-01-03",
+      "final": "2024-03-27",
+      "donde": [
+        {
+          "nombre": "HIDIVE",
+          "url": "https://www.hidive.com/tv/gushing-over-magical-girls"
+        }
+      ]
+    }
   },
   {
     "id": "makoto_senpai_no_mae_de_wa_kakko_tsukera_158",
@@ -12552,7 +12707,19 @@
     "subgeneros": [
       "Magia",
       "Vida Escolar"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "titulo": "I'm in Love with the Villainess",
+      "estreno": "2023-10-03",
+      "final": "2023-12-19",
+      "donde": [
+        {
+          "nombre": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GVDHX851V/im-in-love-with-the-villainess"
+        }
+      ]
+    }
   },
   {
     "id": "my_blue_garnet_160",
@@ -13059,7 +13226,17 @@
       "Vida Escolar",
       "Slice of Life",
       "Música"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "estreno": "2027-01-08",
+      "donde": [
+        {
+          "nombre": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GT00392395"
+        }
+      ]
+    }
   },
   {
     "id": "the_maid_i_admire_looks_good_with_a_ciga_172",
@@ -13170,7 +13347,11 @@
     "subgeneros": [
       "Vida Escolar",
       "Slice of Life"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "estreno": "2027"
+    }
   },
   {
     "id": "throw_away_the_suit_together_174",
@@ -13357,7 +13538,19 @@
     ],
     "anio_inicio": 1996,
     "content_rating": "safe",
-    "demografico": "shoujo"
+    "demografico": "shoujo",
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "titulo": "Revolutionary Girl Utena",
+      "estreno": "1997-04-02",
+      "final": "1997-12-24",
+      "donde": [
+        {
+          "nombre": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/revolutionary-girl-utena"
+        }
+      ]
+    }
   },
   {
     "id": "utsushicha_dame_na_kao_179",
@@ -13508,7 +13701,18 @@
       "Vida Escolar",
       "Slice of Life",
       "Música"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "estreno": "2024-04-14",
+      "final": "2024-12-29",
+      "donde": [
+        {
+          "nombre": "HIDIVE",
+          "url": "https://www.hidive.com/season/22310"
+        }
+      ]
+    }
   },
   {
     "id": "yearning_for_a_night_full_of_you_182",
@@ -13597,7 +13801,19 @@
     "subgeneros": [
       "Vida Escolar",
       "Slice of Life"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "titulo": "Yuri Is My Job!",
+      "estreno": "2023-04-06",
+      "final": "2023-06-22",
+      "donde": [
+        {
+          "nombre": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GMEHME8VE/yuri-is-my-job"
+        }
+      ]
+    }
   },
   {
     "id": "after_all_i_love_you_184",
@@ -13749,7 +13965,18 @@
     "subgeneros": [
       "Vida Escolar",
       "Slice of Life"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "estreno": "2009-07-02",
+      "final": "2009-09-10",
+      "donde": [
+        {
+          "nombre": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/sweet-blue-flowers"
+        }
+      ]
+    }
   },
   {
     "id": "asagao_to_kase_san_188",
@@ -13803,7 +14030,19 @@
     "subgeneros": [
       "Vida Escolar",
       "Slice of Life"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "titulo": "Kase-san and Morning Glories",
+      "estreno": "2018-06-09",
+      "final": "2018-06-09",
+      "donde": [
+        {
+          "nombre": "HIDIVE",
+          "url": "https://www.hidive.com/season/20007"
+        }
+      ]
+    }
   },
   {
     "id": "a_secret_just_between_you_and_me_189",
@@ -13923,7 +14162,18 @@
     "subgeneros": [
       "Vida Escolar",
       "Slice of Life"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "estreno": "2018-10-05",
+      "final": "2018-12-28",
+      "donde": [
+        {
+          "nombre": "Netflix",
+          "url": "https://www.netflix.com/title/81025783"
+        }
+      ]
+    }
   },
   {
     "id": "breath_supreme_yuri_fetish_anthology_192",
@@ -14002,7 +14252,22 @@
     ],
     "subgeneros": [
       "Vida Escolar"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "estreno": "2018-01-06",
+      "final": "2018-03-24",
+      "donde": [
+        {
+          "nombre": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/citrus"
+        },
+        {
+          "nombre": "Netflix",
+          "url": "https://www.netflix.com/title/80231942"
+        }
+      ]
+    }
   },
   {
     "id": "cry_for_the_moon_194",
@@ -14183,7 +14448,18 @@
     ],
     "advertencias": [
       "Contenido Adulto (R18)"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "estreno": "2019-11-22",
+      "final": "2019-11-22",
+      "donde": [
+        {
+          "nombre": "HIDIVE",
+          "url": "https://www.hidive.com/video/554578"
+        }
+      ]
+    }
   },
   {
     "id": "gakuen_police_198",
@@ -14530,7 +14806,18 @@
     ],
     "subgeneros": [
       "Vida Escolar"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "estreno": "2018-07-14",
+      "final": "2018-09-29",
+      "donde": [
+        {
+          "nombre": "Prime Video",
+          "url": "https://www.amazon.com/dp/B07FJX3LV5/"
+        }
+      ]
+    }
   },
   {
     "id": "hayama_sensei_to_terano_sensei_wa_tsukia_206",
@@ -15250,7 +15537,18 @@
       "Vida Escolar",
       "Slice of Life"
     ],
-    "content_rating": "erotica"
+    "content_rating": "erotica",
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "estreno": "2017-07-05",
+      "final": "2017-09-20",
+      "donde": [
+        {
+          "nombre": "Crunchyroll",
+          "url": "https://www.crunchyroll.com/netsuzou-trap-ntr-"
+        }
+      ]
+    }
   },
   {
     "id": "nettaigyo_wa_yuki_ni_kogareru_222",
@@ -15472,7 +15770,12 @@
     ],
     "subgeneros": [
       "Vida Escolar"
-    ]
+    ],
+    "adaptacion": "Tiene anime",
+    "pantalla": {
+      "estreno": "2009-10-08",
+      "final": "2009-12-31"
+    }
   },
   {
     "id": "sei_kaihou_sorezore_no_ai_no_katachi_227",
@@ -18676,7 +18979,17 @@
         "url": "https://www.kuaikanmanhua.com/web/topic/9204/",
         "id": "gl_19f64c299646xz4u"
       }
-    ]
+    ],
+    "adaptacion": "Tiene serie",
+    "pantalla": {
+      "estreno": "2021-08-12",
+      "final": "2021-08",
+      "donde": [
+        {
+          "nombre": "Prime Video"
+        }
+      ]
+    }
   },
   {
     "id": "fatal_possession_299",
@@ -21569,7 +21882,12 @@
       "Brian K. Vaughan",
       "Adrian Alphona"
     ],
-    "anio_inicio": 2003
+    "anio_inicio": 2003,
+    "adaptacion": "Tiene serie",
+    "pantalla": {
+      "estreno": "2017",
+      "final": "2019"
+    }
   },
   {
     "id": "bingo_love_386",
@@ -21853,7 +22171,12 @@
     "autor": [
       "Jul Maroh"
     ],
-    "anio_inicio": 2010
+    "anio_inicio": 2010,
+    "adaptacion": "Tiene película",
+    "pantalla": {
+      "titulo": "La vida de Adèle",
+      "estreno": "2013"
+    }
   },
   {
     "id": "el_beso_n_mero_8_395",
