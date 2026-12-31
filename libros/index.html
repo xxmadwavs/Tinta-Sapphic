@@ -2513,7 +2513,7 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../comun.css?v=13">
+<link rel="stylesheet" href="../comun.css?v=14">
 </head>
 <body>
 <div id="tsCarga" role="status"><div><span></span><p>Abriendo…</p></div></div>
@@ -13968,18 +13968,21 @@ async function bingoTryClaimHito(challengeId,tipo){
   await bingoLoadHitos();
   bingoUpdateNotifDot();
   renderShelfBadges();
-  showHitoModal(tipo);
+  showHitoModal(tipo,challengeId);
 }
 
+// Cada edición tiene sus dos insignias: assets/logros/bingo-2027-linea.png y bingo-2027-bingo.png (para otro año basta con subir las suyas)
+function hitoImg(ch,tipo){
+  const anio=(/20\d\d/.exec((ch&&(ch.nombre+' '+ch.fecha_inicio))||'')||[new Date().getFullYear()])[0];
+  return 'assets/logros/bingo-'+anio+'-'+tipo+'.png';
+}
 const HITO_CONFIG={
   linea:{
-    img:'assets/logros/sticker-linea.png',
     ribbon:'¡Primera línea!',
     title:'Línea completada',
     subtitle:'Has completado una fila, columna o diagonal'
   },
   bingo:{
-    img:'assets/logros/sticker-bingo.png',
     ribbon:'🎉 ¡BINGO!',
     title:'Cartón completo',
     subtitle:'Has marcado todas las casillas del cartón'
@@ -13994,12 +13997,12 @@ function resetHitoPinImg(src){
   img.src=src;
 }
 
-function showHitoModal(tipo){
+function showHitoModal(tipo,challengeId){
   const cfg=HITO_CONFIG[tipo];
   const card=document.getElementById('hitoCard');
   card.className='hito-card '+tipo; // resetea clases
   document.getElementById('hitoRibbon').textContent=cfg.ribbon;
-  resetHitoPinImg(cfg.img);
+  resetHitoPinImg(hitoImg(bingoChallenges.find(c=>c.id===challengeId),tipo));
   document.getElementById('hitoTitle').textContent=cfg.title;
   document.getElementById('hitoSubtitle').textContent=cfg.subtitle;
 
@@ -14055,7 +14058,7 @@ function renderShelfBadges(){
   const badgesHtml=['linea','bingo'].map(tipo=>{
     const got=mine(tipo);
     const cfg=HITO_CONFIG[tipo];
-    return `<img class="shelf-badge ${got?'':'locked'}" src="${cfg.img}" title="${got?cfg.title:'Aún no conseguido'}">`;
+    return `<img class="shelf-badge ${got?'':'locked'}" src="${hitoImg(challenge,tipo)}" alt="" title="${got?cfg.title:'Aún no conseguido'}" onerror="this.remove()">`;
   }).join('');
   row.innerHTML=badgesHtml+`<button class="shelf-badges-more" onclick="openLogrosModal()">Ver historial completo →</button>`;
 }
@@ -17473,7 +17476,7 @@ function renderLogrosModal(){
       totHitos++; if(state==='got'){ gotHitos++; gotHere++; }
       if(!lgMatchFilter(state)) return '';
       return `<div class="lg-card is-${state}${star?' is-star':''}">
-        <div class="lg-icon"><img src="${cfg.img}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="lg-fallback" aria-hidden="true">🏅</span></div>
+        <div class="lg-icon lg-marca"><img src="${hitoImg(ch,tipo)}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="lg-fallback" aria-hidden="true">🏅</span></div>
         <div class="lg-body">
           ${star?'<div class="lg-kicker"><span aria-hidden="true">✦</span> Destacado</div>':''}
           <h4 class="lg-name">${escHtml(cfg.title)}</h4>
