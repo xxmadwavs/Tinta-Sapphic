@@ -145,3 +145,11 @@ body .card .sbadge{color:#fff;background:rgba(24,16,20,.86);border-color:rgba(25
 .lg-steps .lg-card.is-pending .lg-marca img,.lg-steps .lg-card.is-missed .lg-marca img{opacity:.55}
 .hito-card:is(.linea,.bingo) .hito-pin-wrap{margin-top:1.1rem}
 @media (max-width:600px){.lg-steps .lg-card .lg-icon.lg-marca{width:70px;height:166px}}
+
+/* Logros con cuenta: «12 de 25» junto a su barra */
+.lg-prog{display:flex;align-items:center;gap:.6rem;margin-top:.35rem;font-size:12px;color:var(--muted);white-space:nowrap}.lg-prog .lg-bar{flex:1;margin:0}
+:is(#logrosGeneroGrid,#logrosTropoGrid,#logrosDivertidoGrid) .lg-card{align-items:center}
+:is(#logrosGeneroGrid,#logrosTropoGrid,#logrosDivertidoGrid) .lg-icon{width:92px;height:92px}
+:is(#logrosGeneroGrid,#logrosTropoGrid,#logrosDivertidoGrid) .lg-card.is-pending .lg-icon img{opacity:.55}
+.noche :is(#logrosGeneroGrid,#logrosTropoGrid,#logrosDivertidoGrid) .lg-card.is-pending .lg-icon img{opacity:.85;filter:grayscale(1) brightness(1.25)}
+.hito-card.logro .hito-pin-wrap{margin-top:1.1rem}
