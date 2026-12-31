@@ -81,7 +81,7 @@ const gru=(t,h)=>`<button type="button" class="gr" aria-expanded="false">${t}</b
 const enl=(b,q,t)=>`<a href="${b}${esc(q)}">${esc(t)}</a>`;
 const ic=d=>`<svg width="20" height="20" class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`; // iconos de la barra del móvil
 $('nav').innerHTML=`<a href="${I||'./'}"${SITIO?'':' aria-current="page"'}>${ic("M4 11.5 12 4l8 7.5M6 10.3V20h12v-9.7")}Inicio</a><button type="button" class="mo" data-buscar>${ic("M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM15.5 15.5 20 20")}Buscar</button><a class="pc" href="${I}#explorar">Explorar</a>
-  <div class="dd"><button type="button" aria-expanded="false">${ic("M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z")}Categorías</button><div class="pan" hidden>${gru('Libros',enl(LIB,'?section=all','Todos los libros')+SEC_L.map(([t,s])=>enl(LIB,'?section='+s,t)).join(''))}${gru('Historias gráficas',enl(GLP,'?sec=all','Todas las historias')+SEC_C.map(s=>enl(GLP,'?sec='+encodeURIComponent(s),s)).join(''))}${gru('En el radar',enl(LIB,'?section=radar&sub=thai','Libros GL Thai')+enl(LIB,'?section=radar&sub=otras','Otros libros')+'<a href="'+I+'#radar">Historias gráficas</a>')}${enl(LIB,'?tab=pantalla','Del libro a la pantalla')}</div></div>
+  <div class="dd"><button type="button" aria-expanded="false">${ic("M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z")}Categorías</button><div class="pan" hidden>${gru('Libros',enl(LIB,'?section=all','Todos los libros')+SEC_L.map(([t,s])=>enl(LIB,'?section='+s,t)).join(''))}${gru('Historias gráficas',enl(GLP,'?sec=all','Todas las historias')+SEC_C.map(s=>enl(GLP,'?sec='+encodeURIComponent(s),s)).join('')+enl(LIB,'?tab=pantalla&de=historias','Con anime, serie o película'))}${gru('En el radar',enl(LIB,'?section=radar&sub=thai','Libros GL Thai')+enl(LIB,'?section=radar&sub=otras','Otros libros')+'<a href="'+I+'#radar">Historias gráficas</a>')}${enl(LIB,'?tab=pantalla','Del libro a la pantalla')}</div></div>
   <a class="pc" href="${LIB}?tab=myrec">Recomendaciones</a>
   <div class="dd"><button type="button" aria-expanded="false">${ic("M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM4.5 20c.6-4 3.4-6 7.5-6s6.9 2 7.5 6")}Comunidad</button><div class="pan der" hidden>${COM.map(([t,v])=>gru(t,v.map(x=>enl(...x)).join(''))).join('')}${enl(LIB,'?tab=solicitudes','Solicitudes')}<button type="button" data-app data-instalar hidden>Instalar la app</button></div></div>`;
 R.querySelectorAll('[data-l]').forEach(a=>a.href=LIB+a.dataset.l);
@@ -565,7 +565,7 @@ function ptEstado(b){
 }
 function pintaPantalla(){
   const g={emision:[],proximo:[]};
-  if(ve('libro')) L.forEach(i=>{ if(/^Tiene (serie|película)$/.test(i.o.adaptacion||'')){ const e=ptEstado(i.o); if(g[e]) g[e].push(i); } });
+  [...ve('libro')?L:[],...ve('comic')?C:[]].forEach(i=>{ if(/^Tiene (anime|serie|película)$/.test(i.o.adaptacion||'')){ const e=ptEstado(i.o); if(g[e]) g[e].push(i); } });
   const ini=i=>ptFin((i.o.pantalla||{}).estreno);
   g.emision.sort((a,b)=>ini(b).localeCompare(ini(a))); g.proximo.sort((a,b)=>(ini(a)||'9999').localeCompare(ini(b)||'9999'));
   const uno=l=>{ const m=new Map(); l.forEach(i=>{ const k=(i.o.sagaName||(i.o.pantalla||{}).titulo||i.id).toLowerCase(), y=m.get(k); if(!y||(i.o.sagaNum??99)<(y.o.sagaNum??99)) m.set(k,i); }); return [...m.values()]; };
