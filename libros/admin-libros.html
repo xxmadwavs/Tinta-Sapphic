@@ -1830,6 +1830,17 @@ function loadBooksFromStorage() {
   updateStats();
   cargarCatalogoSolo().finally(()=>{ cpListo=true; cpAvisos().catch(()=>{}); });
 }
+/* Las portadas que subes a mano van en portadas.json: aquí se juntan con sus libros al cargar y se separan al exportar.
+   En books_data.json queda «portada:ID». Los que ya las llevan dentro (archivos antiguos) también valen. */
+let portadas={}, portadasEnCarpeta=false;
+const portadaId=b=>/^portada:/.test(b.cover||'')?b.cover.slice(8):'';
+function portadasPon(lista){ let faltan=0; lista.forEach(b=>{ const id=portadaId(b); if(id){ if(portadas[id]) b.cover=portadas[id]; else faltan++; } }); return faltan; }
+async function portadasCarga(lista){ // devuelve cuántas no se han encontrado
+  if(!lista.some(portadaId)) return 0;
+  if(location.protocol!=='file:') try{ const r=await fetch('portadas.json',{cache:'no-store'}); if(r.ok){ const d=await r.json(); if(d&&typeof d==='object'&&!Array.isArray(d)) { portadas={...d,...portadas}; portadasEnCarpeta=true; } } }catch(e){ console.warn('portadas.json',e); }
+  return portadasPon(lista);
+}
+const portadasAviso=n=>n?` Faltan ${n===1?'1 portada':n+' portadas'}: pon portadas.json en la carpeta y recarga, o ábrelo con «Importar JSON».`:'';
 /* Al entrar se abre el books_data.json que haya junto al admin. «Importar JSON» sigue sirviendo para abrir otro. */
 async function cargarCatalogoSolo(){
   if(books.length) return;
@@ -1840,10 +1851,11 @@ async function cargarCatalogoSolo(){
   try{ r=await fetch('books_data.json',{cache:'no-store'}); }catch(e){ di('No se ha podido cargar books_data.json. Usa «Importar JSON».',true); return; }
   if(!r.ok){ di('No encuentro books_data.json junto al admin. Pon ese archivo, con ese nombre exacto, en la misma carpeta que admin.html y recarga la página, o usa «Importar JSON».',true); return; }
   try{ data=JSON.parse((await r.text()).replace(/^\uFEFF/,'')); if(!Array.isArray(data)) throw 0; }catch(e){ di('El books_data.json de la carpeta está dañado o no es el de los libros. Usa «Importar JSON» con una copia buena.',true); return; }
+  const faltan=await portadasCarga(data);
   if(books.length||cpCambios){ di(''); return; } // mientras cargaba ya has importado o guardado algo: no se toca
   ponerCatalogo(data);
   const f=r.headers.get('last-modified');
-  di(data.length+' libros cargados de books_data.json'+(f?' (archivo del '+cpCuando(f)+')':'')+'. Cuando exportes, cambia el de la carpeta por el nuevo.');
+  di(data.length+' libros cargados de books_data.json'+(f?' (archivo del '+cpCuando(f)+')':'')+'. Cuando exportes, cambia el de la carpeta por el nuevo.'+portadasAviso(faltan),faltan>0);
 }
 
 /* ── COPIA AUTOMÁTICA ──
@@ -3299,19 +3311,28 @@ function deleteBook(id){
 
 /* ── IMPORT / EXPORT ── */
 function exportJSON(){
-  const json=JSON.stringify(books,null,2);
+  const faltan=books.filter(portadaId).length;
+  if(faltan&&!confirm('No se ha'+(faltan===1?' encontrado 1 portada':'n encontrado '+faltan+' portadas')+' de portadas.json. Si exportas ahora, no cambies el portadas.json que ya tienes. ¿Exportar?')) return;
+  const ap={}, json=JSON.stringify(books.map(b=>{ if(!/^data:/.test(b.cover||'')) return b; ap[b.id]=b.cover; return {...b,cover:'portada:'+b.id}; }),null,2);
+  const ids=Object.keys(ap), otras=!faltan&&books.length>0&&(ids.length!==Object.keys(portadas).length||ids.some(id=>ap[id]!==portadas[id])||(ids.length>0&&!portadasEnCarpeta)); // solo se baja si ha cambiado
   const blob=new Blob([json],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
   a.download='books_data.json';
   a.click();
+  if(otras) setTimeout(()=>{ const p=document.createElement('a'); p.href=URL.createObjectURL(new Blob([JSON.stringify(ap,null,1)],{type:'application/json'})); p.download='portadas.json'; p.click(); portadas=ap; portadasEnCarpeta=true; },600);
   cpExportado();
-  showToast('JSON exportado ✓ — súbelo junto al index.html');
+  showToast(otras?'Exportados books_data.json y portadas.json ✓ — sube los dos':'JSON exportado ✓ — súbelo junto al index.html');
 }
 
 async function importJSON(input){
   const file=input.files[0];
   if(!file) return;
+  if(/^portadas/i.test(file.name)){ // el archivo de las portadas: se pone cada una en su libro
+    try{ const d=JSON.parse(await file.text()); if(!d||typeof d!=='object'||Array.isArray(d)) throw 0; portadas=d; portadasEnCarpeta=true; const n=portadasPon(books); renderBookList(); document.getElementById('catCarga').textContent=''; document.getElementById('catCarga').style.display='none'; showToast('Portadas cargadas ✓'+portadasAviso(n)); }
+    catch(e){ showToast('Ese portadas.json está dañado','error'); }
+    input.value=''; return;
+  }
   if(cpCambios&&!confirm('Tienes '+cpTxtCambios(cpCambios)+' sin exportar. Si importas otro archivo dejarás de verlos aquí (se guarda una copia que podrás recuperar). ¿Importar?')){ input.value=''; return; }
   let data;
   try{
@@ -3320,9 +3341,10 @@ async function importJSON(input){
     if(!Array.isArray(data)) throw new Error('Debe ser un array de libros.');
   }catch(e){showToast('JSON inválido: '+e.message,'error');input.value='';return;}
 
+  const faltan=await portadasCarga(data);
   ponerCatalogo(data);
   input.value='';
-  const box=document.getElementById('catCarga'); box.textContent=''; box.style.display='none';
+  const box=document.getElementById('catCarga'); box.textContent=portadasAviso(faltan).trim(); box.classList.toggle('mal',faltan>0); box.style.display=faltan?'':'none';
 }
 function ponerCatalogo(data){
   cpYaCargado(JSON.stringify(data)).then(cpAvisos).catch(()=>{});
@@ -3376,7 +3398,7 @@ function onCoverUrlInput(url){
   previewCover(url);
 }
 
-/* La portada subida se guarda dentro de books_data.json: se reduce a 420 px de ancho para que la web no tarde en cargar */
+/* La portada subida se guarda en portadas.json (al exportar): se reduce a 420 px de ancho para que la web no tarde en cargar */
 async function encogePortada(url){
   try{
     const i=new Image(); i.src=url; await i.decode();
@@ -6024,7 +6046,7 @@ async function postGetCatalog(){
   }
   // 2) lo que tengas cargado en el editor (Importar JSON) se superpone / sirve de respaldo
   (books||[]).forEach(b=>{ if(b && b.id) map.set(b.id,b); });
-  postCatalog = [...map.values()].map(b=>({id:b.id, titulo:b.title||'', autor:(b.authors||(b.author?[b.author]:[])).join(', '), cover:b.cover||''}));
+  postCatalog = [...map.values()].map(b=>({id:b.id, titulo:b.title||'', autor:(b.authors||(b.author?[b.author]:[])).join(', '), cover:portadaId(b)?'':b.cover||''}));
   return postCatalog;
 }
 

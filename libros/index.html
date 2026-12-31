@@ -10,6 +10,15 @@ else if(location.hash!=='#siguiente') ['pushState','replaceState'].forEach(funct
 h.classList.add('monta'); setTimeout(function(){ h.classList.remove('monta'); },5000); // hasta que está puesta la cabecera, para que no se vea la página a medio montar
 if(/^#libro\/./.test(location.hash)||/[?&](manga|view|myshelf|panel|tab|ir)=|sec=ink_club/.test(location.search)) h.classList.add('abre'); // mientras se abre, no se ve el catálogo de detrás
 if(location.hash==='#siguiente'){ h.classList.add('elige'); try{ sessionStorage.setItem('ts_active_tab','home'); }catch(e){} }
+window.tsPortadas=(function(u){ // portadas que van aparte: en books_data.json pone «portada:ID» y la imagen está en portadas.json
+  var H='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%202%203%22%3E%3Cdesc%3E', F='%3C/desc%3E%3C/svg%3E', v=null, p=null, esp=[], av=[];
+  function trae(){ return p||(p=fetch(u,{cache:'no-cache'}).then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; }).then(function(d){
+    v=d; esp.forEach(function(x){ x[0].cover=v[x[1]]||''; }); esp=[]; av.forEach(function(f){ f(); }); })); }
+  return { prepara:function(l){ l.forEach(function(b){ if(!/^portada:/.test(b.cover||'')) return; var id=b.cover.slice(8); if(v) b.cover=v[id]||''; else { b.cover=H+encodeURIComponent(id)+F; esp.push([b,id]); } }); return l; },
+    mira:function(r){ r.addEventListener('load',function(e){ var i=e.target, s=i.tagName==='IMG'&&i.getAttribute('src'); if(!s||s.indexOf(H)) return;
+      trae().then(function(){ if(i.getAttribute('src')===s) i.src=v[decodeURIComponent(s.slice(H.length,-F.length))]||'data:,'; }); },true); },
+    alLlegar:function(f){ av.push(f); } };
+})('portadas.json'); tsPortadas.mira(document);
 window._libros=fetch('books_data.json',{cache:'no-cache'}); window._libros.catch(()=>{}); // se pide ya, sin esperar a lo demás
 })(document.documentElement);</script>
 
@@ -29,7 +38,7 @@ window._libros=fetch('books_data.json',{cache:'no-cache'}); window._libros.catch
 addEventListener('error',function(e){ var l=e.target, h=document.documentElement; if(!l||l.tagName!=='LINK'||l.rel!=='stylesheet'||l.href.indexOf(location.origin)) return;
   var v=+(l.dataset.v||0)+1, n=l.cloneNode(); if(v>3){ h.style.visibility=''; return; } h.style.visibility='hidden'; n.dataset.v=v; n.href=l.href.split('&r=')[0]+'&r='+Date.now(); n.onload=function(){ h.style.visibility=''; }; setTimeout(function(){ l.replaceWith(n); },400*v); },true);</script>
 <link rel="preload" as="style" href="../estilos.css?v=10">
-<link rel="preload" as="script" href="../comun.js?v=11">
+<link rel="preload" as="script" href="../comun.js?v=13">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Instrument+Sans:wght@300;400;500;600&family=Cinzel:wght@400;500;600;700&family=Pirata+One&display=swap" rel="stylesheet">
@@ -2504,7 +2513,7 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../comun.css?v=11">
+<link rel="stylesheet" href="../comun.css?v=13">
 </head>
 <body>
 <div id="tsCarga" role="status"><div><span></span><p>Abriendo…</p></div></div>
@@ -6001,7 +6010,7 @@ async function loadBooks(){
     // así nunca ves una copia vieja de books_data.json pero tampoco se baja entero en cada carga (antes: no-store + ?v=Date.now()).
     const res=await (window._libros||fetch(DATA_URL,{cache:'no-cache'}));
     if(!res.ok) throw new Error();
-    const data=await res.json();
+    const data=tsPortadas.prepara(await res.json());
     // Support both old (author: string) and new (authors: array) format
     // Publicación programada: oculta los libros cuya fecha publicar_desde
     // (YYYY-MM-DD) aún no ha llegado. Sin fecha = visible.
@@ -20234,6 +20243,6 @@ body #booksContainer .book-cover-wrap,.rec-item-cover,.similar-item-cover{box-sh
   #booksContainer .guest-note-in{display:flex;grid-column:1/-1;margin:.2rem 0 .4rem;padding:.9rem 0;border:0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);border-radius:0;background:none}
 }
 </style>
-<script src="../comun.js?v=11"></script>
+<script src="../comun.js?v=13"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
    - NO toca nada más: Supabase, autenticación, Google Fonts, CDN, admin.html,
      peticiones POST/Range... pasan directas a la red sin pasar por la caché.
    - Nunca borra datos del usuario: solo gestiona sus propias cachés (prefijo del scope). */
-const VERSION = '1.2.9';
+const VERSION = '1.3.0';
 
 const SCOPE  = self.registration.scope;       // p. ej. https://xxmadwavs.github.io/Tinta-Sapphic-La-Estanteria/
 const PREFIX = 'ts::' + SCOPE + '::';         // distinto en cada despliegue
@@ -154,7 +154,7 @@ self.addEventListener('fetch', event => {
     if (path === '' || path === INDEX_PATH) event.respondWith(networkFirst(event, INDEX_PATH));
     return;
   }
-  if (path === INDEX_PATH || DATA.includes(path)) { event.respondWith(networkFirst(event, path)); return; }
+  if (path === INDEX_PATH || path === 'portadas.json' || DATA.includes(path)) { event.respondWith(networkFirst(event, path)); return; }
   if (path === CSS_PATH) { event.respondWith(networkFirst(event, path + url.search)); return; }
   if (STATIC_FILES.includes(path) || STATIC_PREFIXES.some(p => path.startsWith(p))) {
     event.respondWith(staleWhileRevalidate(event, req, path));
