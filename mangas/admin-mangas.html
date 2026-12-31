@@ -2330,6 +2330,20 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
             <textarea id="fDesc" class="ftxt ftxt-l" placeholder="Sinopsis…"></textarea>
           </div>
         </div>
+        <div class="acc-group" id="secPantalla">
+          <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Anime, serie o película</span><span class="acc-sum" id="sumPantalla"></span></button>
+          <div class="acc-body">
+            <div class="form-grid">
+              <div class="fg"><label class="flbl" for="fAdapt">Adaptación</label><select id="fAdapt" class="fsel" onchange="refreshSums()"><option value="">No tiene</option><option>Tiene anime</option><option>Tiene serie</option><option>Tiene película</option></select></div>
+              <div class="fg"><label class="flbl" for="fPanTitulo">Título</label><input type="text" id="fPanTitulo" class="finput" placeholder="Solo si se llama distinto"></div>
+              <div class="fg"><label class="flbl" for="fPanIni">Estreno</label><input type="text" id="fPanIni" class="finput" placeholder="2027-01-08, 2027-01 o 2027"></div>
+              <div class="fg"><label class="flbl" for="fPanFin">Último episodio</label><input type="text" id="fPanFin" class="finput" placeholder="Igual; vacío si no ha acabado"></div>
+              <div class="fg"><label class="flbl" for="fPanEstado">Estado</label><select id="fPanEstado" class="fsel"><option value="">Automático, por las fechas</option><option value="anunciada">Anunciada, sin fecha</option><option value="emitida">Ya emitida</option></select></div>
+            </div>
+            <label class="flbl" for="fPanDonde">Dónde verla (una por línea: nombre y enlace)</label>
+            <textarea id="fPanDonde" class="ftxt" placeholder="Crunchyroll https://…"></textarea>
+          </div>
+        </div>
         <div class="acc-group" id="secLectura">
           <button type="button" class="acc-head" onclick="toggleAcc(this)" aria-expanded="false"><svg class="ic acc-chevron" aria-hidden="true"><use href="#i-chev"/></svg><span class="acc-title">Dónde leer oficialmente</span><span class="acc-sum" id="sumLectura"></span></button>
           <div class="acc-body">
@@ -3227,6 +3241,7 @@ function refreshSums(){
   put('Edad',sumList(edadList));put('Pais',sumList(paisList));put('Advertencias',sumList(advertenciasList));
   put('Basicos',[v('fTitulo'),sumList(autorList,1),v('fAnioInicio')].filter(Boolean).join(' · '));
   put('Media',[v('fImagen')?'Portada':'',v('fDesc')?'Sinopsis':''].filter(Boolean).join(' · '));
+  put('Pantalla',[v('fAdapt'),v('fPanTitulo')].filter(Boolean).join(' · '));
   put('Lectura',sumList(lecturaLinksList.map(l=>l.label)));
   put('Club',[c('fBib')?'Biblioteca':'',c('fFiles')?'FILES':'',c('fInkClub')?'INK CLUB':''].filter(Boolean).join(' · '));
   document.getElementById('sumTools').textContent='';
@@ -3259,6 +3274,23 @@ function buscaDuplicado(){
   box.hidden=!hits.length;
   box.innerHTML=hits.length?`${ic('alert')}<span>Puede que ya esté en el catálogo: ${hits.slice(0,4).map(e=>`<strong>${esc(e.titulo)}</strong> (${esc(e.seccion)})`).join(', ')}${hits.length>4?` y ${hits.length-4} más`:''}</span>`:'';
 }
+/* Anime, serie o película: mismos campos que en el admin de libros (adaptacion + pantalla) */
+function panCargar(e){
+  const p=e.pantalla||{},pon=(k,v)=>{document.getElementById(k).value=v||'';};
+  pon('fAdapt',e.adaptacion);pon('fPanTitulo',p.titulo);pon('fPanIni',p.estreno);pon('fPanFin',p.final);pon('fPanEstado',p.estado);
+  pon('fPanDonde',(p.donde||[]).map(x=>[x.nombre,x.url].filter(Boolean).join(' ')).join('\n'));
+}
+function panLeer(viejo){ // {adaptacion,pantalla} o {error}
+  const v=k=>document.getElementById(k).value.trim(),ad=v('fAdapt');if(!ad)return {};
+  const o={...(viejo&&viejo.pantalla&&viejo.pantalla.dias?{dias:viejo.pantalla.dias}:{})},fecha=f=>/^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/.test(f);
+  if(v('fPanTitulo'))o.titulo=v('fPanTitulo');
+  for(const [k,c,n] of [['fPanIni','estreno','Estreno'],['fPanFin','final','Último episodio']])if(v(k)){if(!fecha(v(k)))return {error:n+': escribe la fecha como 2027-01-08, 2027-01 o 2027'};o[c]=v(k);}
+  if(o.final&&!o.estreno)return {error:'Pon también la fecha de estreno (basta con el año)'};
+  if(v('fPanEstado')&&!(v('fPanEstado')==='anunciada'&&o.estreno))o.estado=v('fPanEstado');
+  const d=v('fPanDonde').split('\n').map(l=>{const u=(l.match(/https?:\/\/\S+/)||[''])[0],nombre=l.replace(u,'').replace(/[|:\-\s]+$/,'').trim();return nombre||u?{nombre:nombre||'Enlace',...(u&&{url:u})}:null;}).filter(Boolean);
+  if(d.length)o.donde=d;
+  return {adaptacion:ad,...(Object.keys(o).length&&{pantalla:o})};
+}
 function openEdit(id){
   const e=allData.find(x=>x.id===id);editingId=id;tagsList=[...(e.tags||[])];
   tropesList=[...(e.tropos||[])];personajesList=[...(e.personajes||[])];advertenciasList=[...(e.advertencias||[])];subgenerosList=[...(e.subgeneros||[])];
@@ -3280,7 +3312,7 @@ function openEdit(id){
   syncCaps();
   document.getElementById('fAnioInicio').value=e.anio_inicio||'';
   document.getElementById('fContentRating').value=e.content_rating||'';
-  document.getElementById('fDemografico').value=e.demografico||'';
+  document.getElementById('fDemografico').value=e.demografico||'';panCargar(e);
   const _autores=Array.isArray(e.autor)?e.autor:(e.autor?[e.autor]:[]);autorList=[..._autores];document.getElementById('autorInp').value='';renderAutorPills();
   const _alts=Array.isArray(e.titulos_alt)?e.titulos_alt:(e.titulos_alt?[e.titulos_alt]:[]);altList=[..._alts];document.getElementById('altInp').value='';renderAltPills();
   lecturaLinksList=(e.enlaces_lectura||[]).map(l=>({id:l.id||uid(),label:l.label||'',url:l.url||''}));renderLecturaLinks();
@@ -3301,7 +3333,7 @@ function openAdd(){
   document.getElementById('fSeccion').value='Manhwa';document.getElementById('fEstado').value='Continúa';syncCaps();
   document.getElementById('fAnioInicio').value='';
   document.getElementById('fContentRating').value='';
-  document.getElementById('fDemografico').value='';
+  document.getElementById('fDemografico').value='';panCargar({});
   autorList=[];document.getElementById('autorInp').value='';renderAutorPills();
   altList=[];document.getElementById('altInp').value='';renderAltPills();
   updateAdultLbl();updateCov('');renderPills();renderSubgeneroPills();renderTropePills();renderPersonajePills();renderAdvertenciaPills();
@@ -3343,6 +3375,7 @@ function saveEntry(){
   if(_advertenciaPending){addAdvertencia(_advertenciaPending);document.getElementById('advertenciaInp').value='';}
   const titulo=document.getElementById('fTitulo').value.trim();
   if(!titulo){toast('El título es obligatorio','err');return;}
+  const pan=panLeer(allData.find(x=>x.id===editingId));if(pan.error){toast(pan.error,'err');return;}
   const bib=document.getElementById('fBib').checked,files=document.getElementById('fFiles').checked;
   const adult=document.getElementById('fAdult').checked||tagsList.some(t=>ADULT_TAGS.has(t.toLowerCase()));
   const subido=bib&&files?'Subido biblioteca, Subido FILES':bib?'Subido biblioteca':files?'Subido FILES':'';
@@ -3378,6 +3411,7 @@ function saveEntry(){
   if(contentRatingVal)entry.content_rating=contentRatingVal; else delete entry.content_rating;
   const demograficoVal=document.getElementById('fDemografico').value;
   if(demograficoVal)entry.demografico=demograficoVal; else delete entry.demografico;
+  Object.assign(entry,pan);
   let _changed=true;
   if(editingId){
     const i=allData.findIndex(x=>x.id===editingId);
@@ -4239,12 +4273,15 @@ const MANGA_JSON_OPTIONAL_FIELDS={
   dinamica_pareja:'string[]',
   ink_club:'boolean',
   ink_categories:'string[]',
-  imagen_origen:'string'
+  imagen_origen:'string',
+  adaptacion:'string',
+  pantalla:'object'
 };
 
 function _mangaJSONMatchesType(value, expected){
   if(expected==='string')return typeof value==='string';
   if(expected==='boolean')return typeof value==='boolean';
+  if(expected==='object')return _mangaJSONIsPlainObject(value);
   if(expected==='integer')return typeof value==='number'&&Number.isInteger(value);
   if(expected==='string[]')return Array.isArray(value)&&value.every(v=>typeof v==='string');
   if(expected==='object[]')return Array.isArray(value)&&value.every(v=>_mangaJSONIsPlainObject(v)&&typeof v.id==='string'&&typeof v.label==='string'&&typeof v.url==='string');

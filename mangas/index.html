@@ -32,7 +32,7 @@ if(location.hash==='#siguiente'){ h.classList.add('elige'); try{ sessionStorage.
 addEventListener('error',function(e){ var l=e.target, h=document.documentElement; if(!l||l.tagName!=='LINK'||l.rel!=='stylesheet'||l.href.indexOf(location.origin)) return;
   var v=+(l.dataset.v||0)+1, n=l.cloneNode(); if(v>3){ h.style.visibility=''; return; } h.style.visibility='hidden'; n.dataset.v=v; n.href=l.href.split('&r=')[0]+'&r='+Date.now(); n.onload=function(){ h.style.visibility=''; }; setTimeout(function(){ l.replaceWith(n); },400*v); },true);</script>
 <link rel="preload" as="style" href="../estilos.css?v=10">
-<link rel="preload" as="script" href="../comun.js?v=14">
+<link rel="preload" as="script" href="../comun.js?v=15">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
@@ -9829,7 +9829,16 @@ function openModal(e, isRefresh) {
   const autoresArr = Array.isArray(e.autor) ? e.autor : (e.autor ? [e.autor] : []);
   const autorHTML = autoresArr.map(a => `<button type="button" class="fp-link" data-go="autor" data-v="${esc(a)}">${esc(a)}</button>`).join(', ');
   const spicyR = spicyMap[e.id];
+  const pan = e.adaptacion && e.pantalla ? e.pantalla : null, panF = f => { const [y, m, d] = String(f).split('-'); return new Date(+y, (m || 1) - 1, d || 1).toLocaleDateString('es-ES', { year: 'numeric', ...(m && { month: d ? 'short' : 'long' }), ...(d && { day: 'numeric' }) }); };
   const extraGroups = [
+    pan ? `<div class="meta-group">
+        <span class="meta-glabel">En pantalla</span>
+        <div class="meta-row">
+          ${pan.titulo ? `<span class="mbadge">${esc(pan.titulo)}</span>` : ''}
+          ${pan.estreno ? `<span class="mbadge">${esc(pan.final && pan.final !== pan.estreno ? panF(pan.estreno) + ' – ' + panF(pan.final) : 'Estreno: ' + panF(pan.estreno))}</span>` : pan.estado === 'anunciada' ? '<span class="mbadge">Fecha por confirmar</span>' : ''}
+          ${(pan.donde || []).map(x => /^https?:/i.test(x.url || '') ? `<a class="mbadge" href="${esc(x.url)}" target="_blank" rel="noopener">Ver en ${esc(x.nombre)}</a>` : `<span class="mbadge">${esc(x.nombre)}</span>`).join('')}
+        </div>
+      </div>` : '',
     (e.in_biblioteca || e.in_files) ? `<div class="meta-group">
         <span class="meta-glabel">Dónde</span>
         <div class="meta-row">
@@ -11625,6 +11634,6 @@ document.addEventListener('keydown', function(e) {
   });
 })();
 </script>
-<script src="../comun.js?v=14"></script>
+<script src="../comun.js?v=15"></script>
 </body>
 </html>
