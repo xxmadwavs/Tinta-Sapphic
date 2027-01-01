@@ -4183,7 +4183,7 @@ async function diarySave(){
     const wasEdit=f.editId!=null||!!existing;
     diaryForm=_dyNewForm(bookId); diaryForm.total=norm.total_pages!=null?String(norm.total_pages):diaryForm.total;
     diaryBusy=false; diarySheetOpen=false; diaryMsg='';
-    showToast(wasEdit?'Progreso actualizado':'Registro guardado','success');
+    showToast(wasEdit?'Progreso actualizado':'Registro guardado','success'); logrosLuego();
   }catch(e){
     console.warn('[diario] guardar',e);
     diaryBusy=false;
@@ -12744,7 +12744,10 @@ async function deleteReadLogEntry(bookId, logId){
   showToast('Fecha eliminada','success');
 }
 
+let _lgLuego=0;
+function logrosLuego(){ clearTimeout(_lgLuego); _lgLuego=setTimeout(()=>{ if(!document.getElementById('readDoneModal').classList.contains('open')) checkNewLogros(); },900); } // varios cambios seguidos, una sola consulta
 function _refreshShelfUI(bookId){
+  logrosLuego();
   try{ rnRender(); }catch(e){} // F9.5.3 — «Leyendo ahora» sigue al estado de lectura
   // Botones en modal
   const modalWrap=document.getElementById('shelfBtns_'+bookId);
@@ -14368,6 +14371,14 @@ async function loadLogrosCatalog(){
    Los libros están en books_data.json y no en Supabase, así que la cuenta se hace aquí y Supabase la guarda (función reclamar_logros).
    Si cambias un número, cámbialo también en el SQL. */
 const _lfTiene=(campo,...v)=>b=>(b[campo]||[]).some(x=>v.includes(x));
+const _lfAlguno=o=>b=>Object.keys(o).some(c=>_lfTiene(c,...o[c])(b));
+const _lfDistintos=(l,saca)=>new Set(l.flatMap(b=>saca(b)||[])).size;
+const _lfEstado=s=>Object.values(myReadingStatus).filter(x=>x===s).length;
+function _lfSagas(){ // sagas con dos o más tomos en la web y todos leídos (los del radar aún no cuentan; los relatos «1.5», tampoco)
+  const s={};
+  allBooks.forEach(b=>{ if(!b.sagaName||b.source==='radar'||!Number.isInteger(b.sagaNum)||b.sagaNum<1) return; const t=s[b.sagaName]||(s[b.sagaName]={}); t[b.sagaNum]=t[b.sagaNum]||myReadingStatus[b.id]==='read'; });
+  return Object.values(s).filter(t=>{ const v=Object.values(t); return v.length>1&&v.every(Boolean); }).length;
+}
 const LOGROS_FIJOS=[
   ['romantica-empedernida','Genero',50,_lfTiene('genres','Romance','Comedia Romántica')],
   ['dark-romance','Tropo',25,_lfTiene('subgenres','Dark Romance')],
@@ -14381,9 +14392,82 @@ const LOGROS_FIJOS=[
   ['slow-burn-survivor','Tropo',15,_lfTiene('tropes','Slow Burn')],
   ['que-decida-el-destino','Divertido',1,b=>ruletaElegidos.has(String(b.id))],
   ['thai-gl-addict','Divertido',25,b=>b.source==='thais'||_lfTiene('subgenres','GL Thai 🇹🇭')(b)],
-  ['lagrimas-garantizadas','Divertido',25,_lfTiene('genres','Drama')]
-].map(([slug,sec,n,vale])=>({slug,sec,n,vale}));
+  ['lagrimas-garantizadas','Divertido',25,_lfTiene('genres','Drama')],
+  // más tropos
+  ['sin-escapatoria','Tropo',15,_lfTiene('tropes','Forced Proximity')],
+  ['cosecha-especial','Tropo',15,_lfTiene('tropes','Age Gap','May-December Romance')],
+  ['amor-clandestino','Tropo',15,_lfTiene('tropes','Forbidden Love','Secret Relationship')],
+  ['segunda-edicion','Tropo',15,_lfAlguno({tropes:['Second Chance Romance'],subgenres:['Segunda Oportunidad']})],
+  ['jaque-a-la-dama','Tropo',10,_lfTiene('tropes','Rivals to Lovers')],
+  ['nube-y-sol','Tropo',15,_lfTiene('dinamicas','Grumpy × Sunshine')],
+  ['si-quiero-un-contrato','Tropo',10,_lfTiene('tropes','Marriage of Convenience','Arranged Marriage')],
+  ['por-que-elegir','Tropo',10,_lfAlguno({tropes:['WhyChoose'],subgenres:['Poliamor','WhyChoose','FFF+','FFM']})],
+  // por ambiente
+  ['corses-y-cartas','Ambiente',10,b=>_lfTiene('genres','Histórica')(b)||b.epoca==='Histórica'],
+  ['elemental-querida','Ambiente',15,_lfAlguno({genres:['Misterio'],subgenres:['Crimen']})],
+  ['muerdeme-despacio','Ambiente',10,_lfAlguno({characters:['Vampira'],dinamicas:['Vampira × Humana']})],
+  ['aquelarre-de-bolsillo','Ambiente',10,_lfAlguno({characters:['Bruja'],subgenres:['Magia']})],
+  ['mirada-de-medusa','Ambiente',10,_lfTiene('subgenres','Mitología')],
+  ['pueblo-con-encanto','Ambiente',10,_lfAlguno({subgenres:['Small Town'],entornos:['Pueblo pequeño']})],
+  ['marcador-a-favor','Ambiente',10,_lfAlguno({subgenres:['Deporte'],characters:['Deportista','Futbolista']})],
+  ['cara-b','Ambiente',10,_lfAlguno({subgenres:['Música','Celebridad'],characters:['Cantante','Música','Actriz','Famosa']})],
+  ['urgencias-del-corazon','Ambiente',10,_lfAlguno({entornos:['Hospital'],characters:['Doctora / Médica','Enfermera']})],
+  ['abeto-de-papel','Ambiente',10,_lfTiene('subgenres','Navidad')],
+  // manías de lectora (las que no cuentan libros sueltos llevan su propia cuenta al final)
+  ['levantamiento-de-tocho','Mania',10,b=>+b.pages>=500],
+  ['de-bolsillo','Mania',10,b=>+b.pages>0&&+b.pages<150],
+  ['hasta-el-ultimo-tomo','Mania',3,null,_lfSagas],
+  ['fan-numero-uno','Mania',10,null,l=>{ const n={}; l.forEach(b=>(b.authors||[]).forEach(a=>n[a]=(n[a]||0)+1)); return Math.max(0,...Object.values(n)); }],
+  ['trotamundos','Mania',10,null,l=>_lfDistintos(l,b=>[].concat(b.pais_origen||[]).filter(p=>p!=='Sudamérica'))],
+  ['con-ene','Mania',25,b=>[].concat(b.idioma_original||[]).includes('Español')],
+  ['antes-de-internet','Mania',3,b=>+b.year>0&&+b.year<2000],
+  ['el-libro-era-mejor','Mania',10,b=>/^Tiene/.test(b.adaptacion||'')||!!(b.pantalla&&b.pantalla.estado!=='anunciada')],
+  ['otra-vez-tu','Mania',5,null,()=>Object.values(myReadingLog).reduce((n,l)=>n+Math.max(0,l.filter(e=>e.read_at).length-1),0)],
+  ['flechazo','Mania',10,b=>effectivePace(b)>=4],
+  ['ensalada-de-generos','Mania',10,null,l=>_lfDistintos(l,b=>b.genres)],
+  ['montana-de-pendientes','Mania',100,null,()=>_lfEstado('want')],
+  ['no-eres-tu-soy-yo','Mania',5,null,()=>_lfEstado('dnf')],
+  ['querido-diario','Mania',30,null,()=>diaryState==='ready'&&currentUser&&diaryUid===currentUser.id?diaryRows.length:0],
+  ['club-esta-noche','Mania',5,b=>!!(b.saficlub||b.thaiclub)]
+].map(([slug,sec,n,vale,cuenta])=>({slug,sec,n,v:cuenta||(l=>l.filter(vale).length)}));
 const logroFijo=l=>LOGROS_FIJOS.find(f=>f.slug===l.slug);
+/* Anuales: «l» son las lecturas terminadas ese año (una por lectura, también las relecturas), cada una con el libro y su «dia»:
+   MM-DD, solo MM si puso el mes, o nada si puso el año. «n» es cuántos hacen falta. */
+const _laLibros=l=>new Set(l.map(e=>e.b.id)).size;
+const _laMes=(mes,vale)=>l=>_laLibros(l.filter(e=>e.dia.slice(0,2)===mes&&(!vale||vale(e.b))));
+const _laDias=(a,z,vale)=>l=>_laLibros(l.filter(e=>e.dia.length===5&&e.dia>=a&&e.dia<=z&&(!vale||vale(e.b))));
+const _laSafi=a=>allBooks.filter(b=>b.saficlub&&(b.safi_categories||[]).some(c=>String(c).includes(a)));
+const LOGROS_ANUALES=[
+  ['casa','La casa de los libros','Cada año construyes un sitio para leer: empieza en una balda y termina en un palacio.',{
+    'primera-balda':[12,_laLibros],'rincon-propio':[24,_laLibros],'libreria-de-barrio':[52,_laLibros],'palacio-de-papel':[100,_laLibros]}],
+  ['fechas','Fechas señaladas','Cuenta el día en que terminas el libro.',{
+    'proposito-cumplido':[1,_laMes('01')],'cita-a-ciegas':[1,_laDias('02-01','02-14',_lfTiene('genres','Romance','Comedia Romántica'))],'un-libro-y-una-rosa':[1,_laDias('04-17','04-23')],
+    'lomos-con-orgullo':[3,_laMes('06')],'fantasma-de-la-biblioteca':[2,_laMes('10',_lfTiene('genres','Horror','Thriller','Paranormal'))],'calcetin-de-lecturas':[2,_laMes('12')]}],
+  ['retos','Retos del año','',{
+    'doce-borlas':[12,l=>new Set(l.map(e=>e.dia.slice(0,2)).filter(Boolean)).size],
+    'recien-salido-de-imprenta':[5,(l,a)=>_laLibros(l.filter(e=>+e.b.year===+a))],
+    'encantada':[10,(l,a)=>{ // autoras que no tenías leídas de antes (un leído sin fecha cuenta como de antes)
+      const antes=new Set(); _lfLeidos().forEach(b=>{ const f=(myReadingLog[b.id]||[]).filter(e=>e.read_at).map(e=>String(e.read_at).slice(0,4)); if(!f.length||f.some(y=>y<a)) (b.authors||[]).forEach(x=>antes.add(x)); });
+      return new Set(l.flatMap(e=>e.b.authors||[]).filter(x=>!antes.has(x))).size; }],
+    'billete-de-ida':[8,l=>_lfDistintos(l.map(e=>e.b),b=>[].concat(b.pais_cultura||[]).filter(p=>!/fant[aá]stic|ficti|ambientaci|mundo|hogwarts|esparta|[ií]taca|sudam/i.test(p)).map(p=>/^(Inglaterra|Escocia)$/.test(p)?'Reino Unido':p))],
+    'diez-mil-paginas':[10000,l=>l.reduce((n,e)=>n+(+e.b.pages||0),0)],
+    'silla-reservada':[a=>_laSafi(a).length,(l,a)=>_laSafi(a).filter(b=>myReadingStatus[b.id]==='read').length,'-12-01'], // desde diciembre, cuando ya están puestas las de todo el año
+    'ano-encuadernado':[16,(l,a,ya)=>ya]}]
+];
+// Años que hay en Supabase, sin enseñar los que aún no han llegado
+function logrosAnuales(){
+  const hoy=new Date().toLocaleDateString('sv-SE'), out={};
+  [...new Set(logrosCatalog.map(l=>(/^primera-balda-(20\d\d)$/.exec(l.slug||'')||[])[1]).filter(a=>a&&+a<=+hoy.slice(0,4)))].forEach(a=>{
+    const l=Object.entries(myReadingLog).flatMap(([id,r])=>r.filter(e=>e.read_at&&String(e.read_at).slice(0,4)===a).map(e=>({b:allBooks.find(b=>String(b.id)===String(id))||{id},dia:e.read_precision==='year'?'':String(e.read_at).slice(5,e.read_precision==='month'?7:10)})));
+    let ya=0;
+    out[a]=LOGROS_ANUALES.map(([id,t,p,defs])=>({id:'a-'+id,t,p,l:Object.entries(defs).flatMap(([s,[n,cuenta,desde]])=>{
+      const fila=logrosCatalog.find(x=>x.slug===s+'-'+a); if(!fila) return [];
+      const t=typeof n==='function'?n(a):n, v=cuenta(l,a,ya), o=_lgPon(fila,v,t); o.slug=fila.slug; o.listo=!o.got&&t>0&&v>=t&&(!desde||hoy>=a+desde); if(o.got||o.listo) ya++;
+      return [o]; })}));
+  });
+  return out;
+}
+function _lgPon(l,v,t){ const u=userLogros.find(x=>x.logro_id===l.id); return {n:l.nombre,c:l.descripcion||'',f:l.frase,img:logroImg(l),got:u?(u.awarded_at||true):null,v:Math.min(v,t),t}; }
 const _lfLeidos=()=>allBooks.filter(b=>myReadingStatus[b.id]==='read');
 const _lfMio=slug=>{ const l=logrosCatalog.find(x=>x.slug===slug); return !!l&&userLogros.some(u=>u.logro_id===l.id); };
 let ruletaElegidos=new Set(), _ruletaDe='';
@@ -14404,9 +14488,10 @@ async function ruletaApunta(b){ // solo hasta que consigues el logro, y solo si 
 async function reclamaLogrosFijos(){ // guarda los que ya cumples y no tienes
   try{
     if(!currentUser||!readingStatusLoaded||!allBooks.length) return;
-    const faltan=LOGROS_FIJOS.filter(f=>logrosCatalog.some(l=>l.slug===f.slug)&&!_lfMio(f.slug)); if(!faltan.length) return;
+    const faltan=LOGROS_FIJOS.filter(f=>logrosCatalog.some(l=>l.slug===f.slug)&&!_lfMio(f.slug));
     if(faltan.some(f=>f.slug==='que-decida-el-destino')) await cargaRuletaElegidos();
-    const leidos=_lfLeidos(), si=faltan.filter(f=>leidos.filter(f.vale).length>=f.n).map(f=>f.slug); if(!si.length) return;
+    if(faltan.some(f=>f.slug==='querido-diario')){ await diaryEnsureLoaded(); for(let i=0;i<60&&diaryState==='loading';i++) await new Promise(r=>setTimeout(r,80)); }
+    const leidos=_lfLeidos(), si=[...faltan.filter(f=>f.v(leidos)>=f.n),...Object.values(logrosAnuales()).flat().flatMap(g=>g.l).filter(o=>o.listo)].map(f=>f.slug); if(!si.length) return;
     const {error}=await sb.rpc('reclamar_logros',{p_slugs:si}); if(error){ console.warn('[logros]',error); return; }
     await loadUserLogros();
   }catch(e){ console.warn('[logros]',e); }
@@ -14501,17 +14586,18 @@ function lgEditionState(ch,tipo){
 }
 function renderLogrosPage(){
   const leidos=_lfLeidos(), nLeidos=Object.values(myReadingStatus).filter(s=>s==='read').length;
-  const pon=(l,v,t)=>{ const u=userLogros.find(x=>x.logro_id===l.id); return {n:l.nombre,c:l.descripcion||'',f:l.frase,img:logroImg(l),got:u?(u.awarded_at||true):null,v:Math.min(v,t),t}; };
-  const clave=l=>String(l.icono||'').split('/').pop().replace(/\.png$/,''), sec=s=>LOGROS_FIJOS.filter(f=>f.sec===s).map(f=>[f,logrosCatalog.find(l=>l.slug===f.slug)]).filter(x=>x[1]).map(([f,l])=>pon(l,leidos.filter(f.vale).length,f.n));
+  const clave=l=>String(l.icono||'').split('/').pop().replace(/\.png$/,''), sec=s=>LOGROS_FIJOS.filter(f=>f.sec===s).map(f=>[f,logrosCatalog.find(l=>l.slug===f.slug)]).filter(x=>x[1]).map(([f,l])=>_lgPon(l,f.v(leidos),f.n));
   const bingo=bingoAllChallenges.flatMap(ch=>{ const cas=Array.isArray(ch.casillas)?ch.casillas.length:0, van=new Set(bingoProgress.filter(p=>p.challenge_id===ch.id).map(p=>p.casilla_index)).size;
     return ['linea','bingo'].map(tipo=>{ const e=lgEditionState(ch,tipo), h=bingoHitos.find(x=>x.challenge_id===ch.id&&x.tipo===tipo);
       return {n:(tipo==='linea'?'Línea · ':'Cartón · ')+ch.nombre,c:tipo==='linea'?'Completa una fila, columna o diagonal':'Marca todas las casillas',img:hitoImg(ch,tipo),got:e==='got'?((h&&h.achieved_at)||true):null,
         nota:e==='missed'?'Completado: se guarda al abrir el bingo':(ch.archivado_at||(ch.fecha_fin&&new Date(ch.fecha_fin).getTime()+2*864e5<Date.now()))?'Edición cerrada':'',v:tipo==='bingo'?Math.min(van,cas):0,t:tipo==='bingo'?cas:1}; }); });
-  TSLogros.pinta(document.getElementById('logrosHost'),{libros:true,otra:'../mangas/?panel=logros',anio:new Date().getFullYear(),fijos:[
-    {id:'pasos',t:'Primeros pasos',l:logrosCatalog.filter(l=>l.categoria!=='lectura'&&!logroFijo(l)).map(l=>pon(l,0,1))},
-    {id:'lectura',t:'Libros leídos',p:'De la primera chispa a los mil libros.',l:logrosCatalog.filter(l=>l.categoria==='lectura').sort((a,b)=>(LG_LECTURA[clave(a)]||0)-(LG_LECTURA[clave(b)]||0)).map(l=>pon(l,nLeidos,LG_LECTURA[clave(l)]||1))},
+  TSLogros.pinta(document.getElementById('logrosHost'),{libros:true,otra:'../mangas/?panel=logros',anio:new Date().getFullYear(),anuales:logrosAnuales(),fijos:[
+    {id:'pasos',t:'Primeros pasos',l:logrosCatalog.filter(l=>l.categoria!=='lectura'&&!logroFijo(l)&&!/-20\d\d$/.test(l.slug||'')).map(l=>_lgPon(l,0,1))},
+    {id:'lectura',t:'Libros leídos',p:'De la primera chispa a los mil libros.',l:logrosCatalog.filter(l=>l.categoria==='lectura').sort((a,b)=>(LG_LECTURA[clave(a)]||0)-(LG_LECTURA[clave(b)]||0)).map(l=>_lgPon(l,nLeidos,LG_LECTURA[clave(l)]||1))},
     {id:'genero',t:'Por género',l:sec('Genero')},
     {id:'tropo',t:'Por tropo',l:sec('Tropo')},
+    {id:'ambiente',t:'Por ambiente',l:sec('Ambiente')},
+    {id:'manias',t:'Manías de lectora',p:'Por cómo lees, no por lo que lees.',l:sec('Mania')},
     {id:'divertidos',t:'Divertidos',l:sec('Divertido')},
     {id:'bingo',t:'Bingo',p:'Las insignias de cada edición se quedan contigo aunque llegue una nueva.',l:bingo}
   ].filter(g=>g.l.length)});
