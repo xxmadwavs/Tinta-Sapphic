@@ -22,7 +22,7 @@ try{ if(localStorage.getItem('ts_tema')==='oscuro') document.documentElement.cla
 <script>/* si un estilo no llega, se vuelve a pedir; mientras, no se enseña la página descolocada */
 addEventListener('error',function(e){ var l=e.target, h=document.documentElement; if(!l||l.tagName!=='LINK'||l.rel!=='stylesheet'||l.href.indexOf(location.origin)) return;
   var v=+(l.dataset.v||0)+1, n=l.cloneNode(); if(v>3){ h.style.visibility=''; return; } h.style.visibility='hidden'; n.dataset.v=v; n.href=l.href.split('&r=')[0]+'&r='+Date.now(); n.onload=function(){ h.style.visibility=''; }; setTimeout(function(){ l.replaceWith(n); },400*v); },true);</script>
-<link rel="stylesheet" href="comun.css?v=15">
+<link rel="stylesheet" href="comun.css?v=17">
 <link rel="stylesheet" href="estilos.css?v=10">
 </head>
 <body>
