@@ -2513,7 +2513,7 @@ body #panelEstanteria section.hw-forbidden .hw-oracle-btn{min-height:34px;paddin
 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../comun.css?v=15">
+<link rel="stylesheet" href="../comun.css?v=17">
 </head>
 <body>
 <div id="tsCarga" role="status"><div><span></span><p>Abriendo…</p></div></div>
@@ -3646,47 +3646,10 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
   </div>
 </div>
 
-<!-- MIS LOGROS — vista de página completa (historial por edición), estilo "Mi estantería" -->
+<!-- MIS LOGROS — página completa; la dibuja ../logros.js -->
 <div id="logrosView">
-  <div class="shelf-main" style="max-width:820px;margin:0 auto">
-    <button class="shelf-back-link" style="margin:0 0 1.5rem;padding:6px 10px" onclick="closeLogrosModal()">← Volver</button>
-    <div class="shelf-main-header">
-      <div class="shelf-main-title">Mis logros</div>
-    </div>
-    <p class="logros-modal-sub">Cada insignia marca un paso en tu camino como lectora: tus valoraciones, tus casillas de bingo, tu paso por la comunidad. Línea y bingo quedan guardados por edición para siempre — si los consigues en una temporada pasada, ahí se quedan, aunque llegue una nueva.</p>
-    <div class="lg-summary" id="logrosSummary" hidden></div>
-    <div class="lg-filters" id="logrosFilters" role="group" aria-label="Filtrar logros por estado" hidden></div>
-    <section class="lg-section">
-      <div class="lg-section-head"><h2 class="logros-section-label">Logros de lectura</h2><span class="lg-section-count" id="lgCountLectura"></span></div>
-      <div id="lgBarLectura"></div>
-      <div class="lg-grid" id="logrosLecturaGrid"><div class="logros-empty">Cargando…</div></div>
-    </section>
-    <section class="lg-section" id="lgSecGenero" hidden>
-      <div class="lg-section-head"><h2 class="logros-section-label">Por género</h2><span class="lg-section-count" id="lgCountGenero"></span></div>
-      <div id="lgBarGenero"></div>
-      <div class="lg-grid" id="logrosGeneroGrid"></div>
-    </section>
-    <section class="lg-section" id="lgSecTropo" hidden>
-      <div class="lg-section-head"><h2 class="logros-section-label">Por tropo</h2><span class="lg-section-count" id="lgCountTropo"></span></div>
-      <div id="lgBarTropo"></div>
-      <div class="lg-grid" id="logrosTropoGrid"></div>
-    </section>
-    <section class="lg-section" id="lgSecDivertido" hidden>
-      <div class="lg-section-head"><h2 class="logros-section-label">Divertidos</h2><span class="lg-section-count" id="lgCountDivertido"></span></div>
-      <div id="lgBarDivertido"></div>
-      <div class="lg-grid" id="logrosDivertidoGrid"></div>
-    </section>
-    <section class="lg-section">
-      <div class="lg-section-head"><h2 class="logros-section-label">Insignias</h2><span class="lg-section-count" id="lgCountGeneral"></span></div>
-      <div id="lgBarGeneral"></div>
-      <div class="lg-grid" id="logrosGeneralGrid"><div class="logros-empty">Cargando…</div></div>
-    </section>
-    <section class="lg-section">
-      <div class="lg-section-head"><h2 class="logros-section-label">Bingo por edición</h2><span class="lg-section-count" id="lgCountBingo"></span></div>
-      <div id="lgBarBingo"></div>
-      <div class="lg-editions" id="logrosModalBody"><div class="logros-empty">Cargando…</div></div>
-    </section>
-  </div>
+  <button class="shelf-back-link" onclick="closeLogrosModal()">← Volver</button>
+  <div id="logrosHost"></div>
 </div>
 
 <!-- MIS ESTADÍSTICAS — dashboard personal de lectura -->
@@ -13999,10 +13962,10 @@ async function bingoTryClaimHito(challengeId,tipo){
   showHitoModal(tipo,challengeId);
 }
 
-// Cada edición tiene sus dos insignias: assets/logros/bingo-2027-linea.png y bingo-2027-bingo.png (para otro año basta con subir las suyas)
+// Cada edición tiene sus dos insignias: assets/logros/bingo/bingo-2027-linea.png y bingo-2027-bingo.png (para otro año basta con subir las suyas)
 function hitoImg(ch,tipo){
   const anio=(/20\d\d/.exec((ch&&(ch.nombre+' '+ch.fecha_inicio))||'')||[new Date().getFullYear()])[0];
-  return 'assets/logros/bingo-'+anio+'-'+tipo+'.png';
+  return 'assets/logros/bingo/bingo-'+anio+'-'+tipo+'.png';
 }
 const HITO_CONFIG={
   linea:{
@@ -14123,7 +14086,7 @@ async function loadLogrosCatalog(){
 const _lfTiene=(campo,...v)=>b=>(b[campo]||[]).some(x=>v.includes(x));
 const LOGROS_FIJOS=[
   ['romantica-empedernida','Genero',50,_lfTiene('genres','Romance','Comedia Romántica')],
-  ['dark-romance','Genero',25,_lfTiene('subgenres','Dark Romance')],
+  ['dark-romance','Tropo',25,_lfTiene('subgenres','Dark Romance')],
   ['fantasy-gl','Genero',25,_lfTiene('genres','Fantasía','Fantasía Urbana')],
   ['sci-fi-lover','Genero',25,_lfTiene('genres','Ciencia Ficción')],
   ['oscura','Genero',25,_lfTiene('genres','Horror','Thriller')],
@@ -14183,9 +14146,9 @@ let logroQueue=[];
 
 function showLogroHitoModal(logro){
   const card=document.getElementById('hitoCard');
-  card.className='hito-card logro'+(logroEsDestacado(logro)?'':' sobrio'); // F9.3.1: halo y destello solo para destacados
+  card.className='hito-card logro sobrio';
   document.getElementById('hitoRibbon').textContent='🏅 ¡Nuevo logro!';
-  resetHitoPinImg('assets/logros/'+logro.icono);
+  resetHitoPinImg(logroImg(logro));
   document.getElementById('hitoTitle').textContent=logro.nombre;
   document.getElementById('hitoSubtitle').textContent=logro.descripcion||'Insignia conseguida';
   document.getElementById('hitoConfetti').innerHTML='';
@@ -14231,43 +14194,16 @@ async function checkNewLogros(){
   if(!document.getElementById('hitoModal').classList.contains('open')) playNextLogroHito();
 }
 
-/* ── F9.3.1 · Presentación de logros: nombre / descripción / progreso / estado ── */
-// Un logro es "destacado" si la fila del catálogo trae destacado/destacada = true;
-// si la columna no existe, se usa esta lista de nombres raros como respaldo.
-const LOGROS_DESTACADOS_RE=/bingo|l[ií]nea|leyenda|maestr|fundador|pionera|cart[oó]n/i;
-function logroEsDestacado(l){
-  if(!l) return false;
-  const f=(l.destacado!==undefined)?l.destacado:l.destacada;
-  if(f!==undefined && f!==null) return f===true||f===1||f==='true'||f==='t';
-  return LOGROS_DESTACADOS_RE.test((l.nombre||'')+' '+(l.icono||''));
-}
-let lgFilter='all'; // all | got | pending
-const LG_ICO_CHECK='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-const LG_ICO_LOCK='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-function lgFmtDate(d){
-  if(!d) return '';
-  // FIX F9.3.2: una fecha sin hora ("2026-09-18") se interpreta en hora local (no UTC) para que no cambie de día
-  const dt=new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(d))?d+'T00:00:00':d);
-  if(isNaN(dt.getTime())) return '';
-  return dt.toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
-}
-// estados: got (conseguido) · pending (pendiente) · missed (completado en el cartón pero sin insignia)
-function lgMatchFilter(state){ return lgFilter==='all' || lgFilter===state; }
-function lgStatusHtml(state,date){
-  if(state==='got') return `<span class="lg-status got">${LG_ICO_CHECK}Conseguido</span>${date?`<span class="lg-date">${escHtml(date)}</span>`:''}`;
-  // Insignia completada pero aún sin guardar (se guarda sola al abrir el bingo)
-  // pero la insignia no se registró, no se muestra "Pendiente" (contradecía el progreso).
-  if(state==='missed') return `<span class="lg-status missed">${LG_ICO_CHECK}Completado</span><span class="lg-date">La insignia se guardará al abrir el bingo</span>`;
-  return `<span class="lg-status pending">${LG_ICO_LOCK}Pendiente</span>`;
-}
-function lgBarHtml(v,max,cls,label){
-  const pct=max?Math.min(100,Math.round(v/max*100)):0;
-  // FIX F9.3.2: cada barra lleva nombre y texto accesibles
-  return `<div class="lg-bar ${cls||''}${max&&v>=max?' full':''}" role="progressbar" aria-label="${escHtml(label||'Progreso')}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${v}" aria-valuetext="${v} de ${max}"><i style="width:${pct}%"></i></div>`;
-}
-function lgEmptyMsg(){
-  return lgFilter==='got'?'Todavía no has conseguido ninguno de este apartado.':'¡No te queda ninguno pendiente en este apartado!';
-}
+/* ── Mis logros: aquí se cuentan y se agrupan; la página la dibuja ../logros.js (la misma que en historias gráficas) ── */
+const LG_CARPETAS={ // carpeta de cada dibujo dentro de assets/logros
+  'primeros-pasos':['bienvenida','primera-valoracion','primera-valoracion-spicy','primera-ayuda-a-la-comunidad'],
+  lectura:['primera-chispa','lectora-empedernida','biblioteca-safica','leyenda-wlw','tesoro-literario','patrona-biblioteca','inmortal-lectura'],
+  genero:['romantica-empedernida','fantasy-gl','sci-fi-lover','oscura'],
+  tropo:['dark-romance','enemies-to-lovers','fake-dating','friends-to-lovers','workplace-romance','slow-burn-survivor'],
+  divertidos:['que-decida-el-destino','thai-gl-addict','lagrimas-garantizadas']
+};
+const LG_LECTURA={'primera-chispa':1,'lectora-empedernida':10,'biblioteca-safica':50,'leyenda-wlw':100,'tesoro-literario':250,'patrona-biblioteca':500,'inmortal-lectura':1000};
+const logroImg=l=>TSLogros.ruta(l.icono,LG_CARPETAS);
 // Estado de un hito de bingo en una edición. "missed" = cartón/línea completados pero sin hito registrado.
 function lgEditionState(ch,tipo){
   if(bingoHitos.some(h=>h.challenge_id===ch.id&&h.tipo===tipo)) return 'got';
@@ -14279,86 +14215,22 @@ function lgEditionState(ch,tipo){
   const done=(tipo==='linea')?(typeof bingoCheckLine==='function'&&bingoCheckLine(cas,marked)):(marked.size===cas.length);
   return done?'missed':'pending';
 }
-function lgProgresoHtml(l,got){ // cuánto llevas en los logros fijos
-  const f=logroFijo(l); if(!f||got||f.n<2||!readingStatusLoaded||!allBooks.length) return '';
-  const v=Math.min(f.n,_lfLeidos().filter(f.vale).length);
-  return `<div class="lg-prog">${lgBarHtml(v,f.n,'sm',l.nombre)}<span>${v} de ${f.n}</span></div>`;
-}
-function lgCardHtml(l){
-  const ul=userLogros.find(u=>u.logro_id===l.id);
-  const got=!!ul, star=logroEsDestacado(l);
-  return `<article class="lg-card ${got?'is-got':'is-pending'}${star?' is-star':''}">
-    <div class="lg-icon"><img src="assets/logros/${l.icono}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="lg-fallback" aria-hidden="true">🏅</span></div>
-    <div class="lg-body">
-      ${star?'<div class="lg-kicker"><span aria-hidden="true">✦</span> Destacado</div>':''}
-      <h3 class="lg-name">${escHtml(l.nombre)}</h3>
-      ${l.descripcion?`<p class="lg-desc">${escHtml(l.descripcion)}</p>`:''}
-      ${lgProgresoHtml(l,got)}
-      <div class="lg-foot">${lgStatusHtml(got?'got':'pending',lgFmtDate(ul&&ul.awarded_at))}</div>
-    </div>
-  </article>`;
-}
-function renderLogrosSummary(){
-  const host=document.getElementById('logrosSummary');
-  const fhost=document.getElementById('logrosFilters');
-  if(!host||!fhost) return;
-  const gotCat=logrosCatalog.filter(l=>userLogros.some(u=>u.logro_id===l.id)).length;
-  let totBingo=0, gotBingo=0, missed=0;
-  bingoAllChallenges.forEach(ch=>{
-    ['linea','bingo'].forEach(t=>{
-      totBingo++;
-      const st=lgEditionState(ch,t);
-      if(st==='got') gotBingo++; else if(st==='missed') missed++;
-    });
-  });
-  const total=logrosCatalog.length+totBingo, got=gotCat+gotBingo, left=total-got-missed;
-  if(!total){ host.hidden=true; fhost.hidden=true; return; }
-  host.hidden=false; fhost.hidden=false;
-  const parts=[];
-  if(left>0) parts.push(left===1?'Te queda 1 por conseguir':`Te quedan ${left} por conseguir`);
-  else parts.push(missed>0?'No te queda nada por conseguir':'¡Lo has conseguido todo!');
-  if(missed>0) parts.push(missed===1?'1 insignia pendiente de guardar':`${missed} insignias pendientes de guardar`);
-  host.innerHTML=`<div class="lg-summary-num">${got}<small> / ${total}</small></div>
-    <div class="lg-summary-body">
-      <div class="lg-summary-label">Logros conseguidos</div>
-      ${lgBarHtml(got,total,'','Logros conseguidos')}
-      <div class="lg-summary-note">${parts.join(' · ')}</div>
-    </div>`;
-  const chip=(f,label,n)=>`<button type="button" class="lg-chip" aria-pressed="${lgFilter===f}" onclick="lgSetFilter('${f}')">${label} <span>${n}</span></button>`;
-  fhost.innerHTML=chip('all','Todos',total)+chip('got','Conseguidos',got)+chip('pending','Pendientes',left);
-}
-function lgSetFilter(f){
-  lgFilter=f;
-  renderLogrosSummary();
-  renderLogrosGeneralGrid();
-  renderLogrosModal();
-  // FIX F9.3.2: los botones se repintan; se devuelve el foco al filtro activo (si no, el teclado se pierde en <body>)
-  const act=document.querySelector('#logrosFilters .lg-chip[aria-pressed="true"]');
-  if(act) act.focus({preventScroll:true});
-}
-function renderLogrosGeneralGrid(){
-  const grid=document.getElementById('logrosGeneralGrid');
-  const gridLectura=document.getElementById('logrosLecturaGrid');
-  if(!grid||!gridLectura) return;
-  const fill=(list,el,countId,barId,emptyAll,label)=>{
-    const total=list.length;
-    const done=list.filter(l=>userLogros.some(u=>u.logro_id===l.id)).length;
-    document.getElementById(countId).textContent=total?`${done} de ${total}`:'';
-    document.getElementById(barId).innerHTML=total?lgBarHtml(done,total,'sm',label):'';
-    // destacados primero (ocupan fila completa); el resto conserva el orden del catálogo
-    const shown=[...list]
-      .sort((a,b)=>(logroEsDestacado(b)?1:0)-(logroEsDestacado(a)?1:0))
-      .filter(l=>lgMatchFilter(userLogros.some(u=>u.logro_id===l.id)?'got':'pending'));
-    el.innerHTML=!total?`<div class="logros-empty">${emptyAll}</div>`
-      :shown.length?shown.map(lgCardHtml).join(''):`<div class="logros-empty">${lgEmptyMsg()}</div>`;
-  };
-  fill(logrosCatalog.filter(l=>l.categoria==='lectura'),gridLectura,'lgCountLectura','lgBarLectura','Todavía no hay insignias de lectura disponibles.','Logros de lectura conseguidos');
-  ['Genero','Tropo','Divertido'].forEach(s=>{
-    const lista=LOGROS_FIJOS.filter(f=>f.sec===s).map(f=>logrosCatalog.find(l=>l.slug===f.slug)).filter(Boolean);
-    document.getElementById('lgSec'+s).hidden=!lista.length;
-    if(lista.length) fill(lista,document.getElementById('logros'+s+'Grid'),'lgCount'+s,'lgBar'+s,'','Logros conseguidos');
-  });
-  fill(logrosCatalog.filter(l=>l.categoria!=='lectura'&&!logroFijo(l)),grid,'lgCountGeneral','lgBarGeneral','Todavía no hay insignias disponibles.','Insignias conseguidas');
+function renderLogrosPage(){
+  const leidos=_lfLeidos(), nLeidos=Object.values(myReadingStatus).filter(s=>s==='read').length;
+  const pon=(l,v,t)=>{ const u=userLogros.find(x=>x.logro_id===l.id); return {n:l.nombre,c:l.descripcion||'',f:l.frase,img:logroImg(l),got:u?(u.awarded_at||true):null,v:Math.min(v,t),t}; };
+  const clave=l=>String(l.icono||'').split('/').pop().replace(/\.png$/,''), sec=s=>LOGROS_FIJOS.filter(f=>f.sec===s).map(f=>[f,logrosCatalog.find(l=>l.slug===f.slug)]).filter(x=>x[1]).map(([f,l])=>pon(l,leidos.filter(f.vale).length,f.n));
+  const bingo=bingoAllChallenges.flatMap(ch=>{ const cas=Array.isArray(ch.casillas)?ch.casillas.length:0, van=new Set(bingoProgress.filter(p=>p.challenge_id===ch.id).map(p=>p.casilla_index)).size;
+    return ['linea','bingo'].map(tipo=>{ const e=lgEditionState(ch,tipo), h=bingoHitos.find(x=>x.challenge_id===ch.id&&x.tipo===tipo);
+      return {n:(tipo==='linea'?'Línea · ':'Cartón · ')+ch.nombre,c:tipo==='linea'?'Completa una fila, columna o diagonal':'Marca todas las casillas',img:hitoImg(ch,tipo),got:e==='got'?((h&&h.achieved_at)||true):null,
+        nota:e==='missed'?'Completado: se guarda al abrir el bingo':(ch.archivado_at||(ch.fecha_fin&&new Date(ch.fecha_fin).getTime()+2*864e5<Date.now()))?'Edición cerrada':'',v:tipo==='bingo'?Math.min(van,cas):0,t:tipo==='bingo'?cas:1}; }); });
+  TSLogros.pinta(document.getElementById('logrosHost'),{libros:true,otra:'../mangas/?panel=logros',anio:new Date().getFullYear(),fijos:[
+    {id:'pasos',t:'Primeros pasos',l:logrosCatalog.filter(l=>l.categoria!=='lectura'&&!logroFijo(l)).map(l=>pon(l,0,1))},
+    {id:'lectura',t:'Libros leídos',p:'De la primera chispa a los mil libros.',l:logrosCatalog.filter(l=>l.categoria==='lectura').sort((a,b)=>(LG_LECTURA[clave(a)]||0)-(LG_LECTURA[clave(b)]||0)).map(l=>pon(l,nLeidos,LG_LECTURA[clave(l)]||1))},
+    {id:'genero',t:'Por género',l:sec('Genero')},
+    {id:'tropo',t:'Por tropo',l:sec('Tropo')},
+    {id:'divertidos',t:'Divertidos',l:sec('Divertido')},
+    {id:'bingo',t:'Bingo',p:'Las insignias de cada edición se quedan contigo aunque llegue una nueva.',l:bingo}
+  ].filter(g=>g.l.length)});
 }
 
 let _logrosPrevState=null;
@@ -14380,20 +14252,11 @@ async function openLogrosModal(silent){
   document.querySelectorAll('main > *').forEach(el=>el.style.display='none');
   document.getElementById('logrosView').classList.add('active');
   window.scrollTo({top:0});
-  document.getElementById('logrosLecturaGrid').innerHTML='<div class="logros-empty">Cargando…</div>';
-  document.getElementById('logrosGeneralGrid').innerHTML='<div class="logros-empty">Cargando…</div>';
-  document.getElementById('logrosModalBody').innerHTML='<div class="logros-empty">Cargando…</div>';
-  // FIX F9.3.2: se vacían resumen, filtros, contadores y barras de la apertura anterior hasta que lleguen los datos
-  ['logrosSummary','logrosFilters'].forEach(id=>{const e=document.getElementById(id); if(e){e.hidden=true;e.innerHTML='';}});
-  ['lgCountLectura','lgCountGeneral','lgCountBingo'].forEach(id=>{const e=document.getElementById(id); if(e) e.textContent='';});
-  ['lgBarLectura','lgBarGeneral','lgBarBingo'].forEach(id=>{const e=document.getElementById(id); if(e) e.innerHTML='';});
+  document.getElementById('logrosHost').innerHTML='<div class="logros-empty" role="status">Cargando…</div>';
   if(!silent) viewUrlSync('logros',true,_logrosPrevState);
-  lgFilter='all';
   await Promise.all([bingoLoadHitos(), bingoLoadAllChallenges(), bingoLoadProgress(), loadLogrosCatalog(), loadUserLogros(), readingStatusLoaded?0:loadMyReadingStatus()]);
   await reclamaLogrosFijos();
-  renderLogrosSummary();
-  renderLogrosGeneralGrid();
-  renderLogrosModal();
+  renderLogrosPage();
   bingoUpdateNotifDot();
 }
 
@@ -17537,68 +17400,6 @@ function wsRegFromList(id){
   document.querySelectorAll('#wsCityPanel .ws-cp-row').forEach(b=>b.classList.toggle('is-current',b.dataset.region===id));
 }
 
-// Pinta un renglón por cada edición de bingo (pasada o presente), con sus
-// dos badges (línea/bingo) a color si se consiguieron en ESA edición
-// concreta, en gris si no. Cada edición conserva sus logros para siempre,
-// aunque llegue una edición nueva.
-function renderLogrosModal(){
-  const body=document.getElementById('logrosModalBody');
-  const countEl=document.getElementById('lgCountBingo');
-  if(!bingoAllChallenges.length){
-    body.innerHTML='<div class="logros-empty">Todavía no hay ninguna edición de bingo publicada.</div>';
-    if(countEl) countEl.textContent='';
-    const b0=document.getElementById('lgBarBingo'); if(b0) b0.innerHTML='';
-    return;
-  }
-  const STEP_DESC={
-    linea:'Completa una fila, columna o diagonal del cartón.',
-    bingo:'Marca todas las casillas del cartón.'
-  };
-  let totHitos=0, gotHitos=0;
-  const html=bingoAllChallenges.map(ch=>{
-    const datesStr=(ch.fecha_inicio||ch.fecha_fin)?`${bingoFmtDate(ch.fecha_inicio)} — ${bingoFmtDate(ch.fecha_fin)}`:'';
-    const totalCells=Array.isArray(ch.casillas)?ch.casillas.length:0;
-    const marked=new Set(bingoProgress.filter(p=>p.challenge_id===ch.id).map(p=>p.casilla_index)).size;
-    let gotHere=0;
-    const steps=['linea','bingo'].map(tipo=>{
-      const state=lgEditionState(ch,tipo);
-      const h=bingoHitos.find(x=>x.challenge_id===ch.id && x.tipo===tipo);
-      const star=(tipo==='bingo'), cfg=HITO_CONFIG[tipo];
-      totHitos++; if(state==='got'){ gotHitos++; gotHere++; }
-      if(!lgMatchFilter(state)) return '';
-      return `<div class="lg-card is-${state}${star?' is-star':''}">
-        <div class="lg-icon lg-marca"><img src="${hitoImg(ch,tipo)}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="lg-fallback" aria-hidden="true">🏅</span></div>
-        <div class="lg-body">
-          ${star?'<div class="lg-kicker"><span aria-hidden="true">✦</span> Destacado</div>':''}
-          <h4 class="lg-name">${escHtml(cfg.title)}</h4>
-          <p class="lg-desc">${STEP_DESC[tipo]}</p>
-          <div class="lg-foot">${lgStatusHtml(state,lgFmtDate(h&&h.achieved_at))}</div>
-        </div>
-      </div>`;
-    }).join('');
-    if(!steps) return '';
-    const progressHtml=ch.archivado_at?`<div class="lg-ed-progress"><div class="lg-ed-progress-row"><span>Edición cerrada</span><strong>Archivada</strong></div></div>`
-      :totalCells?`<div class="lg-ed-progress">
-        <div class="lg-ed-progress-row"><span>Casillas marcadas</span><strong>${Math.min(marked,totalCells)} de ${totalCells}</strong></div>
-        ${lgBarHtml(Math.min(marked,totalCells),totalCells,'sm','Casillas marcadas en '+(ch.nombre||'la edición'))}
-      </div>`:'';
-    return `<article class="lg-edition">
-      <header class="lg-ed-head">
-        <div>
-          <h3 class="lg-ed-name">${escHtml(ch.nombre)}</h3>
-          ${datesStr?`<div class="lg-ed-dates">${datesStr}</div>`:''}
-        </div>
-        <span class="lg-ed-count">${gotHere} de 2 hitos</span>
-      </header>
-      ${progressHtml}
-      <div class="lg-steps">${steps}</div>
-    </article>`;
-  }).join('');
-  body.innerHTML=html||`<div class="logros-empty">${lgEmptyMsg()}</div>`;
-  if(countEl) countEl.textContent=totHitos?`${gotHitos} de ${totHitos}`:'';
-  const barEl=document.getElementById('lgBarBingo');
-  if(barEl) barEl.innerHTML=totHitos?lgBarHtml(gotHitos,totHitos,'sm','Hitos de bingo conseguidos'):'';
-}
 
 async function bingoLoadProgress(){
   try{
@@ -20337,6 +20138,7 @@ body #booksContainer .book-cover-wrap,.rec-item-cover,.similar-item-cover{box-sh
   #booksContainer .guest-note-in{display:flex;grid-column:1/-1;margin:.2rem 0 .4rem;padding:.9rem 0;border:0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);border-radius:0;background:none}
 }
 </style>
+<script src="../logros.js?v=1"></script>
 <script src="../comun.js?v=15"></script>
 </body>
 </html>

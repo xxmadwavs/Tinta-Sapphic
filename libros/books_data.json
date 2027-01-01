@@ -25550,13 +25550,13 @@
     "subgenres": [
       "Queer",
       "Autodescubrimiento",
-      "Familia",
-      "Baihee 🐉"
+      "Familia"
     ],
     "identidades": [
       "Butch"
     ],
     "characters": [],
+    "protagonistas": [],
     "dinamicas": [],
     "tropes": [
       "Unrequited Love",
@@ -25596,11 +25596,13 @@
     "sagaName": "Tríptic",
     "sagaNum": 1,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -29776,29 +29778,24 @@
     "wattpad": null,
     "ship": [],
     "genres": [
-      "Paranormal",
       "Romance",
-      "Acción",
-      "Aventura",
       "Fantasía Urbana",
-      "Drama",
+      "Paranormal",
       "Fantasía"
     ],
     "subgenres": [
-      "Queer",
       "Sobrenatural",
-      "Familia",
-      "Magia",
-      "Autodescubrimiento",
-      "Baihee 🐉",
-      "Crimen"
+      "Magia"
     ],
     "identidades": [
       "Femme"
     ],
     "characters": [
       "Cazadora",
-      "Empresaria"
+      "Empresaria",
+      "Vampira",
+      "Bruja",
+      "Mujer Lobo"
     ],
     "protagonistas": [
       {
@@ -29953,11 +29950,13 @@
     "sagaName": "Dusk Queen",
     "sagaNum": 1,
     "source": "other",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -29978,22 +29977,12 @@
     "wattpad": null,
     "ship": [],
     "genres": [
-      "Paranormal",
       "Romance",
-      "Acción",
-      "Aventura",
-      "Fantasía Urbana",
-      "Drama",
-      "Fantasía"
+      "Fantasía",
+      "Fantasía Urbana"
     ],
     "subgenres": [
-      "Queer",
-      "Sobrenatural",
-      "Familia",
-      "Magia",
-      "Baihee 🐉",
-      "Autodescubrimiento",
-      "Crimen"
+      "Sobrenatural"
     ],
     "identidades": [
       "Femme"
@@ -30138,11 +30127,13 @@
     "sagaName": "Dusk Queen",
     "sagaNum": 2,
     "source": "other",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -36536,20 +36527,7 @@
       "Acción"
     ],
     "subgenres": [
-      "Queer",
-      "Magia",
-      "Sobrenatural",
-      "Autodescubrimiento",
-      "Universidad",
-      "Familia",
-      "Crimen",
-      "Baihee 🐉",
-      "Mafia",
-      "BDSM",
-      "Poliamor",
-      "WhyChoose",
-      "GL Thai 🇹🇭",
-      "Reencarnación"
+      "Sobrenatural"
     ],
     "identidades": [
       "Femme",
@@ -36654,11 +36632,13 @@
     "sagaName": "Cómo conquistar a una bruja",
     "sagaNum": 1,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -36687,7 +36667,6 @@
       "Aventura"
     ],
     "subgenres": [
-      "Baihee 🐉",
       "Sobrenatural",
       "Crimen",
       "Familia",
@@ -36783,11 +36762,13 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -36814,7 +36795,6 @@
       "Comedia Romántica"
     ],
     "subgenres": [
-      "Baihee 🐉",
       "Autodescubrimiento",
       "Queer",
       "Familia"
@@ -36908,11 +36888,13 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -38404,7 +38386,6 @@
       "Comedia Romántica"
     ],
     "subgenres": [
-      "Baihee 🐉",
       "Familia",
       "Autodescubrimiento",
       "Navidad",
@@ -38494,15 +38475,17 @@
     "spicy": 3,
     "rapidez_romance": 3,
     "formato": "Saga",
-    "adaptacion": "Tiene película",
+    "adaptacion": null,
     "sagaName": "Hermanas Merriweather",
     "sagaNum": 1,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -50234,7 +50217,6 @@
       "Psicológico"
     ],
     "subgenres": [
-      "Baihee 🐉",
       "Crimen",
       "Queer",
       "Familia",
@@ -50345,6 +50327,7 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -50357,6 +50340,7 @@
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -50528,7 +50512,6 @@
     ],
     "subgenres": [
       "Erótica",
-      "Baihee 🐉",
       "Queer",
       "Autodescubrimiento"
     ],
@@ -50608,6 +50591,7 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -50620,6 +50604,7 @@
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -50647,7 +50632,6 @@
       "New Adult"
     ],
     "subgenres": [
-      "Baihee 🐉",
       "Erótica",
       "Familia",
       "Queer",
@@ -51616,7 +51600,6 @@
       "Drama"
     ],
     "subgenres": [
-      "Baihee 🐉",
       "Erótica",
       "Queer",
       "Familia",
@@ -51725,6 +51708,7 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -51737,6 +51721,7 @@
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -54192,18 +54177,10 @@
       "Romance",
       "Contemporánea",
       "Comedia Romántica",
-      "Juvenil"
+      "Juvenil",
+      "YA"
     ],
-    "subgenres": [
-      "Queer",
-      "Autodescubrimiento",
-      "Familia",
-      "Baihee 🐉",
-      "BDSM",
-      "Mafia",
-      "Omegaverse",
-      "Universidad"
-    ],
+    "subgenres": [],
     "identidades": [],
     "characters": [
       "Estudiante"
@@ -54274,7 +54251,10 @@
     "idioma_original": "Español",
     "pais_origen": null,
     "ambientacion": [],
-    "content_warnings": [],
+    "content_warnings": [
+      "Infidelidad",
+      "Muerte de un Ser Querido"
+    ],
     "spicy": 3,
     "rapidez_romance": 3,
     "formato": "Dúo",
@@ -54282,6 +54262,7 @@
     "sagaName": "Echo",
     "sagaNum": 1,
     "source": "other",
+    "traduccion": null,
     "editions": [
       {
         "lang": "EN",
@@ -54294,6 +54275,7 @@
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -57414,22 +57396,12 @@
     "wattpad": null,
     "ship": [],
     "genres": [
-      "Fantasía",
-      "Fantasía Urbana",
-      "Paranormal",
       "Romance",
-      "Drama"
+      "Fantasía",
+      "Contemporánea"
     ],
     "subgenres": [
-      "Queer",
-      "Familia",
-      "Crimen",
-      "Dark Romance",
-      "BDSM",
-      "Baihee 🐉",
-      "Omegaverse",
-      "Universidad",
-      "Small Town"
+      "Interracial"
     ],
     "identidades": [],
     "characters": [
@@ -57485,11 +57457,13 @@
     "sagaName": "The Twisted Trilogy",
     "sagaNum": 1,
     "source": "other",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -64323,7 +64297,6 @@
       "Familia",
       "Autodescubrimiento",
       "Navidad",
-      "Baihee 🐉",
       "Bisexual",
       "Interracial",
       "Segunda Oportunidad"
@@ -64418,11 +64391,13 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -64451,7 +64426,6 @@
       "Queer",
       "Familia",
       "Autodescubrimiento",
-      "Baihee 🐉",
       "Segunda Oportunidad",
       "Bisexual",
       "Interracial"
@@ -64567,11 +64541,13 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -65495,23 +65471,11 @@
     "ship": [],
     "genres": [
       "Romance",
-      "YA",
       "Contemporánea",
-      "Comedia Romántica",
-      "Juvenil"
+      "YA"
     ],
     "subgenres": [
-      "Queer",
-      "Bisexual",
-      "Autodescubrimiento",
-      "Familia",
-      "Coming Out",
-      "Baihee 🐉",
-      "BDSM",
-      "Dark Romance",
-      "Mafia",
-      "Omegaverse",
-      "Universidad"
+      "Segunda Oportunidad"
     ],
     "identidades": [
       "Femme"
@@ -65552,7 +65516,9 @@
       "Friends to Lovers",
       "Jealousy Trope",
       "Hurt/Comfort",
-      "Rivals to Lovers"
+      "Rivals to Lovers",
+      "Second Chance Romance",
+      "Slow Burn"
     ],
     "edad": [
       "Young Adult (15–18)"
@@ -65593,7 +65559,9 @@
       "Bangladés"
     ],
     "ambientacion": [],
-    "content_warnings": [],
+    "content_warnings": [
+      "Misoginia"
+    ],
     "spicy": 1,
     "rapidez_romance": 3,
     "formato": null,
@@ -65601,11 +65569,13 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "other",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -81168,7 +81138,6 @@
     ],
     "subgenres": [
       "Viaje en el Tiempo",
-      "Baihee 🐉",
       "Autodescubrimiento",
       "Bisexual",
       "Interracial",
@@ -81240,6 +81209,7 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -81252,6 +81222,7 @@
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -92248,22 +92219,14 @@
     "cover": "https://s3.amazonaws.com/romance.io/books/large/68a819b9362aa78eac9af1d4.jpg",
     "synopsis": "Once mujeres muy diferentes.\n\n¿Lo único que todas tienen en común?\n\nSus deseos.\n\nSumérgete en las aventuras liberadoras de estas mujeres en esta nueva y apasionante colección de cinco relatos eróticos de AL Brooks.\n\nCompañeras de trabajo rivales aprovechan al máximo un apartamento de la empresa. Una jefa tensa sorprende a sus subordinadas en los archivos del sótano y descubre que hay espacio para una más en su juego.\n\nUna mujer mayor comparte un secreto apasionado con su amante más joven, mientras que el seguro de sí mismo dueño de una empresa de marketing cumple una antigua fantasía sobre su exjefe.\n\nY una mujer que trabaja en el turno de noche de la oficina obtiene mucho más de lo que esperaba cuando por casualidad mira por la ventana...",
     "pages": 136,
-    "isbn": null,
+    "isbn": "9783911675048",
     "wattpad": null,
     "ship": [],
     "genres": [
       "Romance",
       "Contemporánea"
     ],
-    "subgenres": [
-      "Erótica",
-      "Queer",
-      "Baihee 🐉",
-      "BDSM",
-      "Bisexual",
-      "Universidad",
-      "Poliamor"
-    ],
+    "subgenres": [],
     "identidades": [
       "Ice Queen",
       "Andrógina",
@@ -92427,6 +92390,7 @@
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -94553,7 +94517,7 @@
     "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1523824160i/39856960.jpg",
     "synopsis": "En este infierno dorado adorado negro despídete m/i muy hermosa m/i muy fuerte m/i muy indomable m/i muy sabia m/i muy feroz m/i muy dulce m/i muy amada, de lo que ellas llaman sucedido, ninguna lo ignora, no tiene hasta ahora nombre; que ellas lo busquen si tienen absoluta necesidad, que se lancen a un asalto de hermosas rivalidades, del cual y/o m/e desintereso casi completamente mientras que tú puedes con voz de sirena suplicarle a alguna de brillantes rodillas que acuda en tu ayuda.\n\nPero, lo sabes, ninguna podrá soportar verte con los ojos revulsionados los párpados recortados tus intestinos amarillos humeantes extendidos en las palmas de tus manos tu lengua escupida fuera de tu boca los largos hilillos verdes de tu bilis deslizándose sobre tus senos, ni una podrá soportar el oír tu risa baja frenética insistente. El estallido de tus dientes tu alegría tu dolor la vida secreta de tus vísceras tu sangre tus arterias tus venas tus huesos habitáculos tus órganos tus nervios su estallido su brote la muerte la lenta descomposición la peste la devoración por los gusanos tu cráneo abierto, todo le será de igual modo insoportable.",
     "pages": 155,
-    "isbn": "8485081102",
+    "isbn": "9788485081103",
     "wattpad": null,
     "ship": [],
     "genres": [
@@ -94570,7 +94534,6 @@
       "Queer",
       "Autodescubrimiento",
       "Erótica",
-      "Baihee 🐉",
       "Mitología"
     ],
     "identidades": [
@@ -94604,11 +94567,13 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -95059,10 +95024,8 @@
       "Drama"
     ],
     "subgenres": [
-      "Baihee 🐉",
       "Queer",
-      "Universidad",
-      "Coming Out"
+      "Universidad"
     ],
     "identidades": [
       "Femme"
@@ -95158,6 +95121,7 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -95170,6 +95134,7 @@
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -95752,8 +95717,7 @@
     "subgenres": [
       "Queer",
       "Familia",
-      "Crimen",
-      "Baihee 🐉"
+      "Crimen"
     ],
     "identidades": [
       "Butch",
@@ -95842,6 +95806,7 @@
     "sagaName": "Ciudad sumergida",
     "sagaNum": 2,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -95854,6 +95819,7 @@
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -100095,11 +100061,7 @@
     ],
     "subgenres": [
       "Deporte",
-      "Queer",
-      "Crimen",
-      "Universidad",
-      "Coming Out",
-      "Baihee 🐉"
+      "Segunda Oportunidad"
     ],
     "identidades": [
       "Femme"
@@ -100146,7 +100108,8 @@
       "Fake Relationship",
       "Forbidden Love",
       "Second Chance Romance",
-      "Hurt/Comfort"
+      "Hurt/Comfort",
+      "Friends with Benefits"
     ],
     "edad": [
       "25–39",
@@ -100225,7 +100188,9 @@
       "Abuso Sexual",
       "Misoginia",
       "Trauma Religioso",
-      "Queerofobia / LGTBfobia"
+      "Queerofobia / LGTBfobia",
+      "Maltrato Físico",
+      "Abandono"
     ],
     "spicy": 3,
     "rapidez_romance": null,
@@ -131775,25 +131740,16 @@
       "Romance",
       "Contemporánea",
       "Comedia Romántica",
-      "Drama",
       "New Adult"
     ],
     "subgenres": [
-      "Queer",
-      "Música",
-      "Celebridad",
-      "Autodescubrimiento",
-      "Coming Out",
       "Bisexual",
-      "Familia",
-      "Baihee 🐉",
-      "GL Thai 🇹🇭",
-      "Omegaverse",
-      "Mafia",
-      "Poliamor"
+      "Segunda Oportunidad"
     ],
     "identidades": [
-      "Femme"
+      "Femme",
+      "Bisexual",
+      "Ice Queen"
     ],
     "characters": [
       "Cantante",
@@ -131839,7 +131795,11 @@
       "Only One Bed",
       "Friends with Benefits",
       "Age Gap",
-      "WhyChoose"
+      "WhyChoose",
+      "Found Family",
+      "Hurt/Comfort",
+      "Secret Relationship",
+      "Second Chance Romance"
     ],
     "edad": [
       "New Adult (18–24)"
@@ -131906,7 +131866,8 @@
     "ambientacion": [],
     "content_warnings": [
       "Enfermedad Mental",
-      "Vergüenza Sexual (Slut Shaming)"
+      "Vergüenza Sexual (Slut Shaming)",
+      "Abandono"
     ],
     "spicy": 4,
     "rapidez_romance": 3,
@@ -136172,60 +136133,11 @@
     "ship": [],
     "genres": [
       "Romance",
-      "Fantasía Urbana",
-      "Fantasía",
-      "Acción",
-      "Aventura",
-      "Drama",
-      "Dark Academia",
-      "Gótico",
-      "Ciencia Ficción",
-      "Contemporánea",
-      "Distopía",
-      "Ensayo",
-      "Filosofía",
-      "Histórica",
-      "Horror",
-      "Juvenil",
-      "Misterio",
-      "No Ficción",
-      "Paranormal",
-      "Psicológico",
-      "Thriller",
-      "YA"
+      "Fantasía"
     ],
     "subgenres": [
-      "Dark Romance",
-      "Erótica",
-      "BDSM",
       "Magia",
-      "Amnesia",
-      "Autodescubrimiento",
-      "Baihee 🐉",
-      "Bullying",
-      "Celebridad",
-      "Coming of Age",
-      "Coming Out",
-      "Crimen",
-      "Deporte",
-      "Familia",
-      "Feminismo",
-      "GL Thai 🇹🇭",
-      "Mafia",
-      "Mitología",
-      "Música",
-      "Navidad",
-      "Omegaverse",
-      "Poesía",
-      "Poliamor",
-      "Queer",
-      "Reality Show",
-      "Segunda Oportunidad",
-      "Small Town",
-      "Sobrenatural",
-      "Universidad",
-      "Viaje en el Tiempo",
-      "Wattpad"
+      "Sobrenatural"
     ],
     "identidades": [
       "Femme",
@@ -136236,7 +136148,8 @@
       "Espíritu / Fantasma",
       "Profesora",
       "Política",
-      "Oficios / Mecánica"
+      "Oficios / Mecánica",
+      "Ángel"
     ],
     "protagonistas": [
       {
@@ -137011,55 +136924,12 @@
     "wattpad": null,
     "ship": [],
     "genres": [
-      "Romance",
       "Fantasía",
-      "Contemporánea",
-      "Acción",
-      "Drama",
-      "Misterio",
-      "Paranormal",
-      "Thriller",
-      "Ciencia Ficción",
-      "Comedia Romántica",
-      "Dark Academia",
-      "Distopía",
-      "Gótico",
-      "Histórica",
-      "Horror",
-      "Juvenil",
-      "New Adult",
-      "YA"
+      "Romance",
+      "Paranormal"
     ],
     "subgenres": [
-      "Amnesia",
-      "Autodescubrimiento",
-      "Baihee 🐉",
-      "Bullying",
-      "Celebridad",
-      "Coming of Age",
-      "Coming Out",
-      "Crimen",
-      "Dark Romance",
-      "Deporte",
-      "Familia",
-      "Feminismo",
-      "GL Thai 🇹🇭",
-      "Mafia",
-      "Magia",
-      "Mitología",
-      "Música",
-      "Navidad",
-      "Omegaverse",
-      "Poesía",
-      "Poliamor",
-      "Queer",
-      "Reality Show",
-      "Segunda Oportunidad",
-      "Small Town",
-      "Sobrenatural",
-      "Universidad",
-      "Viaje en el Tiempo",
-      "Wattpad"
+      "Sobrenatural"
     ],
     "identidades": [
       "Femme"
@@ -137185,13 +137055,6 @@
         "ciudad": "Allentown",
         "localidad": null,
         "lugares": []
-      },
-      {
-        "pais": "Albania",
-        "region": null,
-        "ciudad": null,
-        "localidad": null,
-        "lugares": []
       }
     ],
     "epoca": "Contemporánea",
@@ -137205,7 +137068,12 @@
     "pais_origen": null,
     "ambientacion": [],
     "content_warnings": [
-      "Secuestro / Cautiverio"
+      "Secuestro / Cautiverio",
+      "Violencia sobre Personajes Secundarios",
+      "Maltrato Físico",
+      "Abuso Infantil",
+      "Trauma Mental",
+      "Violencia Gráfica"
     ],
     "spicy": 4,
     "rapidez_romance": 4,
@@ -138808,64 +138676,19 @@
     "ship": [],
     "genres": [
       "Fantasía",
-      "Fantasía Urbana",
       "Romance",
-      "Aventura",
-      "Comedia Romántica",
-      "Drama",
-      "Misterio",
-      "Contemporánea",
-      "Acción",
-      "Ciencia Ficción",
-      "Dark Academia",
-      "Distopía",
-      "Ensayo",
-      "Filosofía",
-      "Gótico",
-      "Histórica",
-      "Horror",
-      "Juvenil",
-      "No Ficción",
-      "Paranormal",
-      "Psicológico",
-      "Thriller"
+      "Comedia Romántica"
     ],
     "subgenres": [
       "Magia",
       "Small Town",
-      "Queer",
-      "Autodescubrimiento",
-      "Familia",
-      "Sobrenatural",
-      "Amnesia",
-      "Baihee 🐉",
-      "BDSM",
-      "Bisexual",
-      "Bullying",
-      "Celebridad",
-      "Coming of Age",
-      "Coming Out",
-      "Crimen",
-      "Dark Romance",
-      "Deporte",
-      "Feminismo",
-      "GL Thai 🇹🇭",
-      "Mafia",
-      "Mitología",
-      "Música",
-      "Navidad",
-      "No Binarie",
-      "Omegaverse",
-      "Poesía",
-      "Poliamor",
-      "Reality Show",
-      "Segunda Oportunidad",
-      "Universidad",
-      "Viaje en el Tiempo",
-      "Wattpad"
+      "Bisexual"
     ],
     "identidades": [
-      "Femme"
+      "Femme",
+      "Ice Queen",
+      "Bisexual",
+      "Sunshine"
     ],
     "characters": [
       "Bruja",
@@ -138951,7 +138774,8 @@
       "Toaster Oven",
       "Unrequited Love",
       "Vacation Romance",
-      "WhyChoose"
+      "WhyChoose",
+      "Rich / Poor Romance"
     ],
     "edad": [
       "New Adult (18–24)"
@@ -139028,7 +138852,12 @@
       "Estados Unidos"
     ],
     "ambientacion": [],
-    "content_warnings": [],
+    "content_warnings": [
+      "Trastornos Alimentarios",
+      "Enfermedad Mental",
+      "Trauma Mental",
+      "Misoginia"
+    ],
     "spicy": 1,
     "rapidez_romance": 2,
     "formato": "Único",

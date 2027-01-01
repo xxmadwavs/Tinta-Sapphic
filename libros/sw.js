@@ -10,7 +10,7 @@
    - NO toca nada más: Supabase, autenticación, Google Fonts, CDN, admin.html,
      peticiones POST/Range... pasan directas a la red sin pasar por la caché.
    - Nunca borra datos del usuario: solo gestiona sus propias cachés (prefijo del scope). */
-const VERSION = '1.3.0';
+const VERSION = '1.4.0';
 
 const SCOPE  = self.registration.scope;       // p. ej. https://xxmadwavs.github.io/Tinta-Sapphic-La-Estanteria/
 const PREFIX = 'ts::' + SCOPE + '::';         // distinto en cada despliegue
@@ -25,7 +25,7 @@ const CSS_URL  = CSS_PATH + '?v=8';           // mismo ?v= que en el <link> de i
 const REQUIRED = [INDEX_PATH, CSS_URL];       // si falla, la instalación se reintenta
 const SHELL    = ['../manifest.webmanifest', '../icons/icon-192.png']; // best-effort
 const DATA     = ['books_data.json', 'world_map_data.json', 'world_cities_data.json', 'world_regions_data.json', 'world_countries_data.json'];
-const COMUN    = ['../comun.css', '../comun.js', '../estilos.css'].map(f => new URL(f, SCOPE).href); // cabecera y colores, compartidos con toda la web
+const COMUN    = ['../comun.css', '../comun.js', '../logros.js', '../estilos.css'].map(f => new URL(f, SCOPE).href); // cabecera y colores, compartidos con toda la web
 const STATIC_PREFIXES = ['assets/', 'sellos/'];
 const STATIC_FILES    = [];
 
