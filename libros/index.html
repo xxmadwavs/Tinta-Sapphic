@@ -3029,6 +3029,10 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
         <button class="dd-btn" onclick="toggleDD('ddPace')" title="Rapidez del romance">Rapidez <span class="dd-count" id="cntPace" style="display:none">0</span><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></button>
         <div class="dd-panel rs-panel" id="listPace"></div>
       </div>
+      <div class="dd-wrap auth-only" id="ddTears">
+        <button class="dd-btn" onclick="toggleDD('ddTears')" title="Lágrimas: cuánto hace llorar">Lágrimas <span class="dd-count" id="cntTears" style="display:none">0</span><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></button>
+        <div class="dd-panel rs-panel" id="listTears"></div>
+      </div>
       <div id="leidoFilter">
         <button class="dd-btn" id="btnNoLeido" onclick="toggleNoLeido()" title="Mostrar libros que aún no he marcado como leídos">📖 No leído</button>
       </div>
@@ -4687,6 +4691,7 @@ const ICO={
   mapa:_ico('<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/>'),
   chile:_ico('<path class="rell" d="M12.6 8.3c1.7-1.8 4.7-1.7 6 .2.8 5.6-4.9 11.3-15.1 12 5.4-2.4 7.4-6 9.1-12.2z"/><path d="M15.8 7.1c-.1-2 .9-3.4 2.7-3.9"/>'),
   rayo:_ico('<path class="rell" d="M13.2 3 5.5 13.6h5.6L10 21l8-10.8h-5.8z"/>'),
+  gota:_ico('<path class="rell" d="M12 3.2c3.6 4.5 6 7.7 6 11a6 6 0 0 1-12 0c0-3.3 2.4-6.5 6-11z"/>'),
   nada:_ico('<circle cx="12" cy="12" r="8"/><path d="m6.5 6.5 11 11"/>'),
   tarta:_ico('<path d="M4 20h16v-6.5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2zM4 16c1.3 1.2 2.7 1.2 4 0s2.7-1.2 4 0 2.7 1.2 4 0 2.7-1.2 4 0M12 11.5V8M12 5v.01"/>'),
   corazon:_ico('<path d="M12 20S4 15 4 9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.3C20 15 12 20 12 20z"/>'),
@@ -4704,9 +4709,11 @@ const SPICY_UNKNOWN_ICON  = ICO.duda;
    Solo se lee el campo del registro: nunca se deduce de spicy, género, sinopsis ni otros datos. */
 const RAPIDEZ_LABELS=['Sin romance','Slow burn extremo','Lento','Progresivo','Rápido','Instalove'];
 const RAPIDEZ_DESCS =['El romance no llega a desarrollarse','Muy lento; la tensión tarda en resolverse','Se construye con calma a lo largo del libro','Ritmo medio, equilibrado','Se enamoran pronto','Inmediato; la relación arranca desde el principio'];
+const LAGRIMAS_LABELS=["Ni una lágrima", "Un pellizco", "Nudo en la garganta", "Ojos llorosos", "A moco tendido", "Destrozada"];
+const LAGRIMAS_DESCS =["No es un libro triste", "Algún momento te toca un poco", "Emociona, pero aguantas", "Se te escapa alguna lágrima", "Lloras en más de una escena", "Te deja rota varios días"];
 // Devuelve un entero 0–5 o null (campo ausente, vacío o inválido → null; el 0 es un valor válido distinto de null).
-function rapidezRomance(b){
-  let v=b?b.rapidez_romance:null;
+const rapidezRomance=b=>nivel05(b&&b.rapidez_romance), lagrimasLibro=b=>nivel05(b&&b.lagrimas);
+function nivel05(v){
   if(v===null||v===undefined||typeof v==='boolean') return null;
   if(typeof v==='string'){ v=v.trim(); if(!/^\d+$/.test(v)) return null; v=Number(v); }
   return (typeof v==='number'&&Number.isInteger(v)&&v>=0&&v<=5)?v:null;
@@ -5980,7 +5987,8 @@ async function loadBooks(){
     sbFetchAll('ratings','book_id,score,score_exact',q=>q.order('book_id').order('user_id')),
     sbFetchAll('spicy_votes','book_id,level',q=>q.order('book_id').order('user_id')),
     sbFetchAll('community_tags','book_id,tag_type,tag_value',q=>q.order('book_id').order('user_id').order('tag_type').order('tag_value')),
-    sbFetchAll('rapidez_romance_votes','book_id,rapidez',q=>q.order('book_id').order('user_id'))
+    sbFetchAll('rapidez_romance_votes','book_id,rapidez',q=>q.order('book_id').order('user_id')),
+    sbFetchAll('lagrimas_votes','book_id,lagrimas',q=>q.order('book_id').order('user_id'))
   ]);
   _communityP.catch(()=>{}); // evita «unhandled rejection» si el JSON falla y se sale antes
   try{
@@ -6011,11 +6019,11 @@ async function loadBooks(){
   // FIX rendimiento — antes se esperaba aquí a bajar TODAS las valoraciones, votos spicy y tags de TODA la comunidad (decenas de
   // peticiones seguidas) antes de pintar nada. Ahora el catálogo se pinta en cuanto llegan los libros y estos datos se aplican
   // al terminar, en segundo plano (_applyCommunityData → _onCommunityLoaded repinta).
-  _communityP.then(([rData,svData,ctData,rvData])=>{ _applyCommunityData(rData,svData,ctData,rvData); _onCommunityLoaded(); })
+  _communityP.then(([rData,svData,ctData,rvData,lvData])=>{ _applyCommunityData(rData,svData,ctData,rvData,lvData); _onCommunityLoaded(); })
     .catch(e=>console.warn('[comunidad] no se pudieron cargar valoraciones/tags',e));
 }
 
-function _applyCommunityData(rData,svData,ctData,rvData){
+function _applyCommunityData(rData,svData,ctData,rvData,lvData){
   ratingsMap={};
   if(rData){
     const acc={}; let skipped=0;
@@ -6041,6 +6049,12 @@ function _applyCommunityData(rData,svData,ctData,rvData){
     const g={};
     rvData.forEach(r=>{ if(_rvValid(r.rapidez)){ (g[r.book_id]||(g[r.book_id]=[])).push(r.rapidez); } });
     Object.entries(g).forEach(([id,v])=>{ rapidezMap[id]={avg:v.reduce((a,b)=>a+b,0)/v.length,count:v.length}; });
+  }
+  lagrimasMap={};
+  if(lvData){
+    const g={};
+    lvData.forEach(r=>{ if(_rvValid(r.lagrimas)){ (g[r.book_id]||(g[r.book_id]=[])).push(r.lagrimas); } });
+    Object.entries(g).forEach(([id,v])=>{ lagrimasMap[id]={avg:v.reduce((a,b)=>a+b,0)/v.length,count:v.length}; });
   }
   communityTagsMap={}; protTagsMap={}; protAgeVotes={};
   if(ctData){
@@ -6174,6 +6188,11 @@ function effectivePace(b){
   if(pv&&pv.count>=1) return Math.round(pv.avg); // con votos manda la media de las lectoras; sin votos, la editorial
   return rapidezRomance(b);
 }
+let lagrimasMap={}; // igual que rapidezMap
+function effectiveTears(b){
+  const lv=lagrimasMap[b.id];
+  return lv&&lv.count>=1?Math.round(lv.avg):lagrimasLibro(b);
+}
 function rfBooks(){ return booksOfSection(activeSection); }
 const RF={
   year:{wrap:'ddYear',panel:'listYear',cnt:'cntYear',param:'yearR',title:'Año de publicación',pill:'Año',step:1,ticks:false,
@@ -6190,7 +6209,10 @@ const RF={
     caption:(a,b)=>(a===b?RF.rating.fmt(a):RF.rating.fmt(a)+' – '+RF.rating.fmt(b))+' ★ de media',unkLabel:'Incluir libros sin valoraciones'},
   pace:{wrap:'ddPace',panel:'listPace',cnt:'cntPace',param:'paceR',title:'Rapidez del romance',pill:'Rapidez',step:1,ticks:true,
     get:effectivePace,bounds:()=>[0,5],fmt:v=>String(v),
-    caption:(a,b)=>a===b?(a+'/5 '+RAPIDEZ_LABELS[a]):(a+'/5 '+RAPIDEZ_LABELS[a]+' → '+b+'/5 '+RAPIDEZ_LABELS[b]),unkLabel:'Incluir libros sin rapidez definida'}
+    caption:(a,b)=>a===b?(a+'/5 '+RAPIDEZ_LABELS[a]):(a+'/5 '+RAPIDEZ_LABELS[a]+' → '+b+'/5 '+RAPIDEZ_LABELS[b]),unkLabel:'Incluir libros sin rapidez definida'},
+  tears:{wrap:'ddTears',panel:'listTears',cnt:'cntTears',param:'tearsR',title:'Lágrimas',pill:'Lágrimas',step:1,ticks:true,
+    get:effectiveTears,bounds:()=>[0,5],fmt:v=>String(v),
+    caption:(a,b)=>a===b?(a+'/5 '+LAGRIMAS_LABELS[a]):(a+'/5 '+LAGRIMAS_LABELS[a]+' → '+b+'/5 '+LAGRIMAS_LABELS[b]),unkLabel:'Incluir libros sin lágrimas definidas'}
 };
 function rfUnk(key){ return key==='spicy'?!!filters.spicyUnknown:!!filters.runk[key]; }
 function rfSetUnk(key,v){ if(key==='spicy') filters.spicyUnknown=!!v; else filters.runk[key]=!!v; }
@@ -7962,6 +7984,259 @@ function attachBpRapidezEvents(){
   });
 }
 
+/* ══════════════════════════════════════════════════════════════
+   LÁGRIMAS — cuánto hace llorar el libro, de 0 a 5. Funciona igual que la rapidez del romance (bloque de arriba):
+   tabla public.lagrimas_votes (un voto por lectora y libro) y, sin votos, el campo «lagrimas» de books_data.json.
+   ── */
+const LGR_TABLE='lagrimas_votes';
+let lgr={bookId:null,userId:null,status:'idle',avg:null,count:0,mine:null,pending:-1,saving:false,msg:'',msgType:'',seq:0,infoOpen:false};
+function _lgrValid(n){ return Number.isInteger(n)&&n>=0&&n<=5; }
+function _lgrErrText(err){
+  const m=String((err&&err.message)||err||''), c=String((err&&err.code)||'');
+  if(/failed to fetch|networkerror|network request failed|load failed|timeout|abort|sin conexi[oó]n|offline/i.test(m)||(err&&err.status===0)||(typeof navigator!=='undefined'&&navigator.onLine===false))
+    return 'Sin conexión con el servidor. Tu voto no se ha guardado; puedes reintentarlo.';
+  if(c==='PGRST301'||/jwt|not authenticated/i.test(m)) return 'Tu sesión ha caducado. Inicia sesión de nuevo para votar.';
+  if(c==='42501'||/row-level security|permission denied/i.test(m)) return 'No tienes permiso para guardar este voto.';
+  if(c==='23514') return 'Valor no válido: las lágrimas deben ser un número de 0 a 5.';
+  return 'No se pudo guardar el voto. Inténtalo de nuevo.';
+}
+// Todas las votaciones del libro (paginado; lanza error si falla: aquí NO se usa sbFetchAll porque oculta los errores).
+async function _lgrFetchStats(bookId){
+  let all=[], from=0;
+  for(;;){
+    const {data,error}=await sb.from(LGR_TABLE).select('lagrimas').eq('book_id',bookId).order('id').range(from,from+999);
+    if(error) throw error;
+    if(!data||!data.length) break;
+    all=all.concat(data);
+    if(data.length<1000) break;
+    from+=1000;
+  }
+  const vals=all.map(r=>r.lagrimas).filter(_lgrValid);
+  return {count:vals.length, avg:vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null};
+}
+async function _lgrFetchMine(bookId,userId){
+  const {data,error}=await sb.from(LGR_TABLE).select('lagrimas').eq('book_id',bookId).eq('user_id',userId).maybeSingle();
+  if(error) throw error;
+  return (data&&_lgrValid(data.lagrimas))?data.lagrimas:null;
+}
+function _lgrSame(bookId,userId){ return lgr.bookId===bookId&&lgr.userId===userId&&activeBook&&activeBook.id===bookId; }
+async function lgrLoad(quiet){
+  const bookId=lgr.bookId, userId=lgr.userId, seq=++lgr.seq;
+  if(!quiet){ lgr.status='loading'; lgrRender(); }
+  try{
+    const [st,mine]=await Promise.all([_lgrFetchStats(bookId), userId?_lgrFetchMine(bookId,userId):Promise.resolve(null)]);
+    if(seq!==lgr.seq||!_lgrSame(bookId,userId)) return;          // respuesta obsoleta (otro libro / otra sesión / otra carga)
+    const changed=lgr.status!=='ready'||lgr.avg!==st.avg||lgr.count!==st.count||(!lgr.saving&&lgr.mine!==mine);
+    lgr.avg=st.avg; lgr.count=st.count; if(!lgr.saving) lgr.mine=mine; lgr.status='ready';
+    if(st.count>0) lagrimasMap[bookId]={avg:st.avg,count:st.count}; else delete lagrimasMap[bookId]; // el filtro Lágrimas del catálogo usa la misma media
+    if(changed) lgrRender();
+  }catch(err){
+    if(seq!==lgr.seq||!_lgrSame(bookId,userId)) return;
+    if(quiet) return;                                           // refresco silencioso: se conserva lo ya mostrado
+    console.warn('[lágrimas] carga',err); lgr.status='error'; lgrRender();
+  }
+}
+function lgrReload(){ if(lgr.bookId) lgrLoad(false); }
+// Se llama al pintar la ficha (también cuando _bpRefreshIfOpen la repinta): el estado vive fuera del DOM.
+function lgrInit(book){
+  const uid=currentUser?currentUser.id:null;
+  if(lgr.bookId===book.id&&lgr.userId===uid&&(lgr.status==='ready'||lgr.status==='loading'||lgr.saving)){
+    if(lgr.status==='ready'&&!lgr.saving) lgrLoad(true);            // muestra lo que hay y refresca en silencio
+    return;
+  }
+  lgr={bookId:book.id,userId:uid,status:'loading',avg:null,count:0,mine:null,pending:-1,saving:false,msg:'',msgType:'',seq:lgr.seq,infoOpen:false};
+  lgrLoad(false);
+}
+function lgrResetPending(){ lgr.pending=-1; if(!lgr.saving){ lgr.msg=''; lgr.msgType=''; } lgr.infoOpen=false; }
+function lgrSelect(n){
+  if(lgr.saving||!_lgrValid(n)) return;
+  lgr.pending=n; lgr.msg=''; lgr.msgType='';
+  _lgrSyncControls();
+}
+/* Pinta los 6 botones (🚫 = 0; ⚡ 1–5 acumulativos, igual que los chiles de Spicy). upTo: -1 nada, 0 solo 🚫, 1–5 rayos hasta ese nivel. */
+function _lgrPaint(upTo){
+  const wrap=document.getElementById('bpLagrimasInput'); if(!wrap) return;
+  wrap.querySelectorAll('.bp-rv-btn').forEach(bt=>{
+    const v=parseInt(bt.dataset.r,10);
+    bt.classList.toggle('selected', v===0?(upTo===0):(upTo>0&&v<=upTo));
+  });
+  const cap=document.getElementById('bpLgrCaption');
+  if(cap) cap.textContent=_lgrValid(upTo)?`${upTo}/5 · ${LAGRIMAS_LABELS[upTo]}`:'';
+}
+function _lgrShown(){ return lgr.pending>=0?lgr.pending:(lgr.mine!=null?lgr.mine:-1); }
+function _lgrSyncControls(){
+  const wrap=document.getElementById('bpLagrimasInput'); if(!wrap) return;
+  const shown=_lgrShown();
+  _lgrPaint(shown);
+  wrap.querySelectorAll('.bp-rv-btn').forEach(bt=>{
+    const v=parseInt(bt.dataset.r,10);
+    bt.disabled=lgr.saving;
+    bt.setAttribute('aria-pressed',v===shown?'true':'false');
+  });
+  const btn=document.getElementById('bpLgrSubmit');
+  if(btn){
+    btn.disabled=lgr.saving||!_lgrValid(lgr.pending)||lgr.pending===lgr.mine;
+    btn.textContent=lgr.saving?'Guardando…':(lgr.pending>=0?`Guardar ${lgr.pending}/5`:(lgr.mine!=null?'Actualizar':'Guardar'));
+    btn.setAttribute('aria-busy',lgr.saving?'true':'false');
+  }
+  const del=document.getElementById('bpLgrDelete'); if(del) del.disabled=lgr.saving;
+  const st=document.getElementById('bpLgrStatus');
+  if(st){ st.textContent=lgr.msg; st.className='bp-rv-status'+(lgr.msgType?' is-'+lgr.msgType:''); st.setAttribute('role',lgr.msgType==='error'?'alert':'status'); }
+}
+async function lgrSubmit(){
+  if(lgr.saving) return;                                          // doble clic / reenvío mientras hay uno en curso
+  if(!currentUser||!activeBook||activeBook.id!==lgr.bookId||lgr.userId!==currentUser.id) return;
+  const val=lgr.pending; if(!_lgrValid(val)) return;
+  const bookId=lgr.bookId, userId=lgr.userId;
+  lgr.saving=true; lgr.msg='Guardando tu voto…'; lgr.msgType='info'; _lgrSyncControls();
+  try{
+    const {data,error}=await sb.from(LGR_TABLE).upsert({user_id:userId,book_id:bookId,lagrimas:val},{onConflict:'user_id,book_id'}).select('lagrimas');
+    if(error) throw error;
+    if(!data||data.length!==1||data[0].lagrimas!==val) throw new Error('El servidor no confirmó el voto');
+  }catch(err){
+    if(!_lgrSame(bookId,userId)) return;
+    console.warn('[lágrimas] guardar',err);
+    lgr.saving=false; lgr.msg=_lgrErrText(err); lgr.msgType='error'; _lgrSyncControls();   // pending se conserva: reintento con un clic
+    return;
+  }
+  if(!_lgrSame(bookId,userId)) return;                             // el voto ya está guardado aunque se haya cambiado de ficha
+  lgr.saving=false; lgr.mine=val; lgr.pending=-1; lgr.msg='✓ Voto guardado'; lgr.msgType='ok';
+  try{ showToast('¡Lágrimas guardadas!','success'); }catch(e){}
+  try{                                                            // solo se relee ESTE libro (no el catálogo)
+    const st=await _lgrFetchStats(bookId);
+    if(_lgrSame(bookId,userId)){ lgr.avg=st.avg; lgr.count=st.count; }
+  }catch(err){
+    console.warn('[lágrimas] medias',err);
+    if(_lgrSame(bookId,userId)) lgr.msg='✓ Voto guardado, pero no se pudo actualizar la media. Recarga la ficha para verla.';
+  }
+  if(_lgrSame(bookId,userId)){ lgrRender(); bpmDone('la'); }
+}
+/* Eliminar el voto propio (mismo patrón que «Eliminar spicy»). Solo toca la fila (user_id, book_id) de la propia usuaria. */
+async function lgrDelete(){
+  if(lgr.saving||lgr.mine==null) return;
+  if(!currentUser||!activeBook||activeBook.id!==lgr.bookId||lgr.userId!==currentUser.id) return;
+  const bookId=lgr.bookId, userId=lgr.userId;
+  lgr.saving=true; lgr.msg='Eliminando tu voto…'; lgr.msgType='info'; _lgrSyncControls();
+  try{
+    const {data,error}=await sb.from(LGR_TABLE).delete().eq('user_id',userId).eq('book_id',bookId).select('lagrimas');
+    if(error) throw error;
+    if(!data||data.length!==1) throw new Error('El servidor no confirmó la eliminación');
+  }catch(err){
+    if(!_lgrSame(bookId,userId)) return;
+    console.warn('[lágrimas] eliminar',err);
+    lgr.saving=false; lgr.msg=_lgrErrText(err).replace('guardar este voto','eliminar este voto').replace('Tu voto no se ha guardado','Tu voto no se ha eliminado'); lgr.msgType='error'; _lgrSyncControls();
+    return;
+  }
+  if(!_lgrSame(bookId,userId)) return;
+  lgr.saving=false; lgr.mine=null; lgr.pending=-1; lgr.msg='Voto eliminado'; lgr.msgType='ok';
+  try{ showToast('Lágrimas eliminadas','success'); }catch(e){}
+  try{
+    const st=await _lgrFetchStats(bookId);
+    if(_lgrSame(bookId,userId)){ lgr.avg=st.avg; lgr.count=st.count; }
+  }catch(err){
+    console.warn('[lágrimas] medias',err);
+    if(_lgrSame(bookId,userId)) lgr.msg='Voto eliminado, pero no se pudo actualizar la media. Recarga la ficha para verla.';
+  }
+  if(_lgrSame(bookId,userId)){ lgrRender(); bpmDone('la'); }
+}
+function lgrRender(){
+  if(!activeBook||activeBook.id!==lgr.bookId) return;
+  const g=document.getElementById('bpLagrimasGeneral'), m=document.getElementById('bpLagrimasBlock');
+  if(g) g.innerHTML=buildBpLagrimasGeneralHTML();
+  if(m){ m.innerHTML=buildBpLagrimasMineHTML(); attachBpLagrimasEvents(); m.setAttribute('aria-busy',lgr.status==='loading'?'true':'false'); }
+  bpmRefresh();
+}
+function _lgrBolts(n){ return [1,2,3,4,5].map(i=>`<span class="bp-rp-bolt bp-gota ${n!==null&&i<=n?'on':'off'}">${ICO.gota}</span>`).join(''); }
+// El estado lgr puede pertenecer aún al libro anterior cuando se pinta la ficha (lgrInit lo reinicia justo después): en ese caso, «cargando».
+function _lgrFresh(){ const uid=currentUser?currentUser.id:null; return !!activeBook&&lgr.bookId===activeBook.id&&lgr.userId===uid; }
+
+/* Lágrimas en la cabecera: con votos, la media de las lectoras; sin votos, lo puesto en el admin; sin nada, «Sin definir». */
+function buildBpLagrimasGeneralHTML(){
+  const st=_lgrFresh()?lgr.status:'loading';
+  const ed=lagrimasLibro(activeBook); // editorial (0–5) o null
+  if(st==='ready'&&lgr.count>0){
+    const r=Math.round(lgr.avg), n=lgr.count, v=n===1?'voto':'votos';
+    const aria=`Lágrimas según las lectoras: media ${lgr.avg.toFixed(1)} de 5, nivel más cercano ${LAGRIMAS_LABELS[r]}, con ${n} ${v}.`;
+    return `<span class="bp-spicy-general bp-rapidez-general bp-lagrimas-general" role="img" aria-label="${escHtml(aria)}" title="${escHtml(LAGRIMAS_DESCS[r])}"><span class="bp-rp-bolts" aria-hidden="true">${_lgrBolts(r)}</span><span class="bp-sp-text" aria-hidden="true">Lágrimas ${lgr.avg.toFixed(1)}/5 · ${LAGRIMAS_LABELS[r]} <span class="bp-rv-count">(${n} ${v})</span></span></span>`;
+  }
+  if(ed!==null){
+    const aria=`Lágrimas: ${ed} de 5, ${LAGRIMAS_LABELS[ed]}. ${LAGRIMAS_DESCS[ed]}.`;
+    return `<span class="bp-spicy-general bp-rapidez-general bp-lagrimas-general" role="img" aria-label="${escHtml(aria)}" title="${escHtml(LAGRIMAS_DESCS[ed])}"><span class="bp-rp-bolts" aria-hidden="true">${_lgrBolts(ed)}</span><span class="bp-sp-text" aria-hidden="true">Lágrimas ${ed}/5 · ${LAGRIMAS_LABELS[ed]}</span></span>`;
+  }
+  if(st==='loading'||st==='idle')
+    return `<span class="bp-spicy-general bp-rapidez-general bp-lagrimas-general is-unknown" role="status"><span class="bp-rp-bolts" aria-hidden="true">${_lgrBolts(null)}</span><span class="bp-sp-text">Lágrimas · cargando…</span></span>`;
+  if(st==='error')
+    return `<span class="bp-spicy-general bp-rapidez-general bp-lagrimas-general is-unknown"><span class="bp-sp-text">Lágrimas no disponibles</span> <button type="button" class="bp-rv-link" onclick="lgrReload()">Reintentar</button></span>`;
+  return `<span class="bp-spicy-general bp-rapidez-general bp-lagrimas-general is-unknown" role="img" aria-label="Lágrimas: sin definir, todavía no hay datos ni votos."><span class="bp-rp-bolts" aria-hidden="true">${_lgrBolts(null)}</span><span class="bp-sp-text" aria-hidden="true">Lágrimas · Sin definir</span></span>`;
+}
+
+/* Explicación de los seis niveles (disclosure en línea: no sale de la ficha, funciona igual en móvil y escritorio). */
+function buildBpLagrimasInfoHTML(){
+  const rows=LAGRIMAS_LABELS.map((lb,i)=>`<li class="bp-rv-lvl"><strong>${i}/5 · ${lb}.</strong> ${LAGRIMAS_DESCS[i]}.</li>`).join('');
+  return `<p class="bp-rv-info-lead"><strong>Qué se valora.</strong> Cuánto te ha hecho llorar o te ha entristecido, acabe bien o acabe mal. No dice si el libro es bueno: un libro puede ser buenísimo y no sacarte ni una lágrima.</p>
+    <ol class="bp-rv-levels">${rows}</ol>
+    <p class="bp-rv-info-note"><strong>«Sin definir» no es «Ni una lágrima».</strong> «Sin definir» es que todavía no ha votado nadie. «0/5» es un voto: no has llorado nada.</p>
+    <p class="bp-rv-info-note">En cuanto hay votos, manda la media de las lectoras, igual que en Spicy y en Rapidez.</p>`;
+}
+function lgrToggleInfo(force){
+  const btn=document.getElementById('bpLgrInfoBtn'), panel=document.getElementById('bpLgrInfo'); if(!btn||!panel) return;
+  lgr.infoOpen=(typeof force==='boolean')?force:!lgr.infoOpen;
+  btn.setAttribute('aria-expanded',lgr.infoOpen?'true':'false');
+  panel.hidden=!lgr.infoOpen;
+}
+function _lgrInfoKey(e){ if(e.key==='Escape'&&lgr.infoOpen){ e.stopPropagation(); lgrToggleInfo(false); const b=document.getElementById('bpLgrInfoBtn'); if(b) b.focus(); } }
+
+/* «Tus lágrimas» — misma estructura que «Tu spicy»: etiqueta, aviso, 6 botones, Guardar/Actualizar y Eliminar. */
+function buildBpLagrimasMineHTML(){
+  const infoBtn=`<button type="button" class="bp-rv-info-btn" id="bpLgrInfoBtn" aria-expanded="${lgr.infoOpen?'true':'false'}" aria-controls="bpLgrInfo" aria-label="¿Qué significa cada nivel de lágrimas?" title="¿Qué significa cada nivel?">ⓘ</button>`;
+  const label=`<span class="bp-mine-label-row"><span class="bp-mine-label">Tus lágrimas</span>${infoBtn}</span>`;
+  const info=`<div class="bp-rv-info" id="bpLgrInfo" role="region" aria-label="Qué significa cada nivel de lágrimas" ${lgr.infoOpen?'':'hidden'}>${buildBpLagrimasInfoHTML()}</div>`;
+  const fresh=_lgrFresh();
+  const mine=(fresh&&lgr.mine!=null)?lgr.mine:null;
+  if(!currentUser){
+    return `${label}<div class="bp-mine-chiles bp-rv-readonly" aria-hidden="true">${_lgrBolts(null)}</div>${info}`;
+  }
+  if(!fresh||lgr.status==='loading'||lgr.status==='idle'){
+    return `${label}<p class="vote-prompt bp-rv-wait" role="status">Cargando tu voto…</p>${info}`;
+  }
+  if(lgr.status==='error'){
+    return `${label}<p class="vote-prompt bp-rv-wait" role="alert">No se pudo cargar. <button type="button" class="bp-rv-link" onclick="lgrReload()">Reintentar</button></p>${info}`;
+  }
+  const shown=_lgrShown();
+  const btns=[0,1,2,3,4,5].map(i=>{
+    const on=i===0?shown===0:(shown>0&&i<=shown);
+    return `<button type="button" class="bp-rv-btn${i===0?' bp-rv-zero':''}${on?' selected':''}" data-r="${i}" aria-label="${i}/5 · ${LAGRIMAS_LABELS[i]}" title="${i}/5 · ${LAGRIMAS_LABELS[i]}" aria-pressed="${i===shown?'true':'false'}" ${lgr.saving?'disabled':''}>${i===0?ICO.nada:ICO.gota}</button>`;
+  }).join('');
+  const prompt=mine!=null?'Puedes cambiarlo':'¿Cuánto te ha hecho llorar?';
+  const dis=lgr.saving||!_lgrValid(lgr.pending)||lgr.pending===mine;
+  const submitLabel=lgr.saving?'Guardando…':(lgr.pending>=0?`Guardar ${lgr.pending}/5`:(mine!=null?'Actualizar':'Guardar'));
+  const del=mine!=null?`<button type="button" class="vote-delete bp-rv-delete" id="bpLgrDelete" onclick="lgrDelete()" ${lgr.saving?'disabled':''}>✕ Eliminar lágrimas</button>`:'';
+  return `${label}<div class="bp-rv-interactive">
+    <p class="vote-prompt">${prompt}</p>
+    <div class="bp-mine-chiles bp-rv-input" id="bpLagrimasInput" role="group" aria-label="Tu valoración de las lágrimas, de 0 a 5">${btns}</div>
+    <p class="bp-rv-caption" id="bpLgrCaption" aria-live="polite">${_lgrValid(shown)?`${shown}/5 · ${LAGRIMAS_LABELS[shown]}`:''}</p>
+    <div class="bp-mine-btns">
+      <button type="button" class="vote-submit bp-rv-submit" id="bpLgrSubmit" onclick="lgrSubmit()" ${dis?'disabled':''} aria-busy="${lgr.saving?'true':'false'}">${submitLabel}</button>
+      ${del}
+      <span class="bp-rv-status${lgr.msgType?' is-'+lgr.msgType:''}" id="bpLgrStatus" role="${lgr.msgType==='error'?'alert':'status'}">${escHtml(lgr.msg)}</span>
+    </div>
+  </div>${info}`;
+}
+function attachBpLagrimasEvents(){
+  const block=document.getElementById('bpLagrimasBlock'); if(!block) return;
+  const ib=document.getElementById('bpLgrInfoBtn');
+  if(ib) ib.addEventListener('click',()=>lgrToggleInfo());
+  const panel=document.getElementById('bpLgrInfo');
+  if(panel) block.addEventListener('keydown',_lgrInfoKey);
+  const wrap=document.getElementById('bpLagrimasInput'); if(!wrap) return;
+  wrap.querySelectorAll('.bp-rv-btn').forEach(bt=>{
+    const n=parseInt(bt.dataset.r,10);
+    bt.addEventListener('mouseover',()=>{ if(!lgr.saving) _lgrPaint(n); });
+    bt.addEventListener('mouseout',()=>_lgrPaint(_lgrShown()));
+    bt.addEventListener('click',()=>lgrSelect(n));
+  });
+}
+
 function renderBookPage(book){
   const b=book;
   { const bpg=document.getElementById('bookPage'); if(bpg) bpg.classList.remove('bpm-lifted'); }
@@ -7984,7 +8259,7 @@ function renderBookPage(book){
       :(spicyEff>0?`<span class="bp-spicy-general bp-tag-link" role="button" tabindex="0" data-bpf="spicy" data-bpv="${spicyEff}">${_spChiles(spicyEff)}<span class="bp-sp-text">${SPICY_LABELS[spicyEff]}</span></span>`
       :`<span class="bp-spicy-general is-zero bp-tag-link" role="button" tabindex="0" data-bpf="spicy" data-bpv="0"><span class="bp-sp-zero" aria-hidden="true">${ICO.nada}</span><span class="bp-sp-text">${SPICY_LABELS[0]}</span></span>`))
     :`<button type="button" class="bp-spicy-general is-hidden" onclick="openAuthModal()" title="Regístrate para ver el nivel spicy">${ICO.candado} Spicy oculto</button>`;
-  const generalRow=`<div class="bp-general-row">${miniRating}${spicyGeneralTag}<span class="bp-rv-gwrap" id="bpRapidezGeneral">${buildBpRapidezGeneralHTML()}</span></div>`;
+  const generalRow=`<div class="bp-general-row">${miniRating}${spicyGeneralTag}<span class="bp-rv-gwrap" id="bpRapidezGeneral">${buildBpRapidezGeneralHTML()}</span><span class="bp-rv-gwrap" id="bpLagrimasGeneral">${buildBpLagrimasGeneralHTML()}</span></div>`;
 
   // SAGA (cabecera + mapa de orden de lectura reutilizado tal cual)
   const sagaName=b.sagaName||(b.formato&&['Saga','Dúo','Trilogía'].includes(b.formato)?getSaga(b):null);
@@ -8009,6 +8284,7 @@ function renderBookPage(book){
       <div class="bp-mine-block" id="bpRatingBlock">${buildBpRatingHTML()}</div>
       <div class="bp-mine-block" id="bpSpicyBlock">${buildBpSpicyHTML()}</div>
       <div class="bp-mine-block" id="bpRapidezBlock">${buildBpRapidezMineHTML()}</div>
+      <div class="bp-mine-block" id="bpLagrimasBlock">${buildBpLagrimasMineHTML()}</div>
     </div>
     <div class="bpm-ov" id="bpmOv" hidden></div>
     <div class="bpm-sh" id="bpmSh" role="dialog" aria-modal="true" aria-labelledby="bpmTitle" hidden>
@@ -8133,6 +8409,7 @@ function renderBookPage(book){
   renderBookLocations(b);
   rvInit(b); // F5 — votos comunitarios de rapidez (solo este libro)
   attachBpRapidezEvents(); // FASE 2 — «Tu rapidez» (ⓘ + botones)
+  lgrInit(b); attachBpLagrimasEvents(); // lágrimas
   attachBpStarTouch();
   attachBpSpicyTouch();
   if(currentUser){ diaryRenderBp(); diaryEnsureLoaded(); } // FASE 8 — diario
@@ -8195,6 +8472,7 @@ const BPM_CFG={
   val:{title:'Tu valoración',block:'bpRatingBlock'},
   sp:{title:'Tu spicy',block:'bpSpicyBlock'},
   ra:{title:'Tu rapidez',block:'bpRapidezBlock'},
+  la:{title:'Tus lágrimas',block:'bpLagrimasBlock'},
   fe:{title:'Fechas de lectura',block:null}
 };
 let bpmOpenKey=null;
@@ -8212,6 +8490,11 @@ function bpmSummaryHTML(k){
     const ch=n===0?'<span class="bp-mine-chile on">'+ICO.nada+'</span>':[1,2,3,4,5].map(i=>`<span class="bp-mine-chile ${i<=n?'on':'off'}">${ICO.chile}</span>`).join('');
     return `<span class="bpm-ico">${ch}</span><small>${SPICY_LABELS[n]}</small>`;
   }
+  if(k==='la'){
+    if(!_lgrFresh()||lgr.status==='loading'||lgr.status==='idle') return empty('Cargando…');
+    if(lgr.status==='error') return empty('No disponible');
+    return lgr.mine==null?empty('Sin votar'):`<span class="bp-rp-bolts">${_lgrBolts(lgr.mine)}</span><small>${lgr.mine}/5 · ${LAGRIMAS_LABELS[lgr.mine]}</small>`;
+  }
   if(!_rvFresh()||rv.status==='loading'||rv.status==='idle') return empty('Cargando…');
   if(rv.status==='error') return empty('No disponible');
   const n=rv.mine;
@@ -8220,7 +8503,7 @@ function bpmSummaryHTML(k){
 function bpmRowsHTML(){
   const go='<svg class="bpm-go" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const row=(k,ico,name)=>`<button type="button" class="bpm-row" data-k="${k}" aria-haspopup="dialog"><span class="bpm-ic bpm-ic-${k}" aria-hidden="true">${ico}</span><span class="bpm-nm">${name}</span><span class="bpm-vl" id="bpmV_${k}">${bpmSummaryHTML(k)}</span>${go}</button>`;
-  return row('val','★','Valoración')+row('sp',ICO.chile,'Spicy')+row('ra',ICO.rayo,'Rapidez');
+  return row('val','★','Valoración')+row('sp',ICO.chile,'Spicy')+row('ra',ICO.rayo,'Rapidez')+row('la',ICO.gota,'Lágrimas');
 }
 
 /* Fila «Leído / Leyendo»: resumen de fechas y ventana con el panel de fechas de siempre (inicio, fin, relecturas). */
@@ -8267,7 +8550,7 @@ function bpmRefreshDates(bookId){
   }
 }
 function bpmRefresh(){
-  ['val','sp','ra'].forEach(k=>{ const el=document.getElementById('bpmV_'+k); if(el) el.innerHTML=bpmSummaryHTML(k); });
+  ['val','sp','ra','la'].forEach(k=>{ const el=document.getElementById('bpmV_'+k); if(el) el.innerHTML=bpmSummaryHTML(k); });
   const dr=document.getElementById('bpmDatesRow'); if(dr&&bpmOpenKey!=='fe') dr.innerHTML=bpmDatesRowHTML();
 }
 function bpmOpen(k){
@@ -8297,6 +8580,7 @@ function bpmClose(saved){
     if(k==='val'&&!bpRatingBusy){ bpPendingStar=0; renderBpRatingBlock(); }
     else if(k==='sp'&&!bpSpicyBusy){ bpPendingSpicy=-1; renderBpSpicyBlock(); }
     else if(k==='ra'&&!rv.saving){ rv.pending=-1; rv.msg=''; rv.msgType=''; rvRender(); }
+    else if(k==='la'&&!lgr.saving){ lgr.pending=-1; lgr.msg=''; lgr.msgType=''; lgrRender(); }
   }
   bpmRefresh();
   const row=document.querySelector('.bpm-row[data-k="'+k+'"]'); if(row) try{row.focus({preventScroll:true});}catch(_){}
@@ -9407,7 +9691,7 @@ function renderAuthUI(){
     if(hint) hint.classList.remove('hidden');
     // Limpiar filtros restringidos si estaban activos
     filters.spicy=[];filters.spicyUnknown=false;
-    filters.ranges.spicy=null;filters.ranges.rating=null;filters.ranges.pace=null;filters.runk.rating=false;filters.runk.pace=false;
+    filters.ranges.spicy=null;filters.ranges.rating=null;filters.ranges.pace=null;filters.ranges.tears=null;filters.runk.rating=false;filters.runk.pace=false;filters.runk.tears=false;
     filters.edad=[];filters.pais_cultura=[];
     renderActivePills();applyFilters(false);
     const svi=document.getElementById('statVotesItem');
@@ -19692,7 +19976,7 @@ body.theme-halloween .reset-step-tag{color:var(--accent2)}
 #bookPage .bp-rapidez-general.is-unknown{color:var(--muted)}
 #bookPage .bp-rapidez-general .bp-rv-count{font-weight:500;color:var(--muted)}
 #bookPage .bp-rp-bolts{display:inline-flex;gap:2px;line-height:1}
-#bookPage #bpRapidezBlock{--ind:var(--accent2);grid-column:1/-1}
+#bookPage :is(#bpRapidezBlock,#bpLagrimasBlock){--ind:var(--accent2);grid-column:1/-1}
 #bookPage .bp-mine-label-row{display:flex;align-items:center;gap:.35rem;margin:0 0 .2rem}
 #bookPage .bp-mine-label-row .bp-mine-label{margin:0}
 #bookPage .bp-rv-info-btn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:1px solid var(--border2);border-radius:50%;background:transparent;color:var(--ind);font:600 14px/1 var(--font-body);cursor:pointer;transition:background .12s}
@@ -19704,21 +19988,21 @@ body.theme-halloween .reset-step-tag{color:var(--accent2)}
 #bookPage .bp-rv-interactive .vote-prompt{flex:0 0 100%;font-size:11.5px;line-height:1.3;color:var(--muted);margin:0}
 #bookPage .bp-rv-interactive:has(.bp-rv-submit:not(:disabled)) .vote-prompt::after{content:" · Sin guardar";color:var(--ind);font-weight:600}
 #bookPage .bp-rv-wait{margin:0;font-size:11.5px;color:var(--muted)}
-#bookPage #bpRapidezInput.bp-rv-input,#bookPage .bp-rv-readonly{display:flex;align-items:center;gap:1px;height:28px;margin:0}
-#bookPage #bpRapidezInput .bp-rv-btn{
+#bookPage :is(#bpRapidezInput,#bpLagrimasInput).bp-rv-input,#bookPage .bp-rv-readonly{display:flex;align-items:center;gap:1px;height:28px;margin:0}
+#bookPage :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn{
   width:26px;height:28px;min-width:0;min-height:0;padding:0;border:0;border-radius:7px;background:transparent;cursor:pointer;
   display:flex;align-items:center;justify-content:center;line-height:1;font-size:15px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
   transition:filter .12s;
 }
-#bookPage #bpRapidezInput .bp-rv-btn{filter:grayscale(1) brightness(.62)}
-body.theme-halloween #bookPage #bpRapidezInput .bp-rv-btn{filter:grayscale(1) opacity(55%)}
+#bookPage :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn{filter:grayscale(1) brightness(.62)}
+body.theme-halloween #bookPage :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn{filter:grayscale(1) opacity(55%)}
 #bookPage .bp-rapidez-general .bp-rp-bolt.off,#bookPage .bp-rv-readonly .bp-rp-bolt.off{filter:grayscale(1) brightness(.62)}
 body.theme-halloween #bookPage .bp-rapidez-general .bp-rp-bolt.off,body.theme-halloween #bookPage .bp-rv-readonly .bp-rp-bolt.off{filter:grayscale(1) opacity(55%)}
-#bookPage #bpRapidezInput .bp-rv-btn.selected,body.theme-halloween #bookPage #bpRapidezInput .bp-rv-btn.selected{filter:none}
-#bookPage #bpRapidezInput .bp-rv-btn:hover{background:color-mix(in srgb,var(--ind) 14%,transparent)}
-#bookPage #bpRapidezInput .bp-rv-btn:focus-visible{outline:2px solid var(--accent2);outline-offset:1px}
-#bookPage #bpRapidezInput .bp-rv-btn:disabled{cursor:not-allowed}
-#bookPage .bp-rv-interactive:has(.bp-rv-submit:not(:disabled)) #bpRapidezInput .bp-rv-btn.selected,body.theme-halloween #bookPage .bp-rv-interactive:has(.bp-rv-submit:not(:disabled)) #bpRapidezInput .bp-rv-btn.selected{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ind) 60%,transparent))}
+#bookPage :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn.selected,body.theme-halloween #bookPage :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn.selected{filter:none}
+#bookPage :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn:hover{background:color-mix(in srgb,var(--ind) 14%,transparent)}
+#bookPage :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn:focus-visible{outline:2px solid var(--accent2);outline-offset:1px}
+#bookPage :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn:disabled{cursor:not-allowed}
+#bookPage .bp-rv-interactive:has(.bp-rv-submit:not(:disabled)) :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn.selected,body.theme-halloween #bookPage .bp-rv-interactive:has(.bp-rv-submit:not(:disabled)) :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn.selected{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ind) 60%,transparent))}
 #bookPage .bp-rv-readonly .bp-rp-bolt{font-size:15px}
 #bookPage .bp-rv-caption{flex:0 1 auto;min-width:10.5em;margin:0;font-size:12px;font-weight:600;line-height:1.3;color:var(--text)}
 #bookPage .bp-rv-caption:empty{min-width:0}
@@ -19741,11 +20025,11 @@ body.theme-halloween #bookPage .bp-rapidez-general .bp-rp-bolt.off,body.theme-ha
 #bookPage .bp-rv-levels{list-style:none;margin:0 0 .6rem;padding:0;display:grid;gap:.35rem}
 #bookPage .bp-rv-lvl{min-width:0;overflow-wrap:anywhere}
 #bookPage .bp-rv-lvl strong{color:var(--ind)}
-@media(forced-colors:active){#bookPage .bp-rp-bolt.off{filter:none;opacity:.45}#bookPage #bpRapidezInput .bp-rv-btn{filter:none;opacity:.55;border:1px solid ButtonText}#bookPage #bpRapidezInput .bp-rv-btn.selected{opacity:1;border-color:Highlight}}
+@media(forced-colors:active){#bookPage .bp-rp-bolt.off{filter:none;opacity:.45}#bookPage :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn{filter:none;opacity:.55;border:1px solid ButtonText}#bookPage :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn.selected{opacity:1;border-color:Highlight}}
 @media(max-width:639px){
   #bookPage .bp-rapidez-general{padding-left:0;border-left:0}
-  html body #bookPage #bpRapidezInput.bp-rv-input{height:auto;flex-wrap:wrap;gap:2px}
-  html body #bookPage #bpRapidezInput .bp-rv-btn{width:44px;height:44px;min-width:44px;min-height:44px;font-size:20px}
+  html body #bookPage :is(#bpRapidezInput,#bpLagrimasInput).bp-rv-input{height:auto;flex-wrap:wrap;gap:2px}
+  html body #bookPage :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn{width:44px;height:44px;min-width:44px;min-height:44px;font-size:20px}
   html body #bookPage .bp-rv-submit,html body #bookPage .bp-rv-delete{min-height:44px!important}
   #bookPage .bp-mine-block:has(.bp-rv-info) {text-align:left}
 }
@@ -19851,9 +20135,9 @@ body.theme-halloween #bookPage .bp-rapidez-general .bp-rp-bolt.off,body.theme-ha
 #bookPage .bpm-body .qs-line{justify-content:flex-start}
 /* spicy y rapidez: botones táctiles de 44+ px, en una sola fila */
 #bookPage .bpm-body #bpSpicyInput.bp-spicy-input,
-#bookPage .bpm-body #bpRapidezInput.bp-rv-input{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:4px;height:auto;margin:0}
+#bookPage .bpm-body :is(#bpRapidezInput,#bpLagrimasInput).bp-rv-input{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:4px;height:auto;margin:0}
 #bookPage .bpm-body #bpSpicyInput .bp-spicy-btn,
-#bookPage .bpm-body #bpRapidezInput .bp-rv-btn{width:46px;height:46px;min-width:46px;min-height:46px;padding:0;font-size:23px;display:inline-flex;align-items:center;justify-content:center}
+#bookPage .bpm-body :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn{width:46px;height:46px;min-width:46px;min-height:46px;padding:0;font-size:23px;display:inline-flex;align-items:center;justify-content:center}
 #bookPage .bpm-body .bp-rv-caption{margin:.4rem 0 0;font-size:13px}
 @media(max-width:359px){#bookPage .bpm-nm{flex-basis:64px}#bookPage .bpm-body .bp-qs-wrap .qs-stars{font-size:32px;gap:4px}}
 /* PC: la hoja pasa a ser un cuadro centrado */
@@ -20093,8 +20377,12 @@ html body .book-locations text.book-loc-halo{fill:none;stroke-width:2.5px;stroke
 .spicy-vote-btn,.spicy-chile-btn,.rd-chile-btn,.shelf-book-spicy,.mystat-ico{color:var(--rose)}
 .spicy-badge{color:#f3b7a8}
 #bookPage .bp-sp-chile,#bookPage .bp-sp-zero,#bookPage .bp-mine-chile,#bookPage #bpSpicyInput .bp-spicy-btn,#bookPage .bpm-ic-sp{color:var(--rose)}
-#bookPage .bp-rp-bolt,#bookPage #bpRapidezInput .bp-rv-btn,#bookPage .bpm-ic-ra{color:var(--gold)}
-#bookPage .bp-sp-chile.off,#bookPage .bp-mine-chile:not(.on),#bookPage .bp-rp-bolt.off,#bookPage .bp-rapidez-general .bp-rp-bolt.off,#bookPage .bp-rv-readonly .bp-rp-bolt.off,body.theme-halloween #bookPage .bp-rp-bolts .bp-rp-bolt.off,#bookPage #bpSpicyInput .bp-spicy-btn:not(.selected),#bookPage #bpRapidezInput .bp-rv-btn:not(.selected){filter:none;color:var(--muted);opacity:.65}
+#bookPage .bp-rp-bolt,#bookPage :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn,#bookPage .bpm-ic-ra{color:var(--gold)}
+#bookPage .bp-sp-chile.off,#bookPage .bp-mine-chile:not(.on),#bookPage .bp-rp-bolt.off,#bookPage .bp-rapidez-general .bp-rp-bolt.off,#bookPage .bp-rv-readonly .bp-rp-bolt.off,body.theme-halloween #bookPage .bp-rp-bolts .bp-rp-bolt.off,#bookPage #bpSpicyInput .bp-spicy-btn:not(.selected),#bookPage :is(#bpRapidezInput,#bpLagrimasInput) .bp-rv-btn:not(.selected){filter:none;color:var(--muted);opacity:.65}
+/* lágrimas: gotas azules, en su propia línea bajo la rapidez */
+#bookPage .bp-lagrimas-general{padding-left:0;border-left:0}
+#bookPage .bp-gota.on,#bookPage #bpLagrimasInput .bp-rv-btn.selected,#bookPage .bpm-ic-la{color:#3a74a8}
+.noche #bookPage .bp-gota.on,.noche #bookPage #bpLagrimasInput .bp-rv-btn.selected,.noche #bookPage .bpm-ic-la{color:#86bdf0}
 /* 2 · Ficha: sin cajas; una línea fina entre secciones */
 #bookPage .bp-wrap>.bp-section{background:none;border:0;border-top:1px solid var(--border2);border-radius:0;box-shadow:none;margin:0;padding:1.5rem 0}
 #bookPage .bp-wrap>.bp-section:last-child{padding-bottom:0}

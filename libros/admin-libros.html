@@ -168,7 +168,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .rapidez-bolts .on{opacity:1}
 .rapidez-bolts .off{opacity:.22;filter:grayscale(1)}
 .rapidez-current{font-size:11.5px;color:var(--muted);margin-top:.35rem}
-#rapidezGrid .spicy-row:focus-within{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+#rapidezGrid .spicy-row:focus-within,#lagrimasGrid .spicy-row:focus-within{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
 
 /* EDITIONS */
 .edition-row{display:grid;grid-template-columns:100px 120px 1fr 150px 30px;gap:.4rem;align-items:center}
@@ -1507,6 +1507,11 @@ Filadelfia"></textarea></div>
   <div class="spicy-grid" id="rapidezGrid" role="radiogroup" aria-labelledby="rapidezLbl"></div>
   <div class="rapidez-current" id="rapidezCurrent" aria-live="polite"></div>
 </div>
+<div id="sec-lagrimas" role="group" aria-labelledby="lagrimasLbl">
+  <div class="sub-lbl" id="lagrimasLbl">Lágrimas 💧 <span class="sub-hint">(0–5 · cuánto hace llorar; en cuanto hay votos manda la media de las lectoras)</span></div>
+  <div class="spicy-grid" id="lagrimasGrid" role="radiogroup" aria-labelledby="lagrimasLbl"></div>
+  <div class="rapidez-current" id="lagrimasCurrent" aria-live="polite"></div>
+</div>
 <div class="sub-lbl">Advertencias de contenido <span class="sub-hint">(ayudan a las lectoras a decidir)</span></div>
 <div class="chip-group" id="warningChips" style="margin-top:0"></div>
 <div class="chip-custom-add"><input type="text" id="customWarnings" placeholder="Añadir otro…" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomChip('content_warnings','customWarnings',false);}"><button type="button" class="chip-custom-btn" onclick="addCustomChip('content_warnings','customWarnings',false)">+ Añadir</button></div>
@@ -1637,6 +1642,16 @@ const RAPIDEZ_LEVELS = [
   {v:3,label:'3/5 · Progresivo',desc:'Ritmo medio, equilibrado'},
   {v:4,label:'4/5 · Rápido',desc:'Se enamoran pronto'},
   {v:5,label:'5/5 · Instalove',desc:'Inmediato; la relación arranca desde el principio'},
+];
+// Lágrimas (campo `lagrimas`): cuánto hace llorar. null = sin definir; 0–5 como la rapidez
+const LAGRIMAS_LEVELS = [
+  {v:null,label:'Sin definir',desc:'Aún sin valorar (no es lo mismo que 0)'},
+  {v:0,label:'0/5 · Ni una lágrima',desc:'No es un libro triste'},
+  {v:1,label:'1/5 · Un pellizco',desc:'Algún momento te toca un poco'},
+  {v:2,label:'2/5 · Nudo en la garganta',desc:'Emociona, pero aguantas'},
+  {v:3,label:'3/5 · Ojos llorosos',desc:'Se te escapa alguna lágrima'},
+  {v:4,label:'4/5 · A moco tendido',desc:'Lloras en más de una escena'},
+  {v:5,label:'5/5 · Destrozada',desc:'Te deja rota varios días'},
 ];
 // Devuelve un entero 0–5 o null. Acepta number entero o string de dígitos ("3"); todo lo demás (vacío, NaN, 2.5, 6, -1, "abc", true) → null.
 function normalizeRapidez(v){
@@ -1784,7 +1799,7 @@ const CONTENT_WARNINGS = [
 // Books stored in memory (from JSON), votes in Supabase
 let books = [], editingId = null;
 let adminFilterSection = 'all'; // 'all' | 'thais' | 'other' | 'spanish' | 'baihee' | 'asian'
-let sel = {genres:[],subgenres:[],identidades:[],characters:[],dinamicas:[],tropes:[],spicy:null,rapidez_romance:null,formato:null,adaptacion:null,sagaName:'',sagaNum:'',source:'thais',edad:[],pais_cultura:[],pais_origen:[],content_warnings:[],ambientacion:[],epoca:null,tipo_mundo:null,entornos:[],idioma_original:null};
+let sel = {genres:[],subgenres:[],identidades:[],characters:[],dinamicas:[],tropes:[],spicy:null,rapidez_romance:null,lagrimas:null,formato:null,adaptacion:null,sagaName:'',sagaNum:'',source:'thais',edad:[],pais_cultura:[],pais_origen:[],content_warnings:[],ambientacion:[],epoca:null,tipo_mundo:null,entornos:[],idioma_original:null};
 let protDraft = []; // borrador de protagonistas: [{id,nombre,profesiones[],identidades[],edad,open}]
 let ubicDraft = []; // borrador de ubicaciones en el formulario: [{pais,region,ciudad,localidad,lugares[]}] (strings vacíos = sin dato)
 let authors = []; // array of strings
@@ -2353,6 +2368,7 @@ function openEditModal(id) {
   updateSagaSection();
   sel.spicy=b.spicy===undefined?null:b.spicy;
   sel.rapidez_romance=normalizeRapidez(b.rapidez_romance); // libros antiguos sin el campo → null (sin definir)
+  sel.lagrimas=normalizeRapidez(b.lagrimas);
   setSource(b.source||'thais');
   // SafiClub
   document.getElementById('fSafiClub').checked=!!b.saficlub;
@@ -2429,7 +2445,7 @@ function clearForm() {
   webPend=null; { const ps=document.getElementById('pasteStatus'); ps.className='paste-bar-status'; ps.textContent=''; document.getElementById('pasteInput').value=''; }
   pantCargar(null);
   hideAuthorSuggestions(true);
-  sel={genres:[],subgenres:[],identidades:[],characters:[],dinamicas:[],tropes:[],spicy:null,rapidez_romance:null,formato:null,adaptacion:null,sagaName:'',sagaNum:'',source:'thais',edad:[],pais_cultura:[],pais_origen:[],content_warnings:[],ambientacion:[],epoca:null,tipo_mundo:null,entornos:[],idioma_original:null};
+  sel={genres:[],subgenres:[],identidades:[],characters:[],dinamicas:[],tropes:[],spicy:null,rapidez_romance:null,lagrimas:null,formato:null,adaptacion:null,sagaName:'',sagaNum:'',source:'thais',edad:[],pais_cultura:[],pais_origen:[],content_warnings:[],ambientacion:[],epoca:null,tipo_mundo:null,entornos:[],idioma_original:null};
   setSource('thais');
   const p=document.getElementById('coverPreview');p.style.display='none';p.src='';
   document.getElementById('fCoverFile').value='';
@@ -2567,8 +2583,8 @@ function updateFoldSummaries(){
   // Contenido (spicy + advertencias)
   const sp=(sel.spicy!==null&&sel.spicy!==undefined)?SPICY_LEVELS.find(s=>s.v===sel.spicy):null;
   const nw=(sel.content_warnings||[]).length;
-  const rp=normalizeRapidez(sel.rapidez_romance);
-  put('sum-warnings',[sp?((sp.icon?sp.icon+' ':'')+sp.label.split(' ·')[0]):'',rp!==null?('⚡ '+rp+'/5'):'',nw?nw+(nw===1?' advertencia':' advertencias'):''].filter(Boolean).join(' · '));
+  const rp=normalizeRapidez(sel.rapidez_romance), la=normalizeRapidez(sel.lagrimas);
+  put('sum-warnings',[sp?((sp.icon?sp.icon+' ':'')+sp.label.split(' ·')[0]):'',rp!==null?('⚡ '+rp+'/5'):'',la!==null?('💧 '+la+'/5'):'',nw?nw+(nw===1?' advertencia':' advertencias'):''].filter(Boolean).join(' · '));
   // General / formato / ediciones
   put('sum-media',[val('fCover')?'Portada':'',val('fSynopsis')?'Sinopsis':''].filter(Boolean).join(' · '));
   const saga=val('fSagaName'),sn=val('fSagaNum');
@@ -2713,6 +2729,7 @@ function renderAllChips() {
   renderSingleChips('idiomaOriginalChips',  IDIOMAS_ORIGINAL, 'idioma_original', 'gold');
   renderSpicy();
   renderRapidez();
+  renderLagrimas();
   updateFoldSummaries();
 }
 
@@ -2823,6 +2840,33 @@ function setRapidez(v){
   // sin re-render completo para no perder el foco del teclado
   document.querySelectorAll('#rapidezGrid .spicy-row').forEach(l=>{const i=l.querySelector('input');l.classList.toggle('active',!!(i&&i.checked));});
   updateRapidezCurrent();
+  updateFoldSummaries();
+}
+/* Lágrimas: igual que la rapidez */
+function renderLagrimas(){
+  const grid=document.getElementById('lagrimasGrid'); if(!grid) return;
+  const cur=normalizeRapidez(sel.lagrimas);
+  grid.innerHTML=LAGRIMAS_LEVELS.map(r=>`
+    <label class="spicy-row${cur===r.v?' active':''}">
+      <input type="radio" name="lagrimas" value="${r.v===null?'':r.v}" ${cur===r.v?'checked':''} onchange="setLagrimas(this.value)">
+      <span class="rapidez-bolts" aria-hidden="true">${r.v===null?'—':rapidezBolts(r.v).replace(/⚡/g,'💧')}</span>
+      <span class="spicy-label"><strong>${r.label}</strong></span>
+      <span class="spicy-desc">${r.desc}</span>
+    </label>`).join('');
+  updateLagrimasCurrent();
+}
+function updateLagrimasCurrent(){
+  const el=document.getElementById('lagrimasCurrent'); if(!el) return;
+  const cur=normalizeRapidez(sel.lagrimas);
+  if(cur===null){ el.textContent='Lágrimas: sin definir (no se guardará ningún valor).'; return; }
+  const lv=LAGRIMAS_LEVELS.find(r=>r.v===cur);
+  el.textContent='Lágrimas: '+cur+' de 5 — '+lv.label.replace(/^\d\/5 · /,'')+(cur===0?' (el 0 es un valor válido, distinto de vacío).':'.');
+}
+function setLagrimas(v){
+  sel.lagrimas=normalizeRapidez(v);
+  // sin re-render completo para no perder el foco del teclado
+  document.querySelectorAll('#lagrimasGrid .spicy-row').forEach(l=>{const i=l.querySelector('input');l.classList.toggle('active',!!(i&&i.checked));});
+  updateLagrimasCurrent();
   updateFoldSummaries();
 }
 function setSource(v){
@@ -3234,6 +3278,7 @@ function saveBook() {
     content_warnings:[...(sel.content_warnings||[])],
     spicy:     sel.spicy===null?null:sel.spicy,
     rapidez_romance: normalizeRapidez(sel.rapidez_romance), // null = sin definir; 0 se conserva como 0
+    lagrimas: normalizeRapidez(sel.lagrimas)??undefined, // sin definir: no se escribe en el JSON
     formato:   sel.formato,
     adaptacion:sel.adaptacion,
     pantalla:  pantRes.data, // undefined = sin datos: no se escribe en el JSON
