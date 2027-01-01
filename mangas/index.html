@@ -5224,7 +5224,6 @@ html:has(#homeNextDlg[open]){overflow:hidden}
 .modal{max-height:90dvh}
 @media (max-width:600px){.modal{max-height:92dvh}}
 .rd-modal{max-height:90dvh}
-.logros-modal{max-height:85dvh}
 .ruleta-modal{max-height:88dvh}
 .fsheet{max-height:85dvh}
 @media (max-width:600px) and (max-height:500px){.fsheet{max-height:96dvh}}
@@ -5431,7 +5430,7 @@ a:is(.home-journey-book,.home-cover-btn,.home-new-item,.tt-item){color:inherit;t
 .home-rate-msg{font-size:.78rem;color:var(--gl-text-muted)}.home-rate-msg:empty{display:none}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../comun.css?v=15">
+<link rel="stylesheet" href="../comun.css?v=17">
 </head>
 <body>
 <div id="tsCarga" role="status"><div><span></span><p>Abriendo…</p></div></div>
@@ -5814,17 +5813,11 @@ function ic(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria
   </div>
 </div>
 
-<!-- MODAL MIS LOGROS -->
-<div class="logros-modal-wrap" id="logrosModalWrap" onclick="handleLogrosBgClick(event)">
-  <div class="logros-modal">
-    <button class="logros-modal-x" onclick="closeLogrosModal()">✕</button>
-    <div class="logros-modal-body">
-      <div class="logros-modal-title">Mis logros</div>
-      <p class="logros-modal-sub">Insignias que vas desbloqueando por tu actividad en la comunidad: valoraciones, votos, participación y más.</p>
-      <div class="logros-grid" id="logrosGrid"><div class="logros-empty">Cargando…</div></div>
-    </div>
-  </div>
-</div>
+<!-- MIS LOGROS (página) -->
+<section class="logros-pag" id="logrosModalWrap" aria-label="Mis logros">
+  <button type="button" class="logros-modal-x" onclick="closeLogrosModal()">← Volver</button>
+  <div id="logrosHost"></div>
+</section>
 
 <!-- MODAL RULETA -->
 <div class="ruleta-modal-wrap" id="ruletaModalWrap" onclick="handleRuletaBgClick(event)">
@@ -6659,77 +6652,139 @@ function handleAuthBgClick(e) {
 }
 
 // ── LOGROS (insignias) ─────────────────────────────────────
+// La página la dibuja ../logros.js. Nombre, condición, frase y dibujo están en Supabase (tabla «logros»); aquí, cómo se cuenta cada uno.
+// Si cambias un número, cámbialo también en la función reclamar_logros de Supabase.
 let logrosCatalog = [];
 let userLogros    = [];
+const LG_CARPETAS = { 'primeros-pasos': ['bienvenida', 'primera-valoracion'] };
+const _lgHay = (campos, ...v) => e => campos.some(c => [].concat(e[c] || []).some(x => v.includes(x)));
+const _lgSec = (...v) => e => v.includes(e.seccion);
+const LG_CRIATURA = _lgHay(['tags', 'subgeneros', 'personajes'], 'Vampira', 'Vampiras', 'Sirena', 'Demonio', 'Bruja', 'Brujas', 'Chicas Monstruo', 'Monstruo', 'Monstruos', 'Espíritu / Fantasma', 'Zombie', 'Hada', 'Ángel', 'Elfa', 'Diosa', 'Cambiaformas');
+const LG_MIEDO = _lgHay(['tags'], 'Horror', 'Thriller', 'Misterio');
+const LG_FORMATOS = [_lgSec('Manga'), _lgSec('Manhwa'), _lgSec('Manhua'), _lgSec('Webtoon'), _lgSec('Novela Gráfica', 'Cómic')];
+const _lgN = (n, vale) => ({ n, v: l => l.filter(vale || (() => true)).length });
+const LG_FIJOS = [
+  ['Historias leídas', 'De la primera viñeta a la vitrina.', {
+    'primer-trazo': _lgN(1), 'a-lapiz': _lgN(10), 'tinta-fresca': _lgN(50), 'a-toda-pagina': _lgN(100), 'tomo-recopilatorio': _lgN(250), 'edicion-coleccionista': _lgN(500) }],
+  ['Por formato', '', {
+    'de-derecha-a-izquierda': _lgN(25, _lgSec('Manga')), 'scroll-infinito': _lgN(50, _lgSec('Manhwa', 'Webtoon')), 'seda-y-tinta': _lgN(25, _lgSec('Manhua')), 'fuera-de-la-vineta': _lgN(15, _lgSec('Novela Gráfica', 'Cómic')),
+    'maleta-de-vinetas': { n: 5, v: l => LG_FORMATOS.filter(f => l.some(f)).length } }],
+  ['Por género', '', {
+    'panuelos-por-favor': _lgN(25, _lgHay(['tags'], 'Drama')), 'ataque-de-risa': _lgN(25, _lgHay(['tags'], 'Comedia', 'Comedia Romántica')), 'dragon-de-papel': _lgN(25, _lgHay(['tags'], 'Fantasía', 'Fantasía Urbana')),
+    'carta-en-la-taquilla': _lgN(25, _lgHay(['subgeneros'], 'Vida Escolar', 'Universidad')), 'siesta-en-el-kotatsu': _lgN(25, _lgHay(['tags', 'subgeneros'], 'Slice of Life')), 'no-pases-la-pagina': _lgN(15, LG_MIEDO),
+    'amor-de-otra-epoca': _lgN(10, _lgHay(['tags'], 'Histórica')), 'punos-y-flores': _lgN(10, _lgHay(['tags'], 'Acción', 'Aventura')), 'otra-vida-contigo': _lgN(5, _lgHay(['tags', 'subgeneros', 'tropos'], 'Reencarnación', 'Viaje en el Tiempo')) }],
+  ['Con personaje propio', '', {
+    'cita-sobrenatural': _lgN(10, LG_CRIATURA), 'piso-trece': _lgN(10, _lgHay(['tags', 'subgeneros', 'personajes', 'dinamica_pareja'], 'Oficina', 'Oficinista', 'CEO', 'Jefa × Subordinada', 'Boss × Employee')),
+    'bis-bis': _lgN(10, _lgHay(['tags', 'subgeneros', 'personajes'], 'Actriz', 'Cantante', 'Idol', 'Música')), 'me-quedo-con-la-villana': _lgN(3, _lgHay(['personajes'], 'Villana')) }],
+  ['Curiosos', 'Los que se consiguen casi sin querer.', {
+    'de-un-bocado': _lgN(10, e => +e.capitulos_totales === 1), 'cien-capitulos-despues': _lgN(5, e => +e.capitulos_totales >= 100), 'del-papel-a-la-pantalla': _lgN(10, e => !!e.adaptacion), 'joya-del-archivo': _lgN(5, e => +e.anio_inicio > 0 && +e.anio_inicio < 2010),
+    'esperando-el-capitulo': _lgN(3, e => e.estado === 'Hiatus' || e.estado === 'Cancelado'), 'club-de-la-tinta': _lgN(5, e => !!e.ink_club), 'gacha-del-amor': { n: 1, v: l => l.some(e => ruletaElegidos.has(String(e.id))) ? 1 : 0 },
+    'pluma-afilada': { n: 50, v: () => Object.keys(myRatings).length }, 'ramen-de-fuego': { n: 25, v: () => Object.keys(mySpicyVotes).length }, 'pagina-censurada': _lgN(25, e => !!e.adult) }]
+];
+// Anuales: «l» son las terminadas con fecha de fin en ese año, cada una con su «dia» (MM-DD)
+const _lgDia = (n, a, b, vale) => ({ n, v: l => l.filter(e => e.dia >= a && e.dia <= b && (!vale || vale(e))).length });
+const LG_ANUALES = [
+  ['El jardín del año', 'El lirio es la flor del yuri: crece con lo que lees.', { bulbo: _lgN(10), brote: _lgN(25), lirio: _lgN(50), invernadero: _lgN(100) }],
+  ['Fechas señaladas', 'Cuenta el día en que terminas la lectura.', {
+    'primera-pagina': _lgDia(1, '01-01', '01-31'), 'bombones-para-dos': _lgDia(3, '02-01', '02-14', _lgHay(['tags'], 'Romance', 'Comedia Romántica')), 'me-ves': _lgDia(1, '04-20', '04-26'), 'orgullo-en-vinetas': _lgDia(5, '06-01', '06-30'),
+    'truco-o-tomo': _lgDia(3, '10-01', '10-31', e => LG_MIEDO(e) || LG_CRIATURA(e)), 'nieve-de-tinta': _lgDia(3, '12-01', '12-31') }],
+  ['Retos del año', '', {
+    'doce-lunas': { n: 12, v: l => new Set(l.map(e => e.dia.slice(0, 2))).size },
+    'noche-en-vela': { n: 3, v: l => { const d = {}; l.forEach(e => d[e.dia] = (d[e.dia] || 0) + 1); return Math.max(0, ...Object.values(d)); } },
+    'recien-horneada': { n: 5, v: (l, a) => l.filter(e => +e.anio_inicio === +a).length },
+    // se da a partir de diciembre, cuando ya están puestas las lecturas de todo el año
+    'tinta-de-gala': { n: a => _lgInk(a).length, v: (l, a) => _lgInk(a).filter(e => myReadingStatus[e.id] === 'read').length, desde: '-12-01' },
+    'ano-de-tinta': { n: 14, v: (l, a, ya) => ya } }]
+];
+const _lgInk = a => allData.filter(e => e.ink_club && (e.ink_categories || []).includes(String(a)));
+const _lgFila = slug => logrosCatalog.find(l => l.slug === slug);
+const _lgMio = l => l && userLogros.find(u => u.logro_id === l.id);
+const _lgNombre = l => (l.nombre || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+
+let ruletaElegidos = new Set(), _ruletaDe = '';
+async function cargaRuletaElegidos() { // lo que te ha tocado en la ruleta; se pide una vez por sesión
+  if (!currentUser || _ruletaDe === currentUser.id) return;
+  const { data, error } = await sb.from('ruleta_elegidos').select('manga_id').eq('user_id', currentUser.id);
+  if (error) return;
+  ruletaElegidos = new Set((data || []).map(r => String(r.manga_id))); _ruletaDe = currentUser.id;
+}
+async function ruletaApunta(e) { // solo hasta que consigues el logro, y solo si aún no la habías leído
+  try {
+    if (!sb || !currentUser || myReadingStatus[e.id] === 'read') return;
+    if (!logrosCatalog.length) await Promise.all([loadLogrosCatalog(), loadUserLogros()]);
+    const l = _lgFila('gacha-del-amor'); if (!l || _lgMio(l)) return;
+    await cargaRuletaElegidos(); if (ruletaElegidos.has(String(e.id))) return;
+    const { error } = await sb.from('ruleta_elegidos').insert({ user_id: currentUser.id, manga_id: String(e.id) });
+    if (!error) ruletaElegidos.add(String(e.id));
+  } catch (err) { console.warn('[ruleta]', err); }
+}
 
 async function loadLogrosCatalog() {
-  if (!sb) { logrosCatalog = []; return; }
-  try {
-    const { data, error } = await sb.from('logros').select('*').order('created_at');
-    if (error) throw error;
-    const permitidos = ['bienvenida', 'primera valoracion', 'primera valoración'];
-    logrosCatalog = (data || []).filter(l => {
-      const n = (l.nombre || '').toLowerCase();
-      const s = (l.slug || l.codigo || '').toLowerCase();
-      return permitidos.some(p => n.includes(p) || s.includes(p));
-    });
-  } catch (e) {
-    logrosCatalog = [];
-  }
+  if (!sb) return;
+  const { data, error } = await sb.from('logros').select('*').order('created_at');
+  if (!error) logrosCatalog = data || [];
 }
-
 async function loadUserLogros() {
   if (!sb || !currentUser) { userLogros = []; return; }
-  try {
-    const { data, error } = await sb.from('user_logros').select('logro_id,awarded_at').eq('user_id', currentUser.id);
-    if (error) throw error;
-    userLogros = data || [];
-  } catch (e) {
-    userLogros = [];
-  }
+  const { data, error } = await sb.from('user_logros').select('logro_id,awarded_at').eq('user_id', currentUser.id);
+  if (!error) userLogros = data || [];
 }
 
-function renderLogrosGrid() {
-  const grid = document.getElementById('logrosGrid');
-  if (!grid) return;
-  if (!logrosCatalog.length) {
-    grid.innerHTML = '<div class="logros-empty">Todavía no hay insignias disponibles.</div>';
-    return;
-  }
-  grid.innerHTML = logrosCatalog.map(l => {
-    const got = userLogros.some(ul => ul.logro_id === l.id);
-    const tip = got ? (l.descripcion || l.nombre) : 'Aún no conseguido';
-    const iconHtml = l.icono
-      ? `<img src="assets/logros/${esc(l.icono)}" alt="${esc(l.nombre)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logros-noimg'}))">`
-      : ic('award');
-    return `<div class="logros-badge ${got ? '' : 'locked'}" title="${esc(tip)}">
-      <div class="logros-badge-imgbox">${iconHtml}</div>
-      <div class="logros-badge-name">${esc(l.nombre)}</div>
-    </div>`;
-  }).join('');
+// Cuenta cada logro. Devuelve los grupos con lo que llevas de cada uno.
+function lgCuenta() {
+  const hoy = localTodayISO(), anio = +hoy.slice(0, 4), leidas = allData.filter(e => myReadingStatus[e.id] === 'read');
+  const pon = (l, v, t, puede = true) => { const u = _lgMio(l); return { slug: l.slug, n: l.nombre, c: l.descripcion || (_lgNombre(l) === 'bienvenida' ? 'Crea tu cuenta' : 'Valora tu primera historia'), f: l.frase, img: TSLogros.ruta(l.icono, LG_CARPETAS), got: u ? (u.awarded_at || true) : null, v: Math.min(v, t), t, listo: !!l.slug && puede && t > 0 && v >= t }; };
+  const grupo = (pre, suf, lista, args) => lista.map(([t, p, defs], i) => ({ id: pre + i, t, p, l: Object.entries(defs).flatMap(([s, d]) => { const f = _lgFila(s + suf); return f ? [args(f, d)] : []; }) }));
+  const fijos = [{ id: 'f', t: 'Primeros pasos', l: logrosCatalog.filter(l => ['bienvenida', 'primera valoracion'].includes(_lgNombre(l))).map(l => ({ ...pon(l, 0, 1), listo: false })) }, ...grupo('f', '', LG_FIJOS, (f, d) => pon(f, d.v(leidas), d.n))].filter(g => g.l.length);
+  const anuales = {};
+  [...new Set(logrosCatalog.map(l => (/^bulbo-(20\d\d)$/.exec(l.slug || '') || [])[1]).filter(a => a && +a <= anio))].forEach(a => {
+    const l = leidas.map(e => ({ ...e, fin: (myReadingDates[e.id] || {}).end_date || '' })).filter(e => e.fin.slice(0, 4) === a && e.fin <= hoy).map(e => ({ ...e, dia: e.fin.slice(5, 10) }));
+    let ya = 0;
+    anuales[a] = grupo('a', '-' + a, LG_ANUALES, (f, d) => { const o = pon(f, d.v(l, a, ya), typeof d.n === 'function' ? d.n(a) : d.n, !d.desde || hoy >= a + d.desde); if (o.got || o.listo) ya++; return o; });
+  });
+  return { fijos, anuales, anio };
 }
-
+// Guarda los que ya cumples y no tienes, y avisa de los nuevos.
+let _lgEsp = 0, _lgVa = null;
+function checkLogros() { clearTimeout(_lgEsp); _lgEsp = setTimeout(reclamaLogros, 700); } // varios cambios seguidos, una sola consulta
+async function reclamaLogros() {
+  if (!sb || !currentUser || personalLoading || catalogLoading || !allData.length) return;
+  if (_lgVa) { await _lgVa; }
+  return _lgVa = (async () => {
+    try {
+      await Promise.all([logrosCatalog.length ? 0 : loadLogrosCatalog(), loadUserLogros(), cargaRuletaElegidos()]);
+      const antes = new Set(userLogros.map(u => u.logro_id)), { fijos, anuales } = lgCuenta();
+      const si = [...fijos, ...Object.values(anuales).flat()].flatMap(g => g.l).filter(o => !o.got && o.listo).map(o => o.slug);
+      if (!si.length) return;
+      const { error } = await sb.rpc('reclamar_logros', { p_slugs: si });
+      if (error) { console.warn('[logros]', error); return; }
+      await loadUserLogros();
+      const c = lgCuenta(), nuevos = [...c.fijos, ...Object.values(c.anuales).flat()].flatMap(g => g.l).filter(o => o.slug && o.got && !antes.has(_lgFila(o.slug).id));
+      if (document.body.classList.contains('ve-logros')) pintaLogros();
+      if (nuevos.length) TSLogros.aviso(nuevos, () => { location.href = '?panel=logros'; });
+    } catch (e) { console.warn('[logros]', e); }
+    finally { _lgVa = null; }
+  })();
+}
+function pintaLogros() {
+  const host = document.getElementById('logrosHost');
+  if (!logrosCatalog.length) { host.innerHTML = '<p class="logros-empty">No se han podido cargar tus logros. Recarga la página para volver a intentarlo.</p>'; return; }
+  TSLogros.pinta(host, { libros: false, otra: '../libros/?view=logros', ...lgCuenta() });
+}
 async function openLogrosModal() {
   if (!currentUser) { openAuthModal(); return; }
-  document.getElementById('logrosModalWrap').classList.add('open');
-  setPanelUrl('logros');
-  document.body.style.overflow = 'hidden';
-  const _lg = document.getElementById('logrosGrid');
-  _lg.setAttribute('aria-busy', 'true');
-  _lg.innerHTML = '<div class="logros-empty gl-loading skel-delay" role="status"><span class="gl-spinner" aria-hidden="true"></span>Cargando…</div>';
-  try { await Promise.all([loadLogrosCatalog(), loadUserLogros()]); }
-  finally { _lg.removeAttribute('aria-busy'); }
-  renderLogrosGrid();
+  if (shelfActive) closeShelf();
+  const host = document.getElementById('logrosHost');
+  document.getElementById('logrosModalWrap').classList.add('open'); document.body.classList.add('ve-logros');
+  setPanelUrl('logros'); window.scrollTo({ top: 0, behavior: 'instant' });
+  host.innerHTML = '<p class="logros-empty" role="status">Cargando…</p>';
+  while (personalLoading || catalogLoading) await new Promise(r => setTimeout(r, 80));
+  await reclamaLogros(); // carga el catálogo de logros y los tuyos
+  if (document.body.classList.contains('ve-logros')) pintaLogros();
 }
-
 function closeLogrosModal() {
-  document.getElementById('logrosModalWrap').classList.remove('open');
+  document.getElementById('logrosModalWrap').classList.remove('open'); document.body.classList.remove('ve-logros');
   setPanelUrl(null);
-  document.body.style.overflow = '';
-}
-
-function handleLogrosBgClick(e) {
-  if (e.target === document.getElementById('logrosModalWrap')) closeLogrosModal();
 }
 function toggleAuthMode() {
   authModeState = authModeState === 'login' ? 'register' : 'login';
@@ -7123,6 +7178,7 @@ async function saveRating(id, valor) {
   _rmUpdate(id, existing || null, valor);
   myRatings[id] = valor;
   refreshCardBadge(id);
+  checkLogros();
   return res;
 }
 async function submitVote() {
@@ -7246,6 +7302,7 @@ async function submitSpicyVote() {
   spicyMap[item.id] = { avg: Math.round((r.avg * r.count - (existing || 0) + score) / count * 10) / 10, count };
   mySpicyVotes[item.id] = score;
   refreshCardSpicyBadge(item.id);
+  checkLogros();
   if (fb) fb.textContent = 'Voto guardado';
   if (activeModalItem === item) setTimeout(refreshSpicySection, 900);
 }
@@ -7368,6 +7425,7 @@ async function _saveReadDoneModal() {
       spicyMap[id] = { avg: Math.round(newAvg * 10) / 10, count: newCount };
       mySpicyVotes[id] = rdSpicy;
       refreshCardSpicyBadge(id);
+      checkLogros();
     }
   }
   closeReadDoneModal();
@@ -7502,6 +7560,7 @@ async function setReadingStatus(status) {
     refreshShelfBadge(id);
   } else {
     if (fShelf !== 'all') renderSections(false);
+    if (status === 'read') checkLogros();
     // Primera vez que se marca este título como Terminado: ofrecer valorar + nivel spicy (opcional)
     if (status === 'read' && prev !== 'read') openReadDoneModal();
   }
@@ -7518,7 +7577,7 @@ async function setReadingDate(field, value) {
   if (error) {
     myReadingDates[id] = prevDates;
     refreshShelfSection();
-  }
+  } else checkLogros();
 }
 
 async function removeReadingStatus() {
@@ -8219,10 +8278,10 @@ async function init() {
       if (currentUser) {
         personalLoading = true;
         Promise.all([loadMyRatings(), loadMyReadingStatus(), loadMySpicy()])
-          .then(() => { personalLoading = false; renderSections(false); if (homeActive) renderHomeStats(); if (shelfActive) renderShelfView(); if (activeModalItem) openModal(activeModalItem, true); })
+          .then(() => { personalLoading = false; renderSections(false); if (homeActive) renderHomeStats(); if (shelfActive) renderShelfView(); if (activeModalItem) openModal(activeModalItem, true); checkLogros(); })
           .finally(() => { if (personalLoading) { personalLoading = false; if (shelfActive) renderShelfView(); } });
       }
-      else { personalLoading = false; myRatings = {}; myReadingStatus = {}; myReadingDates = {}; mySpicyVotes = {}; if (shelfActive) closeShelf(); renderSections(false); if (homeActive) renderHomeStats(); if (activeModalItem) openModal(activeModalItem, true); }
+      else { personalLoading = false; myRatings = {}; myReadingStatus = {}; myReadingDates = {}; mySpicyVotes = {}; userLogros = []; ruletaElegidos = new Set(); _ruletaDe = ''; if (document.body.classList.contains('ve-logros')) closeLogrosModal(); if (shelfActive) closeShelf(); renderSections(false); if (homeActive) renderHomeStats(); if (activeModalItem) openModal(activeModalItem, true); }
     });
 
     const { data: { session } } = await sb.auth.getSession();
@@ -8271,6 +8330,7 @@ async function init() {
   // Lo que no llegó dentro del margen se refresca al llegar (se registra aquí: personalLoading/publicVotesLoading ya se bajan solos antes)
   if (publicVotesLoading) _publicVotesPromiseG.then(lateDataRefresh);
   if (personalLoading) _initialPersonalPromise.then(lateDataRefresh, lateDataRefresh);
+  _initialPersonalPromise.then(checkLogros, () => {});
 
   buildStats();
   buildCatTabs();
@@ -10986,6 +11046,7 @@ function ruletaSpin() {
   setTimeout(() => {
     const pick = pool[Math.floor(Math.random() * pool.length)];
     ruletaShowResult(pick);
+    ruletaApunta(pick);
   }, 550);
 }
 function ruletaShowResult(e) {
@@ -11634,6 +11695,7 @@ document.addEventListener('keydown', function(e) {
   });
 })();
 </script>
+<script src="../logros.js?v=1"></script>
 <script src="../comun.js?v=15"></script>
 </body>
 </html>

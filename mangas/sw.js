@@ -20,7 +20,7 @@
  */
 'use strict';
 
-const VERSION = '7';
+const VERSION = '8';
 const SCOPE_URL = new URL('./', self.location).href;          // https://…/TINTA-SAPPHIC-GL-PANELS-2.0/
 const SCOPE = new URL(SCOPE_URL).pathname;                      // /TINTA-SAPPHIC-GL-PANELS-2.0/
 const PFX = 'glp:' + SCOPE + ':';
@@ -29,7 +29,7 @@ const C_DATA = PFX + 'data:v' + VERSION;
 const C_STATIC = PFX + 'static:v' + VERSION;
 const CURRENT = [C_SHELL, C_DATA, C_STATIC];
 
-const COMUN = ['../comun.css', '../comun.js', '../estilos.css'].map(f => new URL(f, SCOPE_URL).pathname); // cabecera y colores, compartidos con toda la web
+const COMUN = ['../comun.css', '../comun.js', '../logros.js', '../estilos.css'].map(f => new URL(f, SCOPE_URL).pathname); // cabecera y colores, compartidos con toda la web
 const PRECACHE = ['../manifest.webmanifest', '../icons/icon-192.png', '../icons/favicon-32.png'];
 const DATA_FILES = ['manga_data.json', 'official_links.json'];
 const NET_TIMEOUT_MS = 5000;   // con copia guardada y red lenta: se muestra la copia (y se actualiza en segundo plano)
