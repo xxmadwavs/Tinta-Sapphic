@@ -280,6 +280,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .admin-filter-chip{padding:5px 13px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-size:11.5px;font-family:'Instrument Sans',sans-serif;cursor:pointer;transition:all .14s;white-space:nowrap}
 .lote-cab{display:flex;justify-content:space-between;align-items:center}.lote-cab .btn{text-transform:none;letter-spacing:0}#loteT{width:100%;height:44vh;min-height:180px;padding:12px 14px;border:1px solid var(--border2);border-radius:10px;background:var(--surface2);color:var(--text);font:13px/1.5 ui-monospace,Consolas,monospace;resize:vertical}#loteM{margin-top:8px}
 .lote section{padding:14px 0;border-top:1px solid var(--border2);overflow-wrap:anywhere}#ghDlg .lote p{margin:8px 0 0 32px}.lote .lote-m{color:var(--muted);font-size:13px}#ghDlg .lote-t{display:flex;gap:12px;align-items:flex-start;font-weight:400;cursor:pointer}.lote-t input,#ghDlg .lote-t input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}.lote-t span{flex:1}.lote-t small{color:var(--muted);font-size:13px}.lote-t em{font-style:normal;font-size:12.5px;color:var(--accent2);white-space:nowrap}.lote-c,.lote details{margin:8px 0 0 32px;font-size:13.5px}.lote-c{padding:9px 12px;border-radius:10px;background:var(--gold-soft)}.lote-c s{color:var(--muted)}.lote summary{cursor:pointer;color:var(--muted)}.lote details div{margin-top:4px}.lote select{max-width:100%;padding:7px 10px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font:inherit}#loteSi:disabled{opacity:.5}
+.ub-rev{margin-top:12px;padding:12px 14px;border:1px solid var(--border2);border-radius:12px;font-size:12.5px;line-height:1.5}.ub-rev[hidden]{display:none}.ub-rev p{margin:2px 0 8px;color:var(--muted)}.lote details.ub-rev{padding:0;border:0}.ub-g{padding:8px 0}.ub-g+.ub-g{border-top:1px solid var(--border)}.ub-g span{font-weight:600}.ub-g>div{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 0 14px}.ub-g button{padding:5px 11px;border:1px dashed var(--border2);border-radius:16px;background:transparent;color:var(--muted);font:inherit;text-align:left;cursor:pointer}.ub-g button[aria-pressed=true]{border:1px solid var(--accent);background:var(--accent-soft);color:var(--text)}.ub-g button[aria-pressed=true]::before{content:'✓ '}.ub-g .ub-c{font-weight:600}.ub-g button:disabled{opacity:.45;cursor:default}.ub-g .ub-t{border:0;text-decoration:underline;padding:5px 4px}
 .inc-barra{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;font-size:12.5px;color:var(--muted);padding-top:4px}.inc-barra[hidden]{display:none}.inc-barra select{padding:6px 10px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font:inherit}.inc-falta{font-size:12.5px;color:var(--accent2);margin-top:2px}#incFicha{margin-right:auto;font-size:12.5px;color:var(--accent2)}#incSalta[hidden],#incSigue[hidden]{display:none}
 .admin-filter-chip:hover{border-color:var(--accent);color:var(--accent2)}
 .admin-filter-chip.active-thais{background:var(--accent-soft);border-color:var(--accent);color:var(--accent2)}
@@ -1139,6 +1140,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
     <button class="paste-bar-btn" onclick="runBookPaste()">Rellenar</button>
   </div>
   <div class="paste-bar-status" id="pasteStatus"></div>
+  <div class="ub-rev" id="ubRev" hidden></div>
   <p style="font-size:12px;line-height:1.55;color:var(--muted);margin:8px 0 0">¿Está en romance.io, en Goodreads o en meb? Abre allí el libro, pulsa <b>Ctrl + A</b> y <b>Ctrl + C</b>, y aquí <b>Ctrl + V</b> en el cuadro: se rellena solo. Puedes pegar varias, una detrás de otra, y también las «Top shelves» de Goodreads.</p>
   <div style="display:flex;gap:11px;align-items:center;margin-top:11px;padding-top:11px;border-top:1px solid rgba(192,111,196,.2);font-size:12px;line-height:1.55;color:var(--muted)"><a id="tsMarca" draggable="true" style="flex:none;padding:8px 13px;border-radius:10px;border:1px dashed var(--accent);color:var(--text);font-weight:600;text-decoration:none;cursor:grab">Copiar ficha</a><span>Para no usar Ctrl + A y Ctrl + C: arrastra este botón a tu barra de marcadores (se muestra con <b>Ctrl + Mayús + B</b>). Púlsalo en la página del libro y aquí solo tendrás que pegar.</span></div>
 </div>
@@ -2047,6 +2049,40 @@ function incSiguiente(guarda){
   if(sig){ openEditModal(sig); document.querySelector('#bookModal .modal-body').scrollTop=0; } else showToast('No queda ninguno más ✓','success');
 }
 
+/* ── ELEGIR UBICACIONES ── lo que la ficha pegada añade, para marcar qué entra. Lo que ya tenía el libro no se toca.
+   Las descripciones («hospital donde ingresó…») salen sin marcar. */
+let ubRev=[]; // [{u,nueva,l:[sitios]}]; si algo está puesto o no se mira en ubicDraft, así también cuadra al quitarlo en «Ubicaciones»
+const UB_DUDA=/\b(donde|cuando|cerca de|junto a|en (?:el|la|los|las) que|sin nombre)\b|^(?:zonas?|alrededores|afueras|vari[oa]s|divers[oa]s|otr[oa]s)\b/i;
+const ubNombre=u=>[u.localidad,u.ciudad,u.region,u.pais].filter(Boolean).join(', ');
+function ubRevMira(antes){ // antes: Map(ubicación → sus sitios) de justo antes de pegar
+  ubRev=ubicDraft.map(u=>({u,nueva:!antes.has(u),l:u.lugares.filter(l=>!(antes.get(u)||[]).includes(l))})).filter(g=>g.nueva||g.l.length);
+  ubRev.forEach(g=>g.u.lugares=g.u.lugares.filter(l=>!g.l.includes(l)||!(UB_DUDA.test(l)||l.split(/\s+/).length>8)));
+  if(ubRev.length) renderUbicaciones(); else ubRevPinta();
+}
+function ubRevHtml(v,f){ // v: [{t,si,nueva,l:[{t,si}]}]
+  return v.map((g,i)=>`<div class="ub-g">${g.nueva?`<button type="button" class="ub-c" aria-pressed="${g.si}" onclick="${f}(${i})">${ghTexto(g.t)}</button>`:`<span>${ghTexto(g.t)}</span>`}${g.l.length?`<div>${g.l.map((l,j)=>`<button type="button" aria-pressed="${g.si&&l.si}" ${g.si?'':'disabled'} onclick="${f}(${i},${j})">${ghTexto(l.t)}</button>`).join('')}${g.si&&g.l.length>1?`<button type="button" class="ub-t" onclick="${f}(${i},-1)">${g.l.some(l=>l.si)?'Quitar todos':'Poner todos'}</button>`:''}</div>`:''}</div>`).join('');
+}
+function ubRevPinta(){
+  const el=document.getElementById('ubRev'); if(!el) return; el.hidden=!ubRev.length; if(!ubRev.length){ el.innerHTML=''; return; }
+  el.innerHTML='<b>Ubicaciones de la ficha</b><p>Pulsa para poner o quitar. Solo se guardan las marcadas.</p>'+ubRevHtml(ubRev.map(g=>({t:ubNombre(g.u),nueva:g.nueva,si:ubicDraft.includes(g.u),l:g.l.map(t=>({t,si:g.u.lugares.includes(t)}))})),'ubRevPon');
+}
+function ubRevPon(i,j){
+  const g=ubRev[i], u=g.u;
+  if(j===undefined){ if(ubicDraft.includes(u)) ubicDraft=ubicDraft.filter(x=>x!==u); else ubicDraft.push(u); }
+  else{ const fuera=j<0?(g.l.some(l=>u.lugares.includes(l))?g.l:[]):u.lugares.includes(g.l[j])?[g.l[j]]:[], pone=j<0?(fuera.length?[]:g.l):fuera.length?[]:[g.l[j]]; u.lugares=[...u.lugares.filter(l=>!fuera.includes(l)),...pone]; }
+  renderUbicaciones(); try{ updateFoldSummaries(); }catch(e){}
+}
+/* Lo mismo en «Pegar varias fichas», sobre el libro que saldría */
+function loteUb(x){
+  const r=JSON.parse(JSON.stringify(x.ubBase||[]));
+  x.ub.forEach(g=>{ const l=g.l.filter(s=>s.si).map(s=>s.t); if(g.nueva){ if(g.si) r.push({...g.u,lugares:l}); } else{ const u=r.find(o=>ubNombre(o)===g.t); if(u) u.lugares=[...(u.lugares||[]),...l]; } });
+  x.dato.ubicaciones=r; x.dif=loteCambios(x.base,x.dato);
+}
+function loteUbPon(n,i,j){
+  const x=lote[n], g=x.ub[i]; if(j===undefined) g.si=!g.si; else if(j<0){ const q=!g.l.some(l=>l.si); g.l.forEach(l=>l.si=q); } else g.l[j].si=!g.l[j].si;
+  loteUb(x); lotePinta();
+}
+
 /* ── PEGAR VARIAS FICHAS ──
    Separa lo pegado en fichas (cada una empieza en su fila «Título»), busca cada libro en el catálogo y enseña qué cambiaría.
    Usa el mismo formulario y el mismo autocompletado que una ficha suelta, en modo prueba: no se guarda nada hasta pulsar «Guardar». */
@@ -2073,7 +2109,7 @@ function lotePrueba(id,texto){
     if(id) openEditModal(id); else openAddModal();
     if(texto){ document.getElementById('pasteInput').value=texto; runBookPaste(); }
     const nota=document.getElementById('pasteStatus').textContent; saveBook();
-    return {dato:loteSeco.dato,nota,error:loteSeco.dato?'':loteSeco.avisos.pop()||'No se ha podido leer'};
+    return {dato:loteSeco.dato,ub:ubRev.map(g=>({t:ubNombre(g.u),nueva:g.nueva,si:true,u:{pais:g.u.pais,region:g.u.region||null,ciudad:g.u.ciudad||null,localidad:g.u.localidad||null},l:g.l.map(t=>({t,si:g.u.lugares.includes(t)}))})),nota,error:loteSeco.dato?'':loteSeco.avisos.pop()||'No se ha podido leer'};
   }catch(e){ console.warn('[fichas]',e); return {error:'No se ha podido leer esta ficha'}; }
   finally{ cpFichaGuardada(); closeModal(); clearForm(); editingId=null; loteSeco=null; }
 }
@@ -2095,7 +2131,7 @@ function loteCambios(a,b){
 }
 function loteMira(f,id){ // id: '' = libro nuevo
   const r=lotePrueba(id,f.texto); f.id=id; f.error=r.error; f.dato=r.dato; if(!r.dato) return;
-  f.nota=(r.nota.match(/No reconocidos: .*?\.(?= |$)/)||[''])[0]; f.dif=loteCambios(id?lotePrueba(id).dato:null,r.dato);
+  f.nota=(r.nota.match(/No reconocidos: .*?\.(?= |$)/)||[''])[0]; f.base=id?lotePrueba(id).dato:null; f.ub=r.ub; f.ubBase=f.base?f.base.ubicaciones:[]; f.dif=loteCambios(f.base,r.dato);
 }
 function loteAbre(){
   if(!books.length){ showToast('Primero tienen que estar cargados los libros','error'); return; }
@@ -2136,7 +2172,7 @@ function lotePinta(){
     const sel=x.parecidos&&x.parecidos.length?`<p>Se parece a uno que ya tienes. ¿Cuál es? <select onchange="loteElige(${i},this.value)"><option value="?"${x.duda?' selected':''}>Elige…</option>${x.parecidos.map(b=>`<option value="${b.id}"${!x.duda&&x.id===b.id?' selected':''}>${E(b.title)} (${E((b.authors||[]).join(', '))})</option>`).join('')}<option value=""${!x.duda&&!x.id?' selected':''}>Ninguno, es un libro nuevo</option></select></p>`:'';
     if(x.duda) return `<section>${cab}${sel}</section>`;
     const c=x.dif.cambia, p=x.dif.pone;
-    return `<section>${cab}${sel}${c.length?`<div class="lote-c"><b>Cambia lo que ya había</b>${c.map(([k,a,b])=>`<div>${LOTE_CAMPOS[k]}: <s>${E(a)}</s> → ${E(b)}</div>`).join('')}</div>`:''}${p.length?`<details><summary>${li?'Añade':'Lleva'} ${p.length===1?'1 dato':p.length+' datos'}: ${E(p.slice(0,6).map(([k])=>LOTE_CAMPOS[k].toLowerCase()).join(', '))}${p.length>6?'…':''}</summary>${p.map(([k,v])=>`<div><b>${LOTE_CAMPOS[k]}:</b> ${E(v)}</div>`).join('')}</details>`:''}${!c.length&&!p.length?'<p>No trae nada que no tengas ya.</p>':''}${x.nota?`<p class="lote-m">${E(x.nota)}</p>`:''}${!li&&!x.dato.cover?'<p class="lote-m">Le faltará la portada.</p>':''}</section>`;
+    return `<section>${cab}${sel}${c.length?`<div class="lote-c"><b>Cambia lo que ya había</b>${c.map(([k,a,b])=>`<div>${LOTE_CAMPOS[k]}: <s>${E(a)}</s> → ${E(b)}</div>`).join('')}</div>`:''}${p.length?`<details><summary>${li?'Añade':'Lleva'} ${p.length===1?'1 dato':p.length+' datos'}: ${E(p.slice(0,6).map(([k])=>LOTE_CAMPOS[k].toLowerCase()).join(', '))}${p.length>6?'…':''}</summary>${p.map(([k,v])=>`<div><b>${LOTE_CAMPOS[k]}:</b> ${E(v)}</div>`).join('')}</details>`:''}${!c.length&&!p.length?'<p>No trae nada que no tengas ya.</p>':''}${x.ub.length?`<details class="ub-rev" ${x.abre?'open':''} ontoggle="lote[${i}].abre=this.open"><summary>Elegir ubicaciones (${x.ub.reduce((n,g)=>n+(g.si?(g.nueva?1:0)+g.l.filter(l=>l.si).length:0),0)} de ${x.ub.reduce((n,g)=>n+(g.nueva?1:0)+g.l.length,0)})</summary>${ubRevHtml(x.ub,'loteUbPon.bind(null,'+i+')')}</details>`:''}${x.nota?`<p class="lote-m">${E(x.nota)}</p>`:''}${!li&&!x.dato.cover?'<p class="lote-m">Le faltará la portada.</p>':''}</section>`;
   }).join('')}</div><div class="pie"><button type="button" class="btn" onclick="loteAbre()">Volver al texto</button>${ghBoton('Cancelar','ghCierra()')}<button type="button" class="btn primary" id="loteSi" onclick="loteGuarda()"></button></div>`);
   d.style.width='min(860px,calc(100vw - 32px))'; d.scrollTop=arriba; loteCuenta();
 }
@@ -2842,7 +2878,7 @@ function clearForm() {
   document.getElementById('fMyRecCats').value='';
   renderRecChips();
   document.getElementById('fPeriodo').value='';
-  ubicDraft=[];
+  ubicDraft=[]; ubRev=[];
   protDraft=[];
   renderAuthorPills();
   renderAllChips();
@@ -3308,6 +3344,7 @@ function toggleUbicacion(i,force){
 }
 
 function renderUbicaciones(){
+  ubRevPinta();
   const box=document.getElementById('ubicacionesList');
   if(!box) return;
   const dlP=document.getElementById('ubPaisesList');
@@ -5969,7 +6006,9 @@ function runBookPaste(){
   var filled=0,m;
 
   /* Tabla resumen (Bloque | Campo | Resultado) */
+  var ubAntes=new Map(ubicDraft.map(function(u){return [u,u.lugares.slice()];}));
   var tbl=runTablePaste(text);
+  ubRevMira(ubAntes);
   filled+=tbl.filled;
 
   /* Campos de texto simples */

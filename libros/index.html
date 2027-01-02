@@ -38,7 +38,7 @@ window._libros=fetch('books_data.json',{cache:'no-cache'}); window._libros.catch
 addEventListener('error',function(e){ var l=e.target, h=document.documentElement; if(!l||l.tagName!=='LINK'||l.rel!=='stylesheet'||l.href.indexOf(location.origin)) return;
   var v=+(l.dataset.v||0)+1, n=l.cloneNode(); if(v>3){ h.style.visibility=''; return; } h.style.visibility='hidden'; n.dataset.v=v; n.href=l.href.split('&r=')[0]+'&r='+Date.now(); n.onload=function(){ h.style.visibility=''; }; setTimeout(function(){ l.replaceWith(n); },400*v); },true);</script>
 <link rel="preload" as="style" href="../estilos.css?v=10">
-<link rel="preload" as="script" href="../comun.js?v=16">
+<link rel="preload" as="script" href="../comun.js?v=17">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Instrument+Sans:wght@300;400;500;600&family=Cinzel:wght@400;500;600;700&family=Pirata+One&display=swap" rel="stylesheet">
@@ -3611,19 +3611,11 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
   <div class="reset-modal" role="dialog" aria-modal="true" aria-labelledby="accTitle">
     <button class="auth-close" onclick="closeAccountModal()" aria-label="Cerrar">✕</button>
     <div class="auth-logo">Tinta <em>Sapphic</em></div>
-    <div class="auth-title" id="accTitle">Ajustes de cuenta</div>
+    <div class="auth-title" id="accTitle">Contraseña y lecturas</div>
     <p class="auth-sub" id="accCurrentEmail"></p>
     <div class="auth-form">
       <input type="password" id="accCurrentPass" placeholder="Tu contraseña actual" autocomplete="current-password">
     </div>
-
-    <div class="reset-step-tag" style="margin-top:1rem">Cambiar email</div>
-    <div class="auth-form">
-      <input type="email" id="accNewEmail" placeholder="Nuevo email" autocomplete="email">
-      <input type="email" id="accNewEmail2" placeholder="Repite el nuevo email" autocomplete="email" onkeydown="if(event.key==='Enter')handleChangeEmail()">
-      <button class="btn-primary" id="accEmailBtn" onclick="handleChangeEmail()">Cambiar email</button>
-    </div>
-    <div class="auth-error" id="accEmailMsg" role="alert" aria-live="polite"></div>
 
     <div class="reset-step-tag" style="margin-top:1rem">Cambiar contraseña</div>
     <div class="auth-form">
@@ -9664,7 +9656,7 @@ function renderAuthUI(){
         <button type="button" role="menuitem" class="user-dd-item" onclick="toggleUserDropdown();openCartasModal()">Cartas de autora</button>
         <div class="user-dd-sep"></div>
         <div class="user-dd-group" role="presentation">Cuenta</div>
-        <button type="button" role="menuitem" class="user-dd-item" onclick="toggleUserDropdown();openAccountModal()">Ajustes de cuenta</button>
+        <button type="button" role="menuitem" class="user-dd-item" onclick="toggleUserDropdown();TSDatos()">Ajustes de cuenta</button>
         <button type="button" role="menuitem" class="user-dd-item danger" onclick="logout()">Cerrar sesión</button>
       </div>
     </div>`;
@@ -9870,8 +9862,7 @@ async function accRefreshUser(){
 function openAccountModal(){
   if(!currentUser) return;
   accRefreshUser();
-  ['accCurrentPass','accNewEmail','accNewEmail2','accNewPass','accNewPass2'].forEach(id=>{document.getElementById(id).value='';});
-  document.getElementById('accEmailMsg').textContent='';
+  ['accCurrentPass','accNewPass','accNewPass2'].forEach(id=>{document.getElementById(id).value='';});
   document.getElementById('accPassMsg').textContent='';
   document.getElementById('accCurrentEmail').textContent='Email actual: '+currentUser.email;
   openAnimatedModalBg(document.getElementById('accountModal'));
@@ -10238,33 +10229,6 @@ async function accVerifyCurrentPass(msgEl){
     return false;
   }
   return true;
-}
-async function handleChangeEmail(){
-  const msg=document.getElementById('accEmailMsg');
-  const btn=document.getElementById('accEmailBtn');
-  const e1=document.getElementById('accNewEmail').value.trim();
-  const e2=document.getElementById('accNewEmail2').value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e1)){msg.textContent='Escribe un email válido.';return;}
-  if(e1.toLowerCase()!==e2.toLowerCase()){msg.textContent='Los emails no coinciden.';return;}
-  if(e1.toLowerCase()===(currentUser.email||'').toLowerCase()){msg.textContent='Ese ya es tu email actual.';return;}
-  btn.disabled=true;btn.textContent='Guardando…';msg.textContent='';
-  try{
-    if(!await accVerifyCurrentPass(msg)) return;
-    const no=window.TSCorreo?await TSCorreo(sb,e1):'';
-    if(no){msg.textContent=no.replace('crear la cuenta','cambiar');return;}
-    const {data,error}=await sb.auth.updateUser({email:e1});
-    if(error){msg.textContent=accErrorText(error);return;}
-    if(data?.user?.new_email){
-      msg.textContent='';
-      showToast('Te hemos enviado un enlace de confirmación a '+e1,'success');
-    }else{
-      await accRefreshUser();
-      showToast('¡Email actualizado!','success');
-    }
-    closeAccountModal();
-  }finally{
-    btn.disabled=false;btn.textContent='Cambiar email';
-  }
 }
 async function handleChangePassword(){
   const msg=document.getElementById('accPassMsg');
@@ -20517,6 +20481,6 @@ body #booksContainer .book-cover-wrap,.rec-item-cover,.similar-item-cover{box-sh
 }
 </style>
 <script src="../logros.js?v=1"></script>
-<script src="../comun.js?v=16"></script>
+<script src="../comun.js?v=17"></script>
 </body>
 </html>
