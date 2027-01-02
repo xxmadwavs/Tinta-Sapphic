@@ -216609,5 +216609,139 @@
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": []
+  },
+  {
+    "id": "b_1798898979033_3t7in",
+    "title": "Blood on the Tide",
+    "authors": [
+      "Katee Robert"
+    ],
+    "year": 2024,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1692636295i/196848638.jpg",
+    "synopsis": "Navegue para la aventura y el amor en el próximo romance de fantasía picante de Katee Robert, el autor más vendido del New York Times de The TikTok Smash Hit Neon Gods.\n\nComo vampiro de línea de sangre, Lizzie nunca ha tenido problemas para tomar lo que quiere, y en este momento lo que quiere son las reliquias familiares que le robaron y un hogar de Portal. Lástima que incluso esa lista corta es imposible de lograr por su cuenta, y sus aliados tienen cosas más grandes de las que preocuparse.\n\nCuando rescatan a una Selkie del cautiverio, es la solución perfecta a su problema. Lizzie necesita una guía a través del umbral y Selkie necesita a alguien que la ayude a recuperar su piel. Maeve no eligió renunciar a su piel, se la robaron. Ahora está en una asociación incómoda con una mujer peligrosa que parece más apta para matar que compartir una palabra amable. Es aterrador... y un poco seductor. Aunque sabe que terminará en angustia, Maeve no puede evitar sentirse atraída por Lizzie y su mordedura de vampiro demasiado placentera.\n\nDesafortunadamente, el peligro para el corazón de Maeve es la menor de sus preocupaciones. La persecución de la nave Lizzie pertenece a la Cŵn Annwn, y no se preocupan por las personas que les roban. Ni siquiera la crueldad de Lizzie o la fuerza de Selkie de Maeve serán suficientes para salvarlos si el Cŵn Annwn busca retribución...",
+    "pages": 336,
+    "isbn": "9780593639115",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Fantasía",
+      "Romance",
+      "Aventura",
+      "Acción"
+    ],
+    "subgenres": [
+      "Mitología",
+      "Sobrenatural",
+      "Erótica",
+      "Queer",
+      "Familia",
+      "Crimen",
+      "Magia",
+      "Interracial",
+      "Segunda Oportunidad"
+    ],
+    "identidades": [],
+    "characters": [
+      "Cazadora",
+      "Pirata",
+      "Camarera",
+      "Vampira"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmyehxdgj4t0",
+        "nombre": "Genoveva Bianchi",
+        "profesiones": [
+          "Cazadora",
+          "Pirata"
+        ],
+        "identidades": [],
+        "edad": 200
+      },
+      {
+        "id": "pmyehxdgja9y",
+        "nombre": "Maeve",
+        "profesiones": [
+          "Camarera"
+        ],
+        "identidades": [],
+        "edad": 35
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Protectora × Delicada"
+    ],
+    "tropes": [
+      "Strangers to Lovers",
+      "Forced Proximity",
+      "Only One Bed",
+      "Sex Toys / Juguetes Sexuales",
+      "Opposites Attract",
+      "Found Family"
+    ],
+    "edad": [
+      "Inmortal (+100)",
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Mundo fantástico"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Mundo fantástico",
+        "region": "Threshold",
+        "ciudad": "Drash",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Fantasía",
+    "entornos": [
+      "Isla",
+      "Viaje",
+      "Ciudad",
+      "Mundo criminal"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abuso Emocional / Gaslighting",
+      "Abuso de Poder",
+      "Acoso Sexual",
+      "Conflictos Familiares",
+      "Drogas / Consumo de Sustancias",
+      "Muerte",
+      "Maltrato Físico",
+      "Manipulación Psicológica",
+      "Secuestro / Cautiverio",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios",
+      "Enfermedad Terminal",
+      "Muerte de un Ser Querido"
+    ],
+    "spicy": 5,
+    "rapidez_romance": 4,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Crimson Sails",
+    "sagaNum": 2,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
   }
 ]
