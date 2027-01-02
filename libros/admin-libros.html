@@ -5914,22 +5914,36 @@ function webParseGoodreadsShelves(text){
   return r;
 }
 function webAutoras(a){ return [...new Set(a.map(x=>x.replace(/\(Goodreads Author\)|\.\.\.more$/ig,'').replace(/\s+/g,' ').trim()).filter(x=>x&&!/\((?!author|autora?\b)[^)]*\)$/i.test(x)).map(x=>x.replace(/\s*\([^)]*\)$/,'')))]; }
+/* «Expected 16 Mar 27», «Expected publication March 16, 2027» o «… 2027» → '2027-03-16' */
+function webFechaSale(t){
+  const so=t.match(/expected\s+(?:publication\s+)?(20\d\d)\b/i); if(so) return so[1];
+  const M=['jan ene','feb','mar','apr abr','may','jun','jul','aug ago','sep','oct','nov','dec dic'], mes=x=>M.findIndex(k=>k.split(' ').includes(x.slice(0,3).toLowerCase()))+1, an=y=>y.length===2?'20'+y:y;
+  let m, d='', me=0, a='';
+  if(m=t.match(/expected\s+(?:publication\s+)?(\d{1,2})\s+(?:de\s+)?([a-z]{3,})\.?,?\s+(?:de\s+)?(\d{4}|\d{2})\b/i)){ d=m[1]; me=mes(m[2]); a=an(m[3]); }
+  else if(m=t.match(/expected\s+(?:publication\s+)?([a-z]{3,})\.?\s+(\d{1,2}),?\s+(\d{4}|\d{2})\b/i)){ d=m[2]; me=mes(m[1]); a=an(m[3]); }
+  else if(m=t.match(/expected\s+(?:publication\s+)?([a-z]{3,})\.?\s+(\d{4})\b/i)){ me=mes(m[1]); a=m[2]; }
+  return a&&me?ventaLee([d,me,a].filter(Boolean).join('/')):'';
+}
 function webParseGoodreadsBook(text){
   if(!/goodreads/i.test(text)) return null;
   const L=text.split(/\r?\n/).map(s=>s.trim());
-  const iR=L.findIndex((l,i)=>/^\d[.,]\d{2}$/.test(l)&&/\d\s*ratings?/i.test(L[i+1]||'')); // «1 rating» o «21,362 ratings»
-  if(iR<0) return null;
+  const nota=i=>/^\d[.,]\d{2}$/.test(L[i])&&/\d\s*ratings?/i.test(L[i+1]||''); // «1 rating» o «21,362 ratings»
+  const iE=L.findIndex(l=>/^not yet published\b/i.test(l)); // sin publicar: entre la autora y la nota va «Not yet published Expected 16 Mar 27», y a veces no hay nota
+  let iR=L.findIndex((l,i)=>nota(i)&&(iE<0||i<iE+8)), iS=iR+2;
+  if(iR<0&&iE<0) return null;
+  if(iE>=0){ iS=Math.max(iR<0?0:iR+2,iE+1); if(iR<0||iR>iE) iR=iE; while(iS<L.length&&(!L[iS]||/^(expected\b.{0,40}|rate this book|want to read|notify me.*|buy on .*|pre-?order.*|\d[\d,.]* (ratings?|reviews?).*)$/i.test(L[iS]))) iS++; }
   const r={fuente:'Goodreads',etiquetas:[],avisos:[],paises:[],umbral:0};
   const prev=[]; for(let j=iR-1;j>=0&&prev.length<3;j--) if(L[j]) prev.push(L[j]);
   r.autoras=webAutoras((prev[0]||'').split(/\s*,\s+(?!(?:Jr|Sr|Ph)\b)/)); r.autora=r.autoras[0]||'';
   r.titulo=prev[1]||'';
   const ms=(prev[2]||'').match(/^(.+?)\s*#\s*(\d+(?:\.\d+)?)$/); if(ms){ r.saga=ms[1].trim(); r.sagaNum=ms[2]; }
   const iG=L.findIndex((l,i)=>i>iR&&/^Genres$/i.test(l));
-  const iFin=L.findIndex((l,i)=>i>iR+1&&/^(Show more|Genres)$/i.test(l));
-  r.sinopsis=L.slice(iR+2,iFin>0?iFin:undefined).join('\n').replace(/\n{3,}/g,'\n\n').trim();
-  if(iG>0) for(let j=iG+1;j<L.length;j++){ const l=L[j]; if(!l) continue; if(/^\.\.\.more$|pages,|^\d+ pages|First published|^Published/i.test(l)) break; r.etiquetas.push({t:l,n:1}); }
+  const iFin=L.findIndex((l,i)=>i>=iS&&/^(Show more|Genres)$/i.test(l));
+  r.sinopsis=L.slice(iS,iFin>0?iFin:undefined).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  if(iG>0) for(let j=iG+1;j<L.length;j++){ const l=L[j]; if(!l) continue; if(/^\.\.\.more$|pages,|^\d+ pages|First published|^Published|^Expected publication/i.test(l)) break; r.etiquetas.push({t:l,n:1}); }
   let m=text.match(/(\d[\d,]*)\s+pages/i); if(m) r.paginas=m[1].replace(/,/g,'');
   m=text.match(/First published\s+[^\n]*?(\d{4})/i)||text.match(/\nPublished\s*\n?[^\n]*?(\d{4})/i); if(m) r.anio=m[1];
+  if(iE>=0){ const s=[(text.match(/expected publication[^\n]{0,40}/i)||[''])[0],L[iE]+' '+(L[iE+1]||'')].map(webFechaSale).sort((a,b)=>b.length-a.length)[0]; if(s){ r.sale=s; r.anio=s.slice(0,4); } }
   m=text.match(/ISBN\s*\n?\s*(97[89]\d{10}|\d{9}[\dXx])/); if(m) r.isbn=m[1];
   return r;
 }
@@ -6040,6 +6054,11 @@ async function webPasteApply(r,status,ta){
   if(r.autora&&!authors.length){ authors=r.autoras&&r.autoras.length?[...r.autoras]:[r.autora]; renderAuthorPills(); hechos.push(authors.length>1?'autoras':'autora'); authors.forEach(autoFillPaisOrigen); }
   if(r.portadas&&r.portadas.length&&vacio('fCover')){ const u=await webPortadaVale(r.portadas); if(otra()) return; if(u&&vacio('fCover')){ document.getElementById('fCover').value=u; onCoverUrlInput(u); hechos.push('portada'); } }
   pon('fPages',r.paginas,'páginas'); pon('fYear',r.anio,'año'); pon('fIsbn',r.isbn,'ISBN');
+  if(r.sale&&ventaProx({source:'radar',sale:r.sale})){
+    if(!editingId&&sel.source!=='radar'){ setSource('radar'); hechos.push('sección: radar'); }
+    const fs=document.getElementById('fSale'), v=ventaVer(r.sale), ya=fs.value.trim();
+    if(sel.source==='radar'&&ya!==v&&(!ya||v.endsWith('/'+ya))){ fs.value=v; hechos.push('sale el '+v); } // si solo ponía el año, se completa
+  }
   if(r.saga&&vacio('fSagaName')){ pon('fSagaName',r.saga,'saga'); pon('fSagaNum',r.sagaNum,'n.º de saga'); }
   if(r.spicy!=null&&sel.spicy==null){ sel.spicy=r.spicy; renderSpicy(); hechos.push('spicy '+r.spicy+'/5'); }
   const listas={genres:GENRES,subgenres:SUBGENRES,tropes:TROPES,dinamicas:DINAMICAS,characters:CHARACTERS,identidades:IDENTIDADES,content_warnings:CONTENT_WARNINGS};
