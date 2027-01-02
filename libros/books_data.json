@@ -217927,5 +217927,524 @@
     "my_rec": false,
     "my_rec_categories": [],
     "sale": "2027-02-09"
+  },
+  {
+    "id": "b_1798902176106_oxo9r",
+    "title": "Queen of Faces",
+    "authors": [
+      "Petra Lord"
+    ],
+    "year": 2026,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1770390122i/228342375.jpg",
+    "synopsis": "Goodreads Choice Award Award Nominee para los lectores favoritos de los lectores Fantasía y ciencia ficción para adultos jóvenes (2026) Una niña desesperada en una academia mágica despiadada enfrenta una elección entre la vida y la muerte: convertirse en asesina de la élite encantada o ver su cuerpo en descomposición Aliento.\n\nAnabelle Gage está atrapada en un cuerpo masculino y se está pudriendo de adentro hacia afuera. En Caimor, donde la élite mágica compra e intercambia cuerpos de diseñador como la ropa, Ana no puede permitirse el lujo de escapar de su forma andrajosa. Cuando falla el examen de ingreso a la prestigiosa Academia Paragon, su última esperanza de ganar un nuevo cuerpo implosiona. A medida que el reloj funciona hasta su último aliento, se ve obligada a usar su magia de ilusión para robar un chasis saludable, antes de que la suya la mate.\n\nPero Ana es atrapada por nada menos que el director de Paragon Academy, quien plantea un brutal ultimátum: enfrentar la ejecución de su crimen o convertirse en mercenario a su mando. La revuelta se prepara en el inframundo smog de Caimor, y los ricos y poderosos no se detendrán ante nada para acabar con los rebeldes y la infame bruja oscura a su mando, el Black Wraith.\n\nSin más remedio que aceptar, Ana robará, luchará y matará su camino hacia la salvación. Pero su supervivencia depende de una peligrosa banda de un asesino impulsivo, una menudadora bomba y un exiliado seductor que podría deletrear su ruina. A medida que Ana se ve enredada en una red enredada de secretos, la línea entre el villano y el héroe se rompe, y Ana debe decidir por qué lado vale la pena morir.",
+    "pages": 432,
+    "isbn": "9780008688615",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Fantasía",
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Romance",
+      "YA",
+      "Dark Academia"
+    ],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Magia",
+      "Familia",
+      "Crimen",
+      "Feminismo",
+      "Sobrenatural",
+      "Coming of Age",
+      "Queer",
+      "Universidad"
+    ],
+    "identidades": [],
+    "characters": [
+      "Mercenaria / Asesina",
+      "Estudiante"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmyejw6bkzer",
+        "nombre": "Anabelle Gage",
+        "profesiones": [
+          "Mercenaria / Asesina"
+        ],
+        "identidades": [],
+        "edad": 17
+      },
+      {
+        "id": "pmyejw6bk1c2",
+        "nombre": "Weston Ebbridge",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [],
+        "edad": 17
+      }
+    ],
+    "dinamicas": [],
+    "tropes": [
+      "Friends to Lovers",
+      "Forbidden Love",
+      "Found Family",
+      "Hurt/Comfort"
+    ],
+    "edad": [
+      "Young Adult (15–18)"
+    ],
+    "pais_cultura": [
+      "Mundo fantástico"
+    ],
+    "ubicaciones": [],
+    "epoca": null,
+    "periodo": null,
+    "tipo_mundo": "Mundo ficticio",
+    "entornos": [
+      "Universidad",
+      "Ciudad",
+      "Campo",
+      "Mundo criminal",
+      "Viaje"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Reino Unido"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Alcohol",
+      "Clasismo",
+      "Enfermedad Terminal",
+      "Suicidio / Intento de Suicidio"
+    ],
+    "spicy": 1,
+    "rapidez_romance": 3,
+    "formato": null,
+    "adaptacion": null,
+    "sagaName": "Queen of Faces",
+    "sagaNum": 1,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798902566740_so43n",
+    "title": "Heart of Arson: The Phoenix Queen",
+    "authors": [
+      "Caramia Sami"
+    ],
+    "year": 2024,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1709941001i/209649715.jpg",
+    "synopsis": "María Fiamma debe tratar de navegar su reinado después de años de ser una marginada aislada en la corte. Debe aprender a sacrificar tanto su ego como el amor por el reino que nunca la amó. Sus únicos compañeros hasta ahora han sido los fantasmas que acechan al castillo de Infiamma. Arabella Marella es una nueva llegada a la corte, cuyo único objetivo es ganar estatus, y proporcionarle recursos a su territorio de origen en el proceso. Nunca anticipó que se enamoraría de la reina del Fénix.",
+    "pages": 479,
+    "isbn": null,
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Fantasía",
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Romance"
+    ],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Crimen",
+      "Familia",
+      "Magia",
+      "Sobrenatural",
+      "Queer",
+      "Universidad"
+    ],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Realeza",
+      "Diplomática",
+      "Consejera real"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmyek3n0dect",
+        "nombre": "Maria Fiamma",
+        "profesiones": [
+          "Realeza"
+        ],
+        "identidades": [],
+        "edad": 23
+      },
+      {
+        "id": "pmyek3n0d9zw",
+        "nombre": "Arabella Marella",
+        "profesiones": [
+          "Diplomática",
+          "Consejera real"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 21
+      }
+    ],
+    "dinamicas": [
+      "Boss × Employee"
+    ],
+    "tropes": [
+      "Friends to Lovers",
+      "Hurt/Comfort",
+      "Jealousy Trope",
+      "Found Family",
+      "Workplace Romance"
+    ],
+    "edad": [
+      "New Adult (18–24)"
+    ],
+    "pais_cultura": [
+      "Mundo fantástico"
+    ],
+    "ubicaciones": [],
+    "epoca": "Futurista",
+    "periodo": null,
+    "tipo_mundo": "Mundo ficticio",
+    "entornos": [
+      "Palacio",
+      "Ciudad",
+      "Campo"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abandono",
+      "Abuso de Poder",
+      "Abuso Emocional / Gaslighting",
+      "Abuso Infantil",
+      "Abuso Sexual",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Bullying",
+      "Clasismo",
+      "Conflictos Familiares",
+      "Distanciamiento Familiar / Rechazo",
+      "Drogas / Consumo de Sustancias",
+      "Esclavitud",
+      "Guerra / Conflicto Armado",
+      "Maltrato Físico",
+      "Manipulación Psicológica",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Prostitución / Trabajo Sexual",
+      "PTSD / Trauma",
+      "Secuestro / Cautiverio",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 4,
+    "formato": "Dúo",
+    "adaptacion": null,
+    "sagaName": "Heart of Arson",
+    "sagaNum": 1,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798902651649_nu3fg",
+    "title": "Heart of Arson: The Mad Queen",
+    "authors": [
+      "Caramia Sami"
+    ],
+    "year": 2026,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1780289348i/252930229.jpg",
+    "synopsis": "A medida que avanza la guerra entre Infiamma y Eminencia, María Fiamma debe apoyarse en la reputación de su padre para mantener vivos a sus seres queridos. Al encontrarse rodeada de más mentiras que fantasmas, María tiene que decidir si salvar el legado de su familia o ella misma.\n\nArabella Marella regresa con motivos ocultos que, si no se ejecutan correctamente, pueden costarle todo. La advertencia de Brando se cierne sobre ella como una niebla sofocante, amenazando con consumir lo último de su cordura. 475 páginas, edición Kindle\n\nPublicado el 1 de junio de 2026\n\nEsta edición formato 475 páginas, edición Kindle Publicado el 1 de junio de 2026 ISBN 979892533811 ASIN B0GX3BDFD1 Idioma Inglés Más ediciones Heart of Arson: The Mad Queen Book Cover Sami 2026 Mostrar las 2 ediciones Más información Estadísticas de libros\n\nMenos detalles\n\n9 personas quieren leer sobre la imagen de perfil de autor para Caramia Sami. Caramia Sami 2 Libros 10 seguidores\n\nFollow Sami es un autor independiente de Nevada y Massachusetts. Pasa el noventa por ciento de su tiempo en la biblioteca, el resto de su tiempo haciendo joyas en casa. Heart of Arson es su primera novela, para la que creó el concepto durante su último año de pregrado en la Universidad de Nevada, Las Vegas. Calificaciones y reseñas Imagen de perfil para Bea. ¿Qué te parece? Califica este libro\n\nEscriba una reseña Amigos y siguiendo a nadie que conozca ha leído este libro. ¡Lo recomiendo a un amigo! Reseñas de la comunidad 5.00 2 Calificaciones1 Comentario 5 Estrellas 2 (100%) 4 Estrellas 0 (0%) 3 Estrellas 0 (0%) 2 Estrellas 0 (0%) 1 Estrella 0 (0%) Buscar Texto\n\nBuscar texto de revisión\n\nFiltros que muestran 1 - 1 de 1 Revise la imagen de perfil de Amber el noveno. Ámbar el noveno 196 opiniones 27 seguidores\n\nSeguir 28 de septiembre de 2026\n\nLa autora puede reunirse conmigo en un estacionamiento de Waffle House de su elección, estamos peleando 😭",
+    "pages": 475,
+    "isbn": "9798992533811",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Fantasía",
+      "Acción",
+      "Aventura",
+      "Drama",
+      "Romance",
+      "Thriller"
+    ],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Crimen",
+      "Familia",
+      "Magia",
+      "Sobrenatural",
+      "Coming of Age",
+      "Mitología"
+    ],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Realeza",
+      "Política"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmyek68d7iow",
+        "nombre": "Maria Fiamma",
+        "profesiones": [
+          "Realeza"
+        ],
+        "identidades": [],
+        "edad": 27
+      },
+      {
+        "id": "pmyek68d7xcj",
+        "nombre": "Arabella Marella",
+        "profesiones": [
+          "Política"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      }
+    ],
+    "dinamicas": [],
+    "tropes": [
+      "Second Chance Romance",
+      "Hurt/Comfort",
+      "Jealousy Trope",
+      "Love Triangle"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Mundo fantástico"
+    ],
+    "ubicaciones": [],
+    "epoca": "Futurista",
+    "periodo": null,
+    "tipo_mundo": "Mundo ficticio",
+    "entornos": [
+      "Palacio",
+      "Ciudad",
+      "Campo",
+      "Universidad",
+      "Isla",
+      "Mundo criminal"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abandono",
+      "Abuso de Poder",
+      "Abuso Emocional / Gaslighting",
+      "Acoso / Hostigamiento",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Bullying",
+      "Clasismo",
+      "Conflictos Familiares",
+      "Distanciamiento Familiar / Rechazo",
+      "Drogas / Consumo de Sustancias",
+      "Guerra / Conflicto Armado",
+      "Ideación Suicida",
+      "Maltrato Físico",
+      "Manipulación Psicológica",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "PTSD / Trauma",
+      "Secuestro / Cautiverio",
+      "Suicidio / Intento de Suicidio",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 3,
+    "formato": "Dúo",
+    "adaptacion": null,
+    "sagaName": "Heart of Arson:",
+    "sagaNum": 2,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798902775883_988gi",
+    "title": "Bloodmoon: Bound",
+    "authors": [
+      "Emily K. Hardy"
+    ],
+    "year": 2022,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1657377780i/61414631.jpg",
+    "synopsis": "Cinco años después de la desaparición de su mejor amiga, Ashley West recibe una llamada telefónica que la envía a buscar respuestas. La única pista que tiene que seguir es el nombre de la Dra. Florence Stewart, una poderosa vampira registrada que gobierna la escena del club de Nueva Orleans. Después de reunirse con John Beaufort, un conocido asociado de Florence, Ashely entra en un arreglo con una vampiro sexy y melancólica, Charlotte Allard. El plan es simple, encuentra a su amiga y sal. Enamorarse nunca estuvo en la agenda, y viene con la mordida.",
+    "pages": 271,
+    "isbn": null,
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Paranormal",
+      "Acción",
+      "Romance",
+      "Thriller",
+      "Drama",
+      "Fantasía"
+    ],
+    "subgenres": [
+      "BDSM",
+      "Crimen",
+      "Sobrenatural",
+      "Familia",
+      "Queer"
+    ],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Mercenaria / Asesina",
+      "Estudiante",
+      "Vampira"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmyek93x1tih",
+        "nombre": "Charlotte Allard",
+        "profesiones": [
+          "Mercenaria / Asesina"
+        ],
+        "identidades": [],
+        "edad": 277
+      },
+      {
+        "id": "pmyek93x26qf",
+        "nombre": "Ashley West",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 21
+      }
+    ],
+    "dinamicas": [
+      "Dominante × Sumisa"
+    ],
+    "tropes": [
+      "Age Gap",
+      "Forced Proximity",
+      "Strangers to Lovers",
+      "Hurt/Comfort"
+    ],
+    "edad": [
+      "Inmortal (+100)",
+      "New Adult (18–24)"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Louisiana",
+        "ciudad": "Nueva Orleans",
+        "localidad": null,
+        "lugares": [
+          "The Louisiana Grand (casino de John)",
+          "Casa de Charlotte (vivienda principal",
+          "Crimson (club nocturno)",
+          "The Last Drop (club nocturno)",
+          "Fang (club nocturno)",
+          "D.o.A. (club nocturno)",
+          "Almacén abandonado utilizado",
+          "Aparcamiento del casino",
+          "Calles y barrios residenciales de Nueva Orleans",
+          "Comisaría y dependencias policiales"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista con elementos sobrenaturales",
+    "entornos": [
+      "Ciudad",
+      "Mundo criminal"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": null,
+    "ambientacion": [],
+    "content_warnings": [
+      "Abuso de Poder",
+      "Abuso Emocional / Gaslighting",
+      "Acoso / Hostigamiento",
+      "Acoso Sexual",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Conflictos Familiares",
+      "Distanciamiento Familiar / Rechazo",
+      "Esclavitud",
+      "Maltrato Físico",
+      "Manipulación Psicológica",
+      "Muerte",
+      "PTSD / Trauma",
+      "Secuestro / Cautiverio",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 4,
+    "formato": null,
+    "adaptacion": null,
+    "sagaName": null,
+    "sagaNum": null,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
   }
 ]
