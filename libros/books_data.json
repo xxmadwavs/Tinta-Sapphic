@@ -217297,5 +217297,135 @@
     "my_rec": false,
     "my_rec_categories": [],
     "sale": "2027"
+  },
+  {
+    "id": "b_1798900639651_m0jap",
+    "title": "The Sting of Victory",
+    "authors": [
+      "S. D. Simper"
+    ],
+    "year": 2018,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1616683059i/57524349.jpg",
+    "synopsis": "El terror abunda, los monstruos se levantan y los corazones se rompen en la primera entrega de los dioses caídos.\n\n\"Cuando te enfrentes a la monstruosidad, conviértete en el monstruo mayor. El aguijón de la victoria se desvanecerá con el tiempo\".\n\nAtormentada por una historia de horror y abuso, Flowridia, una bruja con un corazón tierno, encuentra una segunda oportunidad en el hogar de la familia real de su reino. Con el empleo viene la amistad, y tal vez finalmente haya encontrado un lugar al que pertenecer, hasta que llama la atención de Lady Ayla Darkleaf, una mujer con gracia tentadora y una sonrisa depredadora. El mundo corrupto de la política la consume, y Flowridia cae en una historia de amor tóxica que seguramente está condenada a la angustia. Sin embargo, cuando se desarrolla el legado de Ayla como monstruo, Flowridia solo ve el tierno alma escondida debajo.\n\nUna antigua deidad regresa, empeñada en restaurar el mundo a su orden natural, y el reino de Flowridia tiene la tarea de detenerlo. Atrapados en el choque de dioses que siguió, su lealtad será tentada a cada paso, por la familia, por el destino y por la mujer cuyas garras se apoderan de su corazón.",
+    "pages": 322,
+    "isbn": "9781732461116",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Fantasía",
+      "Romance",
+      "Aventura",
+      "Acción",
+      "Drama",
+      "Horror"
+    ],
+    "subgenres": [
+      "Magia",
+      "Mitología",
+      "Sobrenatural",
+      "Familia",
+      "Crimen",
+      "Autodescubrimiento",
+      "Erótica",
+      "Feminismo"
+    ],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Jardinera",
+      "Ejecutiva / Directiva",
+      "Vampira"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmyeiymzxo92",
+        "nombre": "Flowridia",
+        "profesiones": [
+          "Jardinera"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmyeiymzxgxr",
+        "nombre": "Ayla Darkleaf",
+        "profesiones": [
+          "Ejecutiva / Directiva"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 1736
+      }
+    ],
+    "dinamicas": [
+      "Dark × Light",
+      "Feroz × Tierna",
+      "Protectora × Delicada",
+      "Dominante × Sumisa"
+    ],
+    "tropes": [
+      "Strangers to Lovers",
+      "Forbidden Love",
+      "Age Gap",
+      "Hurt/Comfort",
+      "Secret Relationship",
+      "Opposites Attract"
+    ],
+    "edad": [
+      "Inmortal (+100)"
+    ],
+    "pais_cultura": [
+      "Mundo fantástico"
+    ],
+    "ubicaciones": [],
+    "epoca": null,
+    "periodo": null,
+    "tipo_mundo": "Fantasía",
+    "entornos": [
+      "Palacio",
+      "Ciudad",
+      "Campo",
+      "Viaje"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": null,
+    "ambientacion": [],
+    "content_warnings": [
+      "Abuso Emocional / Gaslighting",
+      "Abuso de Poder",
+      "Acoso / Hostigamiento",
+      "Conflictos Familiares",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Maltrato Físico",
+      "Manipulación Psicológica",
+      "Secuestro / Cautiverio",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios",
+      "Contenido Adulto (R18)",
+      "Trauma Mental"
+    ],
+    "spicy": 5,
+    "rapidez_romance": 4,
+    "formato": "Saga",
+    "adaptacion": null,
+    "sagaName": "Fallen Gods",
+    "sagaNum": 1,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
   }
 ]
