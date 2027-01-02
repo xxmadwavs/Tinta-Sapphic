@@ -20,7 +20,7 @@
  */
 'use strict';
 
-const VERSION = '10';
+const VERSION = '11';
 const SCOPE_URL = new URL('./', self.location).href;          // https://…/TINTA-SAPPHIC-GL-PANELS-2.0/
 const SCOPE = new URL(SCOPE_URL).pathname;                      // /TINTA-SAPPHIC-GL-PANELS-2.0/
 const PFX = 'glp:' + SCOPE + ':';
