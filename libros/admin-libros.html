@@ -278,6 +278,9 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .admin-search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;pointer-events:none}
 .admin-filter-chips{display:flex;gap:.35rem;flex-wrap:wrap}
 .admin-filter-chip{padding:5px 13px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-size:11.5px;font-family:'Instrument Sans',sans-serif;cursor:pointer;transition:all .14s;white-space:nowrap}
+.lote-cab{display:flex;justify-content:space-between;align-items:center}.lote-cab .btn{text-transform:none;letter-spacing:0}#loteT{width:100%;height:44vh;min-height:180px;padding:12px 14px;border:1px solid var(--border2);border-radius:10px;background:var(--surface2);color:var(--text);font:13px/1.5 ui-monospace,Consolas,monospace;resize:vertical}#loteM{margin-top:8px}
+.lote section{padding:14px 0;border-top:1px solid var(--border2);overflow-wrap:anywhere}#ghDlg .lote p{margin:8px 0 0 32px}.lote .lote-m{color:var(--muted);font-size:13px}#ghDlg .lote-t{display:flex;gap:12px;align-items:flex-start;font-weight:400;cursor:pointer}.lote-t input,#ghDlg .lote-t input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}.lote-t span{flex:1}.lote-t small{color:var(--muted);font-size:13px}.lote-t em{font-style:normal;font-size:12.5px;color:var(--accent2);white-space:nowrap}.lote-c,.lote details{margin:8px 0 0 32px;font-size:13.5px}.lote-c{padding:9px 12px;border-radius:10px;background:var(--gold-soft)}.lote-c s{color:var(--muted)}.lote summary{cursor:pointer;color:var(--muted)}.lote details div{margin-top:4px}.lote select{max-width:100%;padding:7px 10px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font:inherit}#loteSi:disabled{opacity:.5}
+.inc-barra{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;font-size:12.5px;color:var(--muted);padding-top:4px}.inc-barra[hidden]{display:none}.inc-barra select{padding:6px 10px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font:inherit}.inc-falta{font-size:12.5px;color:var(--accent2);margin-top:2px}#incFicha{margin-right:auto;font-size:12.5px;color:var(--accent2)}#incSalta[hidden],#incSigue[hidden]{display:none}
 .admin-filter-chip:hover{border-color:var(--accent);color:var(--accent2)}
 .admin-filter-chip.active-thais{background:var(--accent-soft);border-color:var(--accent);color:var(--accent2)}
 .admin-filter-chip.active-other{background:rgba(91,188,176,0.15);border-color:var(--teal);color:var(--teal)}
@@ -669,7 +672,8 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
     <label class="import-label" for="importFile">⬆ Importar JSON</label>
     <input type="file" id="importFile" accept=".json" onchange="importJSON(this)">
     <span class="cp-estado" id="cpEstado" role="status"></span>
-    <button class="btn teal small" onclick="exportJSON()">⬇ Exportar JSON</button>
+    <button class="btn small" onclick="exportJSON()">⬇ Exportar JSON</button>
+    <button class="btn teal small" onclick="publicar()">Publicar</button>
     <button class="btn small" onclick="adminLogout()">Salir</button>
     <button class="btn primary small" onclick="openAddModal()">+ Añadir libro</button>
   </div>
@@ -704,7 +708,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
   <div class="main-panel active" id="panelLibros">
 
     <div class="card">
-      <div class="card-title">Catálogo</div>
+      <div class="card-title lote-cab">Catálogo <button type="button" class="btn small" onclick="loteAbre()">Pegar varias fichas</button></div>
       <div class="admin-filter-bar">
         <div class="admin-search-wrap">
           <span class="admin-search-icon">🔍</span>
@@ -721,7 +725,9 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
           <button class="admin-filter-chip" id="afWattpad" onclick="setAdminFilter('wattpad')">📙 Wattpad</button>
           <button class="admin-filter-chip" id="afRadar" onclick="setAdminFilter('radar')">📡 En el radar</button>
           <button class="admin-filter-chip" id="afSinPantalla" onclick="setAdminFilter('sinpantalla')">📺 Con serie o película, sin fechas</button>
+          <button class="admin-filter-chip" id="afIncompletos" onclick="setAdminFilter('incompletos')">Incompletos</button>
         </div>
+        <div class="inc-barra" id="incBarra" hidden></div>
         <span class="admin-results-count" id="adminResultsCount"></span>
       </div>
       <div id="bookList"><div class="empty">Cargando…</div></div>
@@ -920,6 +926,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
       <div class="top10-source-chips">
         <button class="top10-source-chip active-other" id="t10ChipOther" onclick="setAdminTop10Source('other')">🌍 Occidentales</button>
         <button class="top10-source-chip" id="t10ChipSpanish" onclick="setAdminTop10Source('spanish')">💜 Español</button>
+        <button class="btn small" onclick="tfTop10()">Post de Telegram</button>
       </div>
       <div id="adminTop10Container"><div class="empty">Cargando…</div></div>
     </div>
@@ -1522,8 +1529,11 @@ Filadelfia"></textarea></div>
     </div><!-- /modal-body -->
 
     <div class="modal-footer">
+      <span id="incFicha"></span>
       <button class="btn" onclick="cpFichaDescartar()">Cancelar</button>
+      <button class="btn" id="incSalta" onclick="incSiguiente()" hidden>Saltar</button>
       <button class="btn primary" id="saveBtn" onclick="saveBook()">Guardar libro</button>
+      <button class="btn primary" id="incSigue" onclick="incSiguiente(true)" hidden>Guardar y abrir el siguiente</button>
     </div>
 
   </div>
@@ -1806,7 +1816,7 @@ let authors = []; // array of strings
 let editions = []; // array of {lang, store, url}
 
 const ADMIN_PAGE_SIZE = 25;
-let adminPages = {thais:1, other:1, spanish:1, baihee:1, asian:1, african:1, wattpad:1, radar:1};
+let adminPages = {inc:1, thais:1, other:1, spanish:1, baihee:1, asian:1, african:1, wattpad:1, radar:1};
 
 /* ── AUTH ── */
 async function adminLogin() {
@@ -1861,6 +1871,7 @@ async function cargarCatalogoSolo(){
   if(books.length) return;
   const box=document.getElementById('catCarga'), di=(t,mal)=>{ box.textContent=t; box.classList.toggle('mal',!!mal); box.style.display=t?'':'none'; };
   if(location.protocol==='file:'){ di('Has abierto el admin con doble clic y así el navegador no deja cargar los libros solos. Ábrelo con iniciar-admin-libros.bat o usa «Importar JSON».',true); return; }
+  if(await ghCarga(di)) return;
   di('Cargando books_data.json…');
   let r,data;
   try{ r=await fetch('books_data.json',{cache:'no-store'}); }catch(e){ di('No se ha podido cargar books_data.json. Usa «Importar JSON».',true); return; }
@@ -1870,7 +1881,364 @@ async function cargarCatalogoSolo(){
   if(books.length||cpCambios){ di(''); return; } // mientras cargaba ya has importado o guardado algo: no se toca
   ponerCatalogo(data);
   const f=r.headers.get('last-modified');
-  di(data.length+' libros cargados de books_data.json'+(f?' (archivo del '+cpCuando(f)+')':'')+'. Cuando exportes, cambia el de la carpeta por el nuevo.'+portadasAviso(faltan),faltan>0);
+  di(data.length+' libros cargados de books_data.json'+(f?' (archivo del '+cpCuando(f)+')':'')+'. Cuando exportes, cambia el de la carpeta por el nuevo.'+(ghFallo?' No se han podido abrir los publicados: '+ghFallo:'')+portadasAviso(faltan),faltan>0||!!ghFallo);
+}
+
+/* ── PUBLICAR ──
+   Sube el catálogo a GitHub sin pasar por la web de GitHub. Hace falta una clave que se crea una vez y se queda solo en este navegador.
+   Con la clave puesta, el admin abre siempre lo que hay publicado, no el archivo de la carpeta: así nunca se publica encima una versión vieja.
+   Antes de subir se compara con lo publicado y se enseña qué cambia. Va en una sola subida: o entra todo o no entra nada. */
+const GH={api:'https://api.github.com',repo:'xxmadwavs/Tinta-Sapphic',rama:'main',carpeta:'libros',que:'Libros'};
+let ghBase=null; // versión publicada de la que parte lo que hay en pantalla (null = viene de un archivo, no se sabe)
+const ghLocal=()=>/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const ghClave=()=>{ try{ return ghLocal()?localStorage.getItem('ts_github')||'':''; }catch(e){ return ''; } };
+const ghTexto=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+async function ghPide(ruta,cuerpo,metodo,clave){
+  const crudo=/^\/git\/blobs\/\w/.test(ruta); let r;
+  try{ r=await fetch(GH.api+'/repos/'+GH.repo+ruta,{method:metodo||(cuerpo?'POST':'GET'),cache:'no-store',headers:{Authorization:'Bearer '+(clave||ghClave()),Accept:crudo?'application/vnd.github.raw+json':'application/vnd.github+json'},body:cuerpo?JSON.stringify(cuerpo):undefined}); }
+  catch(e){ throw new Error('No hay conexión con GitHub. Comprueba internet y vuelve a probar.'); }
+  if(r.ok) return crudo?r.text():r.json();
+  const e=new Error(r.status===401?'GitHub no acepta la clave: está mal copiada o ha caducado. Crea otra y ponla aquí.'
+    :r.status===403||r.status===404?'La clave no tiene permiso. Al crearla hay que elegir el repositorio Tinta-Sapphic y, en «Contents», «Read and write».'
+    :r.status===409||r.status===422?'Mientras publicabas ha cambiado algo en GitHub. Vuelve a pulsar «Publicar».'
+    :'GitHub no responde bien ahora mismo ('+r.status+'). Prueba dentro de un rato.');
+  e.clave=[401,403,404].includes(r.status); throw e;
+}
+async function ghMira(clave){ // cómo está GitHub ahora mismo
+  const commit=(await ghPide('/git/ref/heads/'+GH.rama,null,'GET',clave)).object.sha;
+  const [c,l]=await Promise.all([ghPide('/git/commits/'+commit,null,'GET',clave),ghPide('/contents/'+GH.carpeta+'?ref='+commit,null,'GET',clave)]);
+  return {commit,arbol:c.tree.sha,sha:Object.fromEntries(l.map(x=>[x.name,x.sha]))};
+}
+const ghLee=sha=>ghPide('/git/blobs/'+sha).then(t=>JSON.parse(t.replace(/^\uFEFF/,'')));
+async function ghSube(est,archivos,mensaje){
+  const sha=await Promise.all(archivos.map(a=>ghPide('/git/blobs',{content:a.texto,encoding:'utf-8'}).then(b=>b.sha)));
+  const arbol=await ghPide('/git/trees',{base_tree:est.arbol,tree:archivos.map((a,i)=>({path:GH.carpeta+'/'+a.nombre,mode:'100644',type:'blob',sha:sha[i]}))});
+  const c=await ghPide('/git/commits',{message:mensaje,tree:arbol.sha,parents:[est.commit]});
+  await ghPide('/git/refs/heads/'+GH.rama,{sha:c.sha,force:false},'PATCH');
+  return Object.fromEntries(archivos.map((a,i)=>[a.nombre,sha[i]]));
+}
+const ghOrden=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,c)=>(o[c]=x[c],o),{}):x);
+function ghCompara(antes,ahora){
+  const a=new Map(antes.map(x=>[x.id,x])), b=new Map(ahora.map(x=>[x.id,x])), nom=x=>x.title||x.titulo||'sin título';
+  const nuevos=ahora.filter(x=>!a.has(x.id)).map(nom), quitados=antes.filter(x=>!b.has(x.id)).map(nom), cambiados=ahora.filter(x=>a.has(x.id)&&ghOrden(a.get(x.id))!==ghOrden(x)).map(nom);
+  return {nuevos,quitados,cambiados,orden:!nuevos.length&&!quitados.length&&antes.some((x,i)=>x.id!==ahora[i].id)};
+}
+function ghVentana(h){
+  let d=document.getElementById('ghDlg');
+  if(!d){
+    d=document.createElement('dialog'); d.id='ghDlg'; d.setAttribute('aria-labelledby','ghT'); document.body.append(d);
+    d.addEventListener('cancel',e=>{ if(d.dataset.ocupado) e.preventDefault(); });
+    const s=document.createElement('style'); s.textContent=`#ghDlg{margin:auto;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px 28px;border:1px solid var(--border2);border-radius:20px;background:var(--surface);color:var(--text);font:14.5px/1.6 inherit;font-family:inherit}
+#ghDlg::backdrop{background:rgba(0,0,0,.62)}#ghDlg h2{font-size:21px;line-height:1.25;margin:0 0 10px;font-weight:600}#ghDlg p{margin:0 0 12px}#ghDlg ol{margin:0 0 14px;padding-left:22px}#ghDlg li{margin:5px 0}#ghDlg a{color:var(--accent2);text-decoration:underline}
+#ghDlg input{width:100%;box-sizing:border-box;padding:11px 13px;margin:4px 0 12px;border:1px solid var(--border2);border-radius:10px;background:var(--surface2);color:inherit;font:inherit}#ghDlg label{font-weight:600}
+#ghDlg ul{list-style:none;margin:0 0 14px;padding:0}#ghDlg ul li{padding:10px 0;border-top:1px solid var(--border);margin:0}#ghDlg ul small{display:block;font-size:13px;opacity:.75}#ghDlg .ojo{padding:11px 13px;border:1px solid #d4607a;border-radius:10px;background:rgba(212,96,122,.13)}
+#ghDlg .pie{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}#ghDlg .pie button{min-height:42px;padding:9px 18px}#ghDlg .quita{background:none;border:0;padding:0;margin-right:auto;color:inherit;opacity:.75;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}`; document.head.append(s);
+  }
+  d.innerHTML=h; d.style.width=''; delete d.dataset.ocupado; if(!d.open) d.showModal(); return d;
+}
+const ghCierra=()=>document.getElementById('ghDlg').close();
+const ghBoton=(t,f,si)=>`<button type="button" class="${si?'btn primary':'btn'}" onclick="${f}">${t}</button>`;
+function ghError(e){
+  ghVentana(`<h2 id="ghT">No se ha publicado</h2><p role="alert">${ghTexto(e.message)}</p><p>Tus cambios siguen aquí, no se ha perdido nada.</p><div class="pie">${ghBoton('Cerrar','ghCierra()')}${e.clave?ghBoton('Poner otra clave','ghPonClave()',1):ghBoton('Probar otra vez','publicar()',1)}</div>`);
+}
+function ghPonClave(){
+  const d=ghVentana(`<h2 id="ghT">Conectar con GitHub</h2><p>Solo hay que hacerlo una vez en cada admin. Después, publicar es pulsar un botón.</p>
+    <ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=Admin+Tinta+Sapphic&description=Publicar+desde+el+admin&target_name=xxmadwavs&expires_in=365&contents=write" target="_blank" rel="noopener">Abre esta página de GitHub</a> y entra con tu cuenta.</li>
+    <li>En <b>Repository access</b>, marca <b>Only select repositories</b> y elige <b>Tinta-Sapphic</b>.</li>
+    <li>En <b>Permissions</b>, comprueba que <b>Contents</b> está en <b>Read and write</b>.</li>
+    <li>Pulsa <b>Generate token</b>, copia la clave (empieza por «github_pat_») y pégala aquí.</li></ol>
+    <form id="ghF"><label for="ghK">Clave</label><input id="ghK" type="password" autocomplete="off" spellcheck="false" required><p id="ghM" role="alert"></p>
+    <p style="font-size:13px;opacity:.8">Se guarda solo en este navegador. No se la pases a nadie ni la subas a GitHub: con ella se puede cambiar tu web.</p>
+    <div class="pie">${ghBoton('Ahora no','ghCierra()')}<button class="btn primary">Guardar la clave</button></div></form>`);
+  const f=d.querySelector('#ghF'), m=d.querySelector('#ghM'); d.querySelector('#ghK').focus();
+  f.onsubmit=async e=>{
+    e.preventDefault(); const k=d.querySelector('#ghK').value.trim(), b=f.querySelector('.pie button:last-child'); if(!k) return;
+    b.disabled=true; m.textContent='Comprobando…';
+    try{ await ghMira(k); localStorage.setItem('ts_github',k); publicar(); }catch(x){ m.textContent=x.message; b.disabled=false; }
+  };
+}
+function ghOlvida(){ if(!confirm('¿Quitar la clave de este navegador? Para volver a publicar desde aquí tendrás que poner una.')) return; try{ localStorage.removeItem('ts_github'); }catch(e){} ghCierra(); }
+let ghListo=null; // lo que se ha enseñado y está pendiente de tu sí
+async function publicar(){
+  if(!ghLocal()){ ghVentana(`<h2 id="ghT">Publica desde tu ordenador</h2><p>Por seguridad, este botón solo funciona al abrir el admin con <b>iniciar-admin-libros.bat</b>.</p><div class="pie">${ghBoton('Cerrar','ghCierra()')}</div>`); return; }
+  if(!ghClave()){ ghPonClave(); return; }
+  ghVentana('<h2 id="ghT">Comparando con la web…</h2><p>Tarda unos segundos.</p>').dataset.ocupado='1';
+  try{
+    const arch=ghArchivos(); if(arch.error) throw new Error(arch.error);
+    const est=await ghMira(), subir=[]; let dif=null;
+    for(const a of arch){
+      const hay=est.sha[a.nombre]?await ghLee(est.sha[a.nombre]):null, ahora=JSON.parse(a.texto);
+      if(a.catalogo) dif=ghCompara(hay||[],ahora);
+      if(!hay||JSON.stringify(hay)!==JSON.stringify(ahora)) subir.push(a);
+    }
+    const cat=arch.find(a=>a.catalogo);
+    if(!subir.length){ ghBase=est.sha[cat.nombre]; ghHecho(); ghVentana(`<h2 id="ghT">No hay nada nuevo que publicar</h2><p>La web ya tiene exactamente lo mismo que ves aquí.</p><div class="pie"><button type="button" class="quita" onclick="ghOlvida()">Quitar la clave</button>${ghBoton('Cerrar','ghCierra()',1)}</div>`); return; }
+    ghListo={est,subir,dif,cat:cat.nombre};
+    const otra=ghBase&&ghBase!==est.sha[cat.nombre], lista=(n,t,v)=>v.length?`<li><b>${v.length} ${v.length===1?n:t}</b><small>${ghTexto(v.slice(0,8).join(' · '))}${v.length>8?' y '+(v.length-8)+' más':''}</small></li>`:'';
+    const extra=subir.filter(a=>!a.catalogo).map(a=>`<li><b>${a.que}</b></li>`).join('');
+    const avisos=(otra?'<p class="ojo"><b>En GitHub hay una versión más nueva que la que abriste aquí.</b> Si publicas, se perderá lo que se cambió allí. Si no sabes qué es, pulsa «Abrir lo publicado»: lo tuyo queda guardado y podrás recuperarlo.</p>':'')
+      +(!ghBase?'<p class="ojo"><b>Mira bien esta lista.</b> Lo que tienes abierto viene de un archivo o de una copia guardada. Si ves cambios que no has hecho tú, es que es más viejo que lo publicado: pulsa «Abrir lo publicado».</p>':'')
+      +(dif.quitados.length?`<p class="ojo"><b>Se ${dif.quitados.length===1?'va a quitar 1':'van a quitar '+dif.quitados.length} de la web.</b> Publica solo si ${dif.quitados.length===1?'lo':'los'} has borrado tú.</p>`:'');
+    ghVentana(`<h2 id="ghT">Esto es lo que cambia en la web</h2>${avisos}<ul>${lista('nuevo','nuevos',dif.nuevos)}${lista('cambiado','cambiados',dif.cambiados)}${lista('quitado','quitados',dif.quitados)}${dif.orden?'<li><b>Cambia el orden</b></li>':''}${extra}</ul>
+      <div class="pie"><button type="button" class="quita" onclick="ghOlvida()">Quitar la clave</button>${ghBoton('Cancelar','ghCierra()')}${otra||!ghBase?ghBoton('Abrir lo publicado','location.reload()'):''}${ghBoton(otra?'Publicar de todas formas':'Publicar','ghPublica()',1)}</div>`);
+  }catch(e){ ghError(e); }
+}
+async function ghPublica(){
+  const p=ghListo; ghListo=null; if(!p) return;
+  ghVentana('<h2 id="ghT">Publicando…</h2><p>No cierres esta pestaña.</p>').dataset.ocupado='1';
+  try{
+    const n=p.dif, m=[[n.nuevos,'nuevo'],[n.cambiados,'cambiado'],[n.quitados,'quitado']].filter(x=>x[0].length).map(x=>x[0].length+' '+x[1]+(x[0].length===1?'':'s')).join(', ');
+    const sha=await ghSube(p.est,p.subir,GH.que+': '+(m||'cambios')+' (desde el admin)');
+    ghBase=sha[p.cat]||p.est.sha[p.cat]; ghHecho();
+    ghVentana(`<h2 id="ghT">Publicado</h2><p>En uno o dos minutos se verá en <a href="https://tintasapphic.com" target="_blank" rel="noopener">tintasapphic.com</a>.</p><div class="pie">${ghBoton('Seguir trabajando','ghCierra()',1)}</div>`);
+  }catch(e){ ghError(e); }
+}
+function ghArchivos(){
+  if(!books.length) return {error:'No hay libros cargados, así que no se publica nada.'};
+  const faltan=books.filter(portadaId).length; if(faltan) return {error:'Falta'+(faltan===1?' 1 portada':'n '+faltan+' portadas')+' por cargar. Recarga el admin y vuelve a probar.'};
+  const ap={}, texto=JSON.stringify(books.map(b=>{ if(!/^data:/.test(b.cover||'')) return b; ap[b.id]=b.cover; return {...b,cover:'portada:'+b.id}; }),null,2);
+  return [{nombre:'books_data.json',texto,catalogo:true},{nombre:'portadas.json',texto:JSON.stringify(ap,null,1),que:'Portadas subidas desde tu ordenador'}];
+}
+function ghHecho(){ cpExportado(); }
+/* Abre lo publicado en vez del archivo de la carpeta. Devuelve false si no se ha podido, y entonces se usa el de la carpeta */
+async function ghCarga(di){
+  if(!ghClave()) return false;
+  di('Cargando los libros publicados…');
+  try{
+    const est=await ghMira(), [data,por]=await Promise.all([ghLee(est.sha['books_data.json']),est.sha['portadas.json']?ghLee(est.sha['portadas.json']):{}]);
+    if(!Array.isArray(data)) throw new Error('el archivo publicado no es el de los libros');
+    if(books.length||cpCambios){ di(''); return true; }
+    portadas=por; portadasEnCarpeta=true; const faltan=portadasPon(data);
+    ponerCatalogo(data); ghBase=est.sha['books_data.json'];
+    di(data.length+' libros, tal como están publicados en la web. Cuando termines, pulsa «Publicar».'+portadasAviso(faltan),faltan>0); return true;
+  }catch(e){ console.warn('[github]',e); ghFallo=e.message; return false; }
+}
+let ghFallo='';
+
+/* ── INCOMPLETOS ── libros a los que les falta algún dato de los marcados, con más votos primero */
+const INC={protagonistas:'Protagonistas',tropes:'Tropos',ubicaciones:'Ubicación',spicy:'Spicy',rapidez_romance:'Rapidez',genres:'Géneros',dinamicas:'Dinámica',content_warnings:'Advertencias',pages:'Páginas',pais_origen:'País de origen',lagrimas:'Lágrimas'};
+let incVer=['protagonistas','tropes','ubicaciones','spicy','rapidez_romance'], incSec='all';
+try{ const g=JSON.parse(localStorage.getItem('ts_incompletos')); if(Array.isArray(g)&&g.some(k=>INC[k])) incVer=g.filter(k=>INC[k]); }catch(e){}
+const incFalta=b=>incVer.filter(k=>b[k]==null||b[k]===''||(Array.isArray(b[k])&&!b[k].length));
+function incLista(){
+  const q=document.getElementById('adminSearch').value.toLowerCase().trim(), v=window._voteCounts||{};
+  return books.filter(b=>b.source!=='radar'&&(incSec==='all'||b.source===incSec)&&incFalta(b).length&&(!q||(b.title+' '+(b.authors||[]).join(' ')).toLowerCase().includes(q))).sort((a,b)=>(v[b.id]||0)-(v[a.id]||0)||a.title.localeCompare(b.title,'es'));
+}
+function incBarra(n){
+  const el=document.getElementById('incBarra'), si=adminFilterSection==='incompletos'; el.hidden=!si; if(!si) return;
+  el.innerHTML='<span>Que les falte:</span>'+Object.entries(INC).map(([k,t])=>`<button type="button" class="admin-filter-chip${incVer.includes(k)?' active-thais':''}" aria-pressed="${incVer.includes(k)}" onclick="incPon('${k}')">${t}</button>`).join('')
+    +`<select aria-label="Sección" onchange="incSec=this.value;adminPages.inc=1;renderBookList()"><option value="all">Todas las secciones</option>${Object.entries(TP_SECCION_LBL).filter(([k])=>k!=='radar').map(([k,t])=>`<option value="${k}"${k===incSec?' selected':''}>${t}</option>`).join('')}</select>`
+    +(n?`<button type="button" class="btn primary small" onclick="openEditModal(incLista()[0].id)">Empezar por el primero</button>`:'');
+}
+function incPon(k){
+  const n=incVer.includes(k)?incVer.filter(x=>x!==k):[...incVer,k]; if(!n.length){ showToast('Deja al menos uno marcado','warn'); return; }
+  incVer=n; try{ localStorage.setItem('ts_incompletos',JSON.stringify(n)); }catch(e){} adminPages.inc=1; renderBookList();
+}
+function incPie(){ // en la ficha: qué le falta y los botones de seguir
+  const b=adminFilterSection==='incompletos'&&editingId&&books.find(x=>x.id===editingId), f=b?incFalta(b):[];
+  document.getElementById('incFicha').textContent=f.length?'Le falta: '+f.map(k=>INC[k].toLowerCase()).join(', '):'';
+  document.getElementById('incSalta').hidden=document.getElementById('incSigue').hidden=!b;
+  if(b) openFold('sec-tools'); // a mano el cuadro de pegar la ficha
+}
+function incSiguiente(guarda){
+  const l=incLista().map(b=>b.id), i=l.indexOf(editingId), sig=l[i+1]||l.find(x=>x!==editingId);
+  if(guarda){ saveBook(); if(document.getElementById('bookModal').classList.contains('open')) return; } // falta algo obligatorio: se queda en la ficha
+  else{ if(cpFichaSucia()&&!confirm('Hay cambios sin guardar en esta ficha. ¿Descartarlos y pasar al siguiente?')) return; cpFichaGuardada(); closeModal(); }
+  if(sig){ openEditModal(sig); document.querySelector('#bookModal .modal-body').scrollTop=0; } else showToast('No queda ninguno más ✓','success');
+}
+
+/* ── PEGAR VARIAS FICHAS ──
+   Separa lo pegado en fichas (cada una empieza en su fila «Título»), busca cada libro en el catálogo y enseña qué cambiaría.
+   Usa el mismo formulario y el mismo autocompletado que una ficha suelta, en modo prueba: no se guarda nada hasta pulsar «Guardar». */
+let loteSeco=null, loteTexto='', lote=[];
+const LOTE_CAMPOS={title:'Título',authors:'Autoras',year:'Año',pages:'Páginas',isbn:'ISBN',synopsis:'Sinopsis',genres:'Géneros',subgenres:'Subgéneros',tropes:'Tropos',dinamicas:'Dinámica',protagonistas:'Protagonistas',characters:'Profesiones',identidades:'Identidades',edad:'Edad',ubicaciones:'Ubicación',pais_cultura:'País',pais_origen:'País de origen',epoca:'Época',periodo:'Periodo',tipo_mundo:'Tipo de mundo',entornos:'Entorno',idioma_original:'Idioma original',content_warnings:'Advertencias',spicy:'Spicy',rapidez_romance:'Rapidez',formato:'Formato',sagaName:'Saga',sagaNum:'Número de saga',source:'Sección'};
+function loteSepara(txt){
+  const fichas=[]; let act=null, sueltas=[], corr=false;
+  tpSinEscapes(normalizeBold(txt)).split(/\r?\n/).forEach((l,i,todas)=>{
+    const c=l.split(/\||\t/).map(x=>x.replace(/[*#]/g,'').trim()).filter(Boolean), dosp=c.length===1&&c[0].match(/^(t[ií]tulo(?: del libro| completo)?)\s*:\s*(.+)$/i);
+    if(/^(campo|bloque)$/i.test(c[0]||'')) corr=/corre[cg]|revisad|actualizad/i.test(c.slice(1).join(' '));
+    const j=c.findIndex((x,n)=>n<2&&/^t[ií]tulo(?: del libro| completo)?$/i.test(x));
+    const tit=dosp?dosp[2]:j<0?'':c[j+1]||(c.length===1?(todas.slice(i+1).find(x=>x.trim())||''):'');
+    if(tit&&!corr&&!(act&&normTitle(act.titulo)===normTitle(tpTitleFrom(tit)))){ act={titulo:tpTitleFrom(tit),lineas:sueltas}; fichas.push(act); sueltas=[]; }
+    const dato=c.length>1&&!/^(campo|bloque)$/i.test(c[0])&&!/^[\s|:-]+$/.test(l); // cabeceras, rayas y títulos sueltos se guardan por si son de la ficha siguiente
+    if(act&&(dato||c.length===1&&!/^#/.test(l.trim())&&l.trim()&&!/^[\s|:-]+$/.test(l))){ act.lineas.push(...sueltas,l); sueltas=[]; } else sueltas.push(l);
+  });
+  if(act) act.lineas.push(...sueltas);
+  return fichas.map(f=>({titulo:f.titulo,texto:f.lineas.join('\n')}));
+}
+/* Rellena el formulario sin guardar y devuelve el libro que saldría */
+function lotePrueba(id,texto){
+  loteSeco={avisos:[]};
+  try{
+    if(id) openEditModal(id); else openAddModal();
+    if(texto){ document.getElementById('pasteInput').value=texto; runBookPaste(); }
+    const nota=document.getElementById('pasteStatus').textContent; saveBook();
+    return {dato:loteSeco.dato,nota,error:loteSeco.dato?'':loteSeco.avisos.pop()||'No se ha podido leer'};
+  }catch(e){ console.warn('[fichas]',e); return {error:'No se ha podido leer esta ficha'}; }
+  finally{ cpFichaGuardada(); closeModal(); clearForm(); editingId=null; loteSeco=null; }
+}
+function loteParecidos(d){ // mismo título y otra autora, o misma autora y título casi igual
+  const t=normTitle(d.title), au=d.authors.map(normTitle);
+  return books.filter(b=>{ const o=normTitleCache(b.title), suya=(b.authors||[]).some(a=>au.includes(normTitle(a))); return o===t||suya&&(Math.min(o.length,t.length)>4&&(o.includes(t)||t.includes(o))||levenshtein(o,t)<=2); }).slice(0,5);
+}
+const loteVacio=v=>v==null||v===''||v===false||(Array.isArray(v)&&!v.length);
+const loteValor=(k,v)=>k==='source'?TP_SECCION_LBL[v]||v:k==='synopsis'?'«'+String(v).slice(0,60)+'…»':k==='protagonistas'?v.map(p=>[p.nombre,...(p.profesiones||[]),...(p.identidades||[])].filter(Boolean).join(', ')).join(' · '):k==='ubicaciones'?v.map(u=>[u.ciudad,u.region,u.pais].filter(Boolean).join(', ')+((u.lugares||[]).length?' ('+u.lugares.length+' lugares)':'')).join(' · '):Array.isArray(v)?v.join(', '):String(v);
+function loteCambios(a,b){
+  const pone=[],cambia=[];
+  for(const k in LOTE_CAMPOS){
+    const x=a?a[k]:null, y=b[k]; if(ghOrden(x??null)===ghOrden(y??null)||loteVacio(x)&&loteVacio(y)) continue;
+    if(loteVacio(x)) pone.push([k,loteValor(k,y)]);
+    else if(Array.isArray(x)&&Array.isArray(y)&&x.every(v=>y.some(w=>ghOrden(w)===ghOrden(v)))) pone.push([k,loteValor(k,y.filter(v=>!x.some(w=>ghOrden(w)===ghOrden(v))))]); // solo lo que se suma
+    else cambia.push([k,loteValor(k,x),loteVacio(y)?'(vacío)':loteValor(k,y)]);
+  }
+  return {pone,cambia};
+}
+function loteMira(f,id){ // id: '' = libro nuevo
+  const r=lotePrueba(id,f.texto); f.id=id; f.error=r.error; f.dato=r.dato; if(!r.dato) return;
+  f.nota=(r.nota.match(/No reconocidos: .*?\.(?= |$)/)||[''])[0]; f.dif=loteCambios(id?lotePrueba(id).dato:null,r.dato);
+}
+function loteAbre(){
+  if(!books.length){ showToast('Primero tienen que estar cargados los libros','error'); return; }
+  const d=ghVentana(`<h2 id="ghT">Pegar varias fichas</h2><p>Pega las fichas una detrás de otra, tal como te las dan. Si alguna lleva la tabla «Resultado corregido», déjala justo debajo de la suya.</p>
+    <textarea id="loteT" aria-label="Fichas" spellcheck="false"></textarea><p id="loteM" role="alert"></p><div class="pie">${ghBoton('Cancelar','ghCierra()')}${ghBoton('Ver qué cambia','loteRevisa()',1)}</div>`);
+  d.style.width='min(860px,calc(100vw - 32px))'; const t=d.querySelector('#loteT'); t.value=loteTexto; t.oninput=()=>loteTexto=t.value; t.focus();
+}
+function loteRevisa(){
+  const f=loteSepara(loteTexto), m=document.getElementById('loteM');
+  if(!f.length){ m.textContent='No encuentro ninguna ficha: cada una tiene que llevar su fila «Título».'; return; }
+  m.textContent='Leyendo '+f.length+(f.length===1?' ficha…':' fichas…');
+  setTimeout(()=>{
+    const usados=new Set();
+    f.forEach(x=>{
+      const r=lotePrueba('',x.texto); if(!r.dato){ x.error=r.error; return; }
+      const ya=webYaEsta({titulo:r.dato.title,autoras:r.dato.authors}); x.parecidos=ya?[]:loteParecidos(r.dato);
+      if(ya&&usados.has(ya.id)){ x.error='Este libro ya sale antes en lo que has pegado'; return; }
+      if(ya) usados.add(ya.id);
+      if(x.parecidos.length){ x.duda=true; x.dato=r.dato; return; }
+      loteMira(x,ya?ya.id:''); x.si=!x.error&&(!x.id||x.dif.pone.length+x.dif.cambia.length>0);
+    });
+    lote=f; lotePinta();
+  },30);
+}
+function loteElige(i,v){
+  const x=lote[i]; if(v==='?'){ x.duda=true; x.si=false; lotePinta(); return; }
+  if(v&&lote.some((o,j)=>j!==i&&!o.error&&o.id===v)){ showToast('Ese libro ya lo tienes en otra ficha de esta lista','warn'); lotePinta(); return; }
+  loteMira(x,v); x.duda=false; x.si=!x.error; lotePinta();
+}
+function loteMarca(i,si){ lote[i].si=si; loteCuenta(); }
+function loteCuenta(){ const n=lote.filter(x=>x.si).length, b=document.getElementById('loteSi'); b.disabled=!n; b.textContent=n?'Guardar '+n+(n===1?' libro':' libros'):'Nada que guardar'; }
+function lotePinta(){
+  const E=ghTexto, arriba=(document.getElementById('ghDlg')||{}).scrollTop||0;
+  const d=ghVentana(`<h2 id="ghT">${lote.length} ${lote.length===1?'ficha':'fichas'}</h2><p>Todavía no se ha guardado nada. Quita la marca de las que no quieras.</p><div class="lote">${lote.map((x,i)=>{
+    const t=x.dato?x.dato.title:x.titulo, li=x.id&&books.find(b=>b.id===x.id);
+    const cab=`<label class="lote-t"><input type="checkbox" ${x.si?'checked':''} ${x.error||x.duda?'disabled':''} onchange="loteMarca(${i},this.checked)"><span><b>${E(t)}</b> <small>${E(x.dato?x.dato.authors.join(', '):'')}</small></span><em>${x.error?'No se puede':x.duda?'Falta elegir':li?'Ya lo tienes':'Libro nuevo'}</em></label>`;
+    if(x.error) return `<section>${cab}<p class="lote-m">${E(x.error)}.</p></section>`;
+    const sel=x.parecidos&&x.parecidos.length?`<p>Se parece a uno que ya tienes. ¿Cuál es? <select onchange="loteElige(${i},this.value)"><option value="?"${x.duda?' selected':''}>Elige…</option>${x.parecidos.map(b=>`<option value="${b.id}"${!x.duda&&x.id===b.id?' selected':''}>${E(b.title)} (${E((b.authors||[]).join(', '))})</option>`).join('')}<option value=""${!x.duda&&!x.id?' selected':''}>Ninguno, es un libro nuevo</option></select></p>`:'';
+    if(x.duda) return `<section>${cab}${sel}</section>`;
+    const c=x.dif.cambia, p=x.dif.pone;
+    return `<section>${cab}${sel}${c.length?`<div class="lote-c"><b>Cambia lo que ya había</b>${c.map(([k,a,b])=>`<div>${LOTE_CAMPOS[k]}: <s>${E(a)}</s> → ${E(b)}</div>`).join('')}</div>`:''}${p.length?`<details><summary>${li?'Añade':'Lleva'} ${p.length===1?'1 dato':p.length+' datos'}: ${E(p.slice(0,6).map(([k])=>LOTE_CAMPOS[k].toLowerCase()).join(', '))}${p.length>6?'…':''}</summary>${p.map(([k,v])=>`<div><b>${LOTE_CAMPOS[k]}:</b> ${E(v)}</div>`).join('')}</details>`:''}${!c.length&&!p.length?'<p>No trae nada que no tengas ya.</p>':''}${x.nota?`<p class="lote-m">${E(x.nota)}</p>`:''}${!li&&!x.dato.cover?'<p class="lote-m">Le faltará la portada.</p>':''}</section>`;
+  }).join('')}</div><div class="pie"><button type="button" class="btn" onclick="loteAbre()">Volver al texto</button>${ghBoton('Cancelar','ghCierra()')}<button type="button" class="btn primary" id="loteSi" onclick="loteGuarda()"></button></div>`);
+  d.style.width='min(860px,calc(100vw - 32px))'; d.scrollTop=arriba; loteCuenta();
+}
+function loteGuarda(){
+  const l=lote.filter(x=>x.si); if(!l.length) return;
+  l.forEach(x=>ponLibro(x.dato,x.id)); lote=[]; loteTexto=''; saveBooks(true); renderBookList(); updateStats(); ghCierra();
+  const n=l.filter(x=>!x.id).length, c=l.length-n;
+  showToast([n&&n+(n===1?' libro nuevo':' libros nuevos'),c&&c+(c===1?' completado':' completados')].filter(Boolean).join(' y ')+' ✓');
+}
+
+/* ── POST DE TELEGRAM ──
+   Monta la ficha del canal con los datos que ya hay y la copia con sus enlaces escondidos, lista para pegar debajo de la portada.
+   Telegram admite 1.024 caracteres en el texto de una foto: si no cabe, se acorta la sinopsis por el final de una frase. */
+const TG_MAX=1024;
+let tg=null; // {grupos:[{n,et,v:[{h,si}]}], sin, url, pinta}
+const tfSinTilde=s=>String(s).normalize('NFD').replace(/(?!\u0303)[\u0300-\u036f]/g,'').normalize('NFC');
+const tfHash=t=>{ const p=tfSinTilde(t).replace(/['’´]/g,'').split(/[^A-Za-zñÑ0-9]+/).filter(Boolean); return p.length?'#'+p.map(x=>x==='to'?x:x[0].toUpperCase()+x.slice(1)).join(''):''; };
+const tfUnico=v=>[...new Set(v.filter(Boolean))];
+const tfLink=(t,u)=>`<a href="${ghTexto(u).replace(/"/g,'&quot;')}">${t}</a>`;
+const tfLargo=h=>{ const d=document.createElement('div'); d.innerHTML=h; return d.textContent.length+(h.match(/<br>/g)||[]).length; };
+const tfPuestos=n=>{ const g=tg.grupos.find(x=>x.n===n); return g?g.v.filter(x=>x.si).map(x=>x.h).join(' '):''; };
+function tfLimpia(s){ const d=document.createElement('div'); d.innerHTML=String(s||'').replace(/<br\s*\/?>/gi,'\n').replace(/<(?![a-z/])/gi,'&lt;'); return d.textContent.replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
+function tfFrases(s){ return s.match(/[\s\S]+?(?:[.!?…]+[»”"')\]]*(?=\s|$)|$)\s*/g)||[]; }
+function tfCorta(s,min,max){ // frases enteras; al menos una
+  if(s.length<=max) return s;
+  let r=''; for(const f of tfFrases(s)){ if(r&&(r.length>=min||(r+f).trim().length>max)) break; r+=f; }
+  r=r.trim(); if(r.length>max) r=r.slice(0,max).replace(/\s+\S*$/,''); // una sola frase larguísima: se corta por palabra
+  return r===s?s:r+' [...]';
+}
+function tfAbre(titulo,portada,aviso){
+  const d=ghVentana(`<h2 id="ghT">${ghTexto(titulo)}</h2>${aviso?`<p class="ojo">${aviso}</p>`:''}<div id="tfOp"></div>
+    <label for="tfS">Sinopsis</label><textarea id="tfS" rows="5"></textarea><p id="tfN" role="status"></p><div id="tfV"></div>
+    <div class="pie">${portada?`<a class="btn tg-por" href="${ghTexto(portada).replace(/"/g,'&quot;')}" target="_blank" rel="noopener"${/^data:/.test(portada)?' download="portada"':''}>${/^data:/.test(portada)?'Descargar':'Abrir'} la portada</a>`:''}${ghBoton('Cerrar','ghCierra()')}${ghBoton('Copiar el post','tfCopia()',1)}</div>`);
+  d.style.width='min(720px,calc(100vw - 32px))';
+  if(!document.getElementById('tfCss')){ const s=document.createElement('style'); s.id='tfCss'; s.textContent=`#tfS{width:100%;box-sizing:border-box;margin:4px 0 8px;padding:11px 13px;border:1px solid var(--border2);border-radius:10px;background:var(--surface2);color:inherit;font:inherit;font-size:13.5px;resize:vertical}#tfN{font-size:13px;opacity:.8}#tfN.mal{opacity:1;color:#e8899f;font-weight:600}
+#tfV{padding:16px 18px;border:1px solid var(--border2);border-radius:10px;background:var(--surface2);overflow-wrap:anywhere;white-space:normal}#tfV blockquote{margin:0;padding:2px 0 2px 12px;border-left:3px solid var(--accent)}#tfOp>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:13px}#tfOp b{min-width:92px;font-weight:600}
+#tfOp button{padding:6px 11px;border:1px solid var(--border2);border-radius:20px;background:transparent;color:inherit;opacity:.6;font:inherit;cursor:pointer}#tfOp button[aria-pressed=true]{opacity:1;border-color:var(--accent);background:var(--accent-soft)}#tfOp input{width:auto;flex:1;min-width:180px;margin:0;padding:8px 11px}#tfOp select{padding:7px 10px;border:1px solid var(--border2);border-radius:10px;background:var(--surface2);color:inherit;font:inherit}#ghDlg:has(#tfV) .pie{position:sticky;bottom:-26px;margin:18px -28px -26px;padding:14px 28px;background:var(--surface);border-top:1px solid var(--border2)}#ghDlg .tg-por{display:inline-flex;align-items:center;text-decoration:none}`; document.head.append(s); }
+  const t=d.querySelector('#tfS'); t.value=tg.sin; t.oninput=()=>{ tg.sin=t.value.trim(); tfVista(); };
+  if(tg.sinopsis===false){ t.hidden=true; d.querySelector('[for=tfS]').hidden=true; }
+  tfOpciones(); tfVista(); d.scrollTop=0;
+}
+function tfOpciones(){
+  document.getElementById('tfOp').innerHTML=tg.grupos.filter(g=>g.v.length).map(g=>`<div><b>${g.et}</b>${g.v.map((x,i)=>`<button type="button" aria-pressed="${!!x.si}" onclick="tfPon('${g.n}',${i})">${ghTexto(x.h)}</button>`).join('')}</div>`).join('')+(tg.extra||'');
+}
+function tfPon(n,i){ const g=tg.grupos.find(x=>x.n===n); if(g.uno) g.v.forEach((x,j)=>x.si=j===i); else g.v[i].si=!g.v[i].si; tfOpciones(); tfVista(); }
+function tfVista(){
+  const h=tg.pinta(), n=tfLargo(h), m=document.getElementById('tfN'), v=document.getElementById('tfV');
+  v.innerHTML=h; m.classList.toggle('mal',n>TG_MAX); m.textContent=n+' de '+TG_MAX.toLocaleString('es-ES',{useGrouping:'always'})+' caracteres'+(n>TG_MAX?': sobran '+(n-TG_MAX)+', acorta la sinopsis':'');
+}
+function tfCopia(){ // se copia lo que se ve, seleccionado: así Telegram conserva los enlaces y la cita
+  const v=document.getElementById('tfV'), b=[...document.querySelectorAll('#ghDlg .pie button')].pop(), s=getSelection(), r=document.createRange();
+  document.activeElement.blur(); r.selectNodeContents(v); s.removeAllRanges(); s.addRange(r); let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+  if(ok) s.removeAllRanges(); b.textContent=ok?'Copiado ✓':'Pulsa Ctrl + C'; setTimeout(()=>{ if(b.isConnected) b.textContent='Copiar el post'; },2200);
+}
+const tfAjusta=(s,min,max)=>{ // la sinopsis más larga que quepa
+  tg.sin=tfCorta(s,min,max); let m=max; while(tfLargo(tg.pinta())>TG_MAX&&m>80){ m-=40; tg.sin=tfCorta(s,Math.min(min,m),m); }
+};
+/* Hashtag de la autora como en el canal: apellido delante (#James_Liza); las thais y asiáticas, tal cual (#Snow_Leopard). TG_AUTORAS: las que en el canal no siguen la regla */
+const TG_AUTORAS={"Flower of Memory":"#Flower_of_memory","Luxurious.W":"#LuxuriousW","Purple Moon":"#PurpleMoon","Kattiya Kasika":"#Kasika_Kattiya","KhunPhuying":"#Khun_Phuying","Qi Xiao Huang Shu":"#Qi_Xiaohuang_Shu","Caitlín R. Kiernan":"#Kiernan_Caitlin_R","Andrea M.G.":"#MG_Andrea","Brigitte Bautista":"#Bautista_Brigitte","Kotomi Li":"#Li_Kotomi","Clara Ann Simons":"#Simons_Clara_Ann","Julia C. Brown":"#CBrown_Julia","Nicole Spencer-Skillen":"#Spencer_Skillen_Nicole","B. E. RAYA":"#Raya_BE","Natalie Jayne Clark":"#Clark_Natalie_Jayne","Iris Blythe Grey":"#Grey_Blythe_Iris","Claire Highton-Stevenson":"#Highton_Stevenson_Claire","Kal Kini-Davis":"#Kini_Davis_Kal","Betty Carrillo Z":"#CarrilloZ_Betty","Fictio Nova":"#Fictio_Nova","Freja Nicole Woolf":"#Woolf_Freja_Nicole","Lily X":"#LilyX","K. Elle Morrison":"#Morrison_KElle","Lindsay King-Miller":"#King_Miller_Lindsay","D. Jackson Leigh":"#Leigh_DJackson","Corrie MacKay":"#Mackay_Corrie","Rena Sapon-White":"#Sapon_White_Rena","Dé Molini":"#Molini_Dé","Ash-Quintana":"#Quintana_Ash","Rocío Gallego":"#Gallego_Rocío","Ana E.":"#AnaE","Jude Silberfeld-Grimaud":"#Silberfeld_Grimaud_Jude","Amélie C. Astier":"#CAstier_Amelie","Saara El-Arifi":"#El_Arifi_Saara","Piper C.J.":"#PiperCJ","Wen-yi Lee":"#Lee_Wenyi","La chica del bóxer":"#La_chica_del_boxer","María del Mar Rodríguez":"#Rodriguez_MariadelMar","Kate Alice Marshall":"#Marshall_KateAlice","Betty Carrillo Z.":"#CarrilloZ_Betty","Zen Cho":"#ZenCho","Yael van der Wouden":"#Van_der_Wouden_Yael","Vanessa Alós Martín":"#Alos_Martín_Vanessa","Nina LaCour":"#Lacour_Nina","Alba M. Hernández":"#MHernandez_Alba","Scarlet King":"#Scarlet_King","Jenny Fran Davis":"#Davis_JennyFran","Niamh Ní Mhaoileoin":"#Mhaoileoin_NiamhNi","Agnès Dumont":"#DuMont_Agnes","Kiran Millwood Hargrave":"#Millwood_Hargrave_Kiran","India-Rose Bower":"#Bower_India_Rose","Swati Hegde":"#Hegde_Swati","Sarvat Hasin":"#Hasin_Sarvat","君sola":"#君sola","Madam Fer":"#MadamFer","María J. Viana":"#Viana_Maria_J","Mourning Star":"#MourningStar","Riley Lashea":"#LaShea_Riley","Kathleen de Plume":"#dePlume_Kathleen","Sarah Glenn Marsh":"#Glenn_Marsh_Sarah","De Elizabeth":"#DeElizabeth","Kimberly Cooper Griffin":"#Cooper_Griffin_Kimberly","Chao Planoy":"#ChaoPlanoy","Wanwira":"#WanWira","KWONAE":"#Kwonae","LalaNon":"#Lalanon","Chao Fa Phraya Fon":"#ChaoFaPhrayaFon"};
+function tfAutora(a,sec){
+  if(TG_AUTORAS[a]) return TG_AUTORAS[a];
+  const w=tfSinTilde(a).replace(/['’´`-]/g,'').split(/[^A-Za-zñÑ0-9]+/).filter(Boolean); if(!w.length) return '';
+  if(['thais','asian','baihee'].includes(sec)||w.length===1) return '#'+w.join('_');
+  let i=0; while(i<w.length-1&&w[i].length===1) i++;
+  const k=Math.max(i,1), r=w.slice(k); let nom=w.slice(0,k).join(''); while(r.length>1&&r[0].length===1) nom+=r.shift();
+  if(sec!=='spanish'&&r.length>1){ const p=/^(von|van|de|del|la|le|st|mac)$/i.test(r[r.length-2]), ap=r.splice(p?-2:-1).map(x=>p?x[0].toUpperCase()+x.slice(1):x).join(''); return '#'+[ap,nom,...r].join('_'); }
+  return '#'+r.join('_')+'_'+nom;
+}
+const TG_PAIS={Tailandia:'#Thai 🇹🇭',Brasil:'#BRA 🇧🇷',China:'#CHN 🇨🇳',Francia:'#FR 🇫🇷','Corea del Sur':'#KR 🇰🇷','Taiwán':'#TW 🇹🇼',Colombia:'#CO 🇨🇴','España':'#ESP 🇪🇸','Estados Unidos':'#USA 🇺🇸','Reino Unido':'#GBR 🇬🇧','Japón':'#JPN 🇯🇵',Filipinas:'#PHL 🇵🇭',Vietnam:'#VNM 🇻🇳','Canadá':'#CAN 🇨🇦',Australia:'#AUS 🇦🇺',Alemania:'#DEU 🇩🇪',Italia:'#ITA 🇮🇹','Países Bajos':'#NLD 🇳🇱','México':'#MEX 🇲🇽',Argentina:'#ARG 🇦🇷',Chile:'#CHL 🇨🇱',India:'#IND 🇮🇳',Nigeria:'#NGA 🇳🇬',Singapur:'#SGP 🇸🇬',Malasia:'#MYS 🇲🇾',Austria:'#AUT 🇦🇹',Suecia:'#SWE 🇸🇪','Perú':'#PER 🇵🇪',Uruguay:'#URY 🇺🇾',Venezuela:'#VEN 🇻🇪',Ecuador:'#ECU 🇪🇨','Sudáfrica':'#ZAF 🇿🇦',Irlanda:'#IRL 🇮🇪','Nueva Zelanda':'#NZL 🇳🇿',Portugal:'#PRT 🇵🇹',Dinamarca:'#DNK 🇩🇰',Noruega:'#NOR 🇳🇴',Cuba:'#CUB 🇨🇺'};
+const TG_RARO={'Comedia Romántica':'#Comedia','Médium':'#Medium','Reportera / Periodista':'#Periodista','Diseñadora / Arquitecta':'#Diseñadora','Oficios / Mecánica':'#Mecanica','Criminal / Mafia':'#Mafia','Espíritu / Fantasma':'#Espiritus','Escort / Trabajadora sexual':'#Escort','Curadora / Bibliotecaria':'#Bibliotecaria','Agente secreta / Espía':'#Espia','Mujer Lobo':'#MujerLobo','Sex Toys / Juguetes Sexuales':'#SexToys','Bodyguard / VIP':'#Bodyguard'};
+const tfEtiqueta=(t,corta)=>TG_RARO[t]||tfHash(corta?t.split(' / ')[0]:t);
+const TG_WEB=b=>'https://tintasapphic.com/libros/#libro/'+b.id;
+function tfLibro(id){
+  const b=books.find(x=>x.id===id); if(!b) return;
+  const g=(n,et,v,cuantos,no)=>{ let q=cuantos; return {n,et,v:tfUnico(v).map(h=>({h,si:!(no||[]).includes(h)&&q-->0}))}; };
+  const gen=(b.genres||[]).map(x=>tfEtiqueta(x)), esp=b.source==='spanish'||b.idioma_original==='Español', w=tfLink('Web',TG_WEB(b));
+  const saga=b.sagaName&&!normTitle(b.title).includes(normTitle(b.sagaName))?` <i>(${ghTexto(b.sagaName)}${b.sagaNum!=null?' #'+b.sagaNum:''})</i>`:'';
+  tg={grupos:[
+    g('gen','Género',['#Romance',...gen],3,['#Contemporanea','#Drama','#NewAdult']),
+    g('sub','Subgénero',(b.subgenres||[]).map(x=>tfEtiqueta(x)),6),
+    g('per','Personajes',(b.characters||[]).map(x=>tfEtiqueta(x,1)),4),
+    g('tro','Tropes',(b.tropes||[]).map(x=>tfEtiqueta(x)),2),
+    {n:'tra',et:'Traducción',uno:1,v:[{h:'Ninguna',si:esp||b.source==='thais'},{h:'#TradMec',si:!esp&&b.source!=='thais'},{h:'#TradOficial'}]},
+    {n:'sol',et:'Solicitud',v:[{h:'Es una solicitud'}]}],
+    pinta(){
+      const f=[], L=(et,v)=>{ if(v) f.push('✨'+et+' '+v); }, trad=tfPuestos('tra');
+      if(tfPuestos('sol')) f.push('🔹𝐒 𝐎 𝐋 𝐈𝐂 𝐈 𝐓 𝐔 𝐃🔹');
+      L('𝐓𝐢𝐭𝐮𝐥𝐨:',ghTexto(b.title)+saga); L('𝐀𝐮𝐭𝐨𝐫𝐚:',tfUnico((b.authors||[]).map(a=>tfAutora(a,b.source))).join(' '));
+      L('𝐏𝐚𝐫𝐞𝐣𝐚:',[].concat(b.ship||[]).map(tfHash).join(' ')); L('𝐀ñ𝐨:',b.year); L('𝐏𝐚𝐠𝐢𝐧𝐚:',b.pages); L('𝐏𝐚𝐢𝐬:',[].concat(b.pais_origen||[]).map(p=>TG_PAIS[p]).filter(Boolean).join(' '));
+      L('𝐆𝐞𝐧𝐞𝐫𝐨:',tfPuestos('gen')); L('𝐒𝐮𝐛𝐠𝐞𝐧𝐞𝐫𝐨:',tfPuestos('sub')); L('𝐏𝐞𝐫𝐬𝐨𝐧𝐚𝐣𝐞𝐬:',tfPuestos('per'));
+      const t=tfPuestos('tro'); L('𝐓𝐫𝐨𝐩𝐞𝐬:',(t?t+' + ':'')+w); L('𝐒𝐩𝐢𝐜𝐲🌶:',w); if(trad!=='Ninguna') f.push(trad); f.push('⚠️'+w);
+      f.push('✨𝐒𝐢𝐧𝐨𝐩𝐬𝐢𝐬:<br><blockquote>'+(tg.sin?ghTexto(tg.sin).replace(/\n/g,'<br>')+'<br><br>':'')+'Continuación en la '+w+'</blockquote>'); return f.join('<br><br>');
+    }};
+  tfAjusta(tfLimpia(b.synopsis),250,400);
+  const faltan=[!b.synopsis&&'la sinopsis',!b.pages&&'las páginas',!b.year&&'el año',!(b.tropes||[]).length&&'los tropos'].filter(Boolean);
+  tfAbre(b.title,b.cover,[cpCambios?'Tienes cambios sin publicar. Publica antes de mandar el post: si el libro es nuevo, el enlace aún no lo abriría.':'',faltan.length?'A este libro le falta: '+faltan.join(', ')+'.':''].filter(Boolean).join(' '));
+}
+function tfTop10(){
+  const r=window._top10||[]; if(!r.length){ showToast('Aún no hay valoraciones en esta sección','warn'); return; }
+  const esp=adminTop10Source==='spanish', e=esp?'💜':'🌹', n=esp?'Libros en español':'Libros occidentales';
+  tg={grupos:[],sin:'',sinopsis:false,pinta:()=>`${e} <b>Top 10 · ${n}</b> ${e}<br><br>Estos son los que mejor habéis valorado en la web:<br><br>`+r.map((b,i)=>`${['🥇','🥈','🥉'][i]||(i+1)+'.'} ${ghTexto(b.title)} · ${adminRatingsMap[b.id].avg.toFixed(1).replace('.',',')} · ${tfLink('Web',TG_WEB(b))}`).join('<br>')+`<br><br>¿Falta tu favorito? Ponle nota en la web 👉 ${tfLink('tintasapphic.com','https://tintasapphic.com')}`};
+  tfAbre('Top 10 · '+n,'','');
 }
 
 /* ── COPIA AUTOMÁTICA ──
@@ -1910,7 +2278,7 @@ async function cpTodo(nombre){
 function cpPinta(){
   const el=document.getElementById('cpEstado'); if(!el) return;
   el.classList.toggle('mal',cpFallo);
-  el.textContent=cpFallo?'Sin copia automática: exporta a menudo':cpCambios?cpTxtCambios(cpCambios)+' sin exportar'+(cpUltima?' · copia '+new Date(cpUltima).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):''):'';
+  el.textContent=cpFallo?'Sin copia automática: exporta a menudo':cpCambios?cpTxtCambios(cpCambios)+(ghClave()?' sin publicar':' sin exportar')+(cpUltima?' · copia '+new Date(cpUltima).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):''):'';
 }
 function saveBooks(yaMismo){
   cpCambios++; cpPinta();
@@ -1921,9 +2289,9 @@ function saveBooks(yaMismo){
 }
 async function cpEscribe(exportado){
   clearTimeout(cpTimer); cpTimer=null; cpUltima=Date.now();
-  const id=cpId, lista=books, cambios=cpCambios; // se fijan aquí: al importar, books pasa a ser otra lista
+  const id=cpId, lista=books, cambios=cpCambios, gh=ghBase; // se fijan aquí: al importar, books pasa a ser otra lista
   try{
-    await cpTx('readwrite',a=>{ a('libros').put(lista,id); a('meta').put({t:Date.now(),n:lista.length,cambios,...(exportado===true&&{exportado})},id); });
+    await cpTx('readwrite',a=>{ a('libros').put(lista,id); a('meta').put({t:Date.now(),n:lista.length,cambios,gh,...(exportado===true&&{exportado})},id); });
     cpFallo=false;
   }catch(e){ cpFallo=true; console.warn('[copia]',e); }
   cpPinta();
@@ -1942,7 +2310,7 @@ async function cpYaCargado(txt){
 // Al importar: la copia de lo que había (si tenía cambios) se queda guardada y se empieza otra
 function cpNuevaSesion(){
   const habia=cpCambios; if(cpTimer) cpEscribe();
-  cpId=cpNuevoId(); cpCambios=0; cpUltima=0; cpPinta(); if(habia) setTimeout(cpAvisos,400);
+  cpId=cpNuevoId(); cpCambios=0; cpUltima=0; ghBase=null; cpPinta(); if(habia) setTimeout(cpAvisos,400);
 }
 
 /* Ficha abierta */
@@ -1952,7 +2320,7 @@ function cpFichaEstado(){
   return {campos,sel,authors,editions,ubicDraft,protDraft,pantDias,pantDonde};
 }
 function cpHuella(){ return JSON.stringify(cpFichaEstado(),(k,v)=>k==='open'?undefined:v); } // abrir o plegar no es un cambio
-function cpFichaAbierta(){ clearTimeout(cpFichaTimer); cpBase=cpHuella(); }
+function cpFichaAbierta(){ clearTimeout(cpFichaTimer); cpBase=cpHuella(); incPie(); }
 function cpFichaSucia(){ return cpBase!==null&&document.getElementById('bookModal').classList.contains('open')&&cpHuella()!==cpBase; }
 function cpFichaCopia(){
   clearTimeout(cpFichaTimer);
@@ -1991,7 +2359,7 @@ async function cpRecuperar(id){
   if(cpCambios&&!confirm('Tienes '+cpTxtCambios(cpCambios)+' sin exportar ahora mismo. Se guardará una copia y verás la que recuperas. ¿Seguir?')) return;
   const datos=await cpTx('readonly',a=>a('libros').get(id)), meta=await cpTx('readonly',a=>a('meta').get(id));
   if(!Array.isArray(datos)||!meta){ showToast('No se ha podido leer esa copia','error'); return; }
-  cpNuevaSesion();
+  cpNuevaSesion(); ghBase=meta.gh||null;
   books=datos; radarAplicarLlegadas();
   if(meta.exportado) cpId=id; // ya estaba exportado: se sigue sobre la misma copia, sin cambios pendientes
   else{ cpCambios=meta.cambios; await cpEscribe(); if(!cpFallo) await cpBorra(id); } // la vieja solo se borra cuando la nueva ya está escrita
@@ -2060,6 +2428,7 @@ function renderAdminTop10(){
   const source=adminTop10Source;
   // Media ponderada bayesiana (fórmula IMDb):
   // score = (v/(v+m)) × R + (m/(v+m)) × C
+  window._top10=[];
   const rated=[...books].filter(b=>b.source===source && adminRatingsMap[b.id]?.count>0);
   if(!rated.length){
     c.innerHTML=`<div class="top10-empty">Aún no hay valoraciones en esta sección.</div>`;
@@ -2072,7 +2441,7 @@ function renderAdminTop10(){
     const {avg:R,count:v}=adminRatingsMap[b.id];
     return (v/(v+m))*R + (m/(v+m))*C;
   }
-  const ranked=rated.sort((a,b)=>weightedScore(b)-weightedScore(a)).slice(0,10);
+  const ranked=window._top10=rated.sort((a,b)=>weightedScore(b)-weightedScore(a)).slice(0,10);
 
   function coverEl(b,cls){
     return b.cover
@@ -2179,8 +2548,8 @@ function setAdminFilter(section) {
   adminFilterSection = section;
   // Reset all pages when section filter changes
   Object.keys(adminPages).forEach(k=>adminPages[k]=1);
-  const chips = {all:'afAll',thais:'afThais',other:'afOther',spanish:'afSpanish',baihee:'afBaihee',asian:'afAsian',african:'afAfrican',wattpad:'afWattpad',radar:'afRadar',sinpantalla:'afSinPantalla'};
-  const cls = {thais:'active-thais',other:'active-other',spanish:'active-spanish',baihee:'active-baihee',asian:'active-asian',african:'active-african',wattpad:'active-wattpad',radar:'active-radar',sinpantalla:'active-spanish'};
+  const chips = {all:'afAll',thais:'afThais',other:'afOther',spanish:'afSpanish',baihee:'afBaihee',asian:'afAsian',african:'afAfrican',wattpad:'afWattpad',radar:'afRadar',sinpantalla:'afSinPantalla',incompletos:'afIncompletos'};
+  const cls = {thais:'active-thais',other:'active-other',spanish:'active-spanish',baihee:'active-baihee',asian:'active-asian',african:'active-african',wattpad:'active-wattpad',radar:'active-radar',sinpantalla:'active-spanish',incompletos:'active-thais'};
   Object.entries(chips).forEach(([key,id]) => {
     const el = document.getElementById(id);
     if(!el) return;
@@ -2221,10 +2590,11 @@ function renderBookList() {
       ${cover}
       <div class="book-info">
         <div class="book-name">${b.title} ${genreBadges}${spicyLabel}${progBadge}${grupoBadge}${radarBadge}</div>
-        <div class="book-meta">${authorStr}${b.year?' · '+b.year:''}${sagaStr} · ${votes} voto${votes!==1?'s':''}</div>
+        <div class="book-meta">${authorStr}${b.year?' · '+b.year:''}${sagaStr} · ${votes} voto${votes!==1?'s':''}</div>${adminFilterSection==='incompletos'?`<div class="inc-falta">Le falta: ${incFalta(b).map(k=>INC[k].toLowerCase()).join(', ')}</div>`:''}
       </div>
       <div class="book-actions">
         <button class="btn small" onclick="openEditModal('${b.id}')">Editar</button>
+        <button class="btn small" onclick="tfLibro('${b.id}')">Telegram</button>
         <button class="btn small danger" onclick="deleteBook('${b.id}')">Borrar</button>
       </div>
     </div>`;
@@ -2267,7 +2637,11 @@ function renderBookList() {
   ];
 
   let html='';
-  sections.forEach(s=>{
+  const inc=adminFilterSection==='incompletos'?incLista():null; incBarra(inc&&inc.length);
+  if(inc){
+    filtered=inc; const pg=adminPages.inc=Math.min(adminPages.inc,Math.max(1,Math.ceil(inc.length/ADMIN_PAGE_SIZE)));
+    html=inc.length?`<div class="book-list">${inc.slice((pg-1)*ADMIN_PAGE_SIZE,pg*ADMIN_PAGE_SIZE).map(buildItem).join('')}</div>`+buildPagination('inc',inc.length,pg):'';
+  } else sections.forEach(s=>{
     const secBooks = filtered.filter(b=>b.source===s.key);
     if(!secBooks.length) return;
     if(html) html+='<div class="section-sep"></div>';
@@ -2281,7 +2655,7 @@ function renderBookList() {
     html+=`<div class="book-list">${slice.map(buildItem).join('')}</div>`;
     html+=buildPagination(s.key, total, safePage);
   });
-  if(!html) html=`<div class="empty">${searchQ?'No hay libros que coincidan con "'+searchQ+'"':'Todavía no hay libros. ¡Añade el primero o importa un JSON!'}</div>`;
+  if(!html) html=inc?'<div class="empty">A ninguno le falta lo que has marcado.</div>':`<div class="empty">${searchQ?'No hay libros que coincidan con "'+searchQ+'"':'Todavía no hay libros. ¡Añade el primero o importa un JSON!'}</div>`;
   list.innerHTML=html;
   const countEl=document.getElementById('adminResultsCount');
   if(countEl) countEl.textContent=filtered.length+' de '+books.length+' libros';
@@ -3234,6 +3608,26 @@ function collectPantalla(){
 }
 
 /* ── SAVE / DELETE ── */
+/* Mete un libro en el catálogo: cambia el que tenga ese id o lo añade. Devuelve si acaba de salir del radar */
+function ponLibro(bookData,id){
+  let movedFromRadar=false;
+  if(id){
+    const idx=books.findIndex(b=>b.id===id);
+    if(idx>=0){
+      // Conserva cualquier campo del libro original que este formulario no gestione
+      const extra={};
+      Object.keys(books[idx]).forEach(k=>{ if(!(k in bookData)&&k!=='radar_llega'&&k!=='radar_destino'&&k!=='radar_grupo') extra[k]=books[idx][k]; }); // los del radar los decide el formulario
+      const leavesRadar=books[idx].source==='radar'&&bookData.source!=='radar';
+      books[idx]=Object.assign(bookData,extra);
+      // Sale de «En el radar» hacia otra categoría: se mueve al final del JSON para que en la web
+      // aparezca el primero en «Recién añadidos» (ese orden es la posición en books_data.json).
+      if(leavesRadar){ books.push(books.splice(idx,1)[0]); movedFromRadar=true; }
+    }
+  } else {
+    books.push(bookData);
+  }
+  return movedFromRadar;
+}
 function saveBook() {
   const title=document.getElementById('fTitle').value.trim();
   if(!title){openFold('sec-basic');showToast('El título es obligatorio','error');return;}
@@ -3320,22 +3714,8 @@ function saveBook() {
   // Los campos del radar solo se guardan en el JSON si tienen valor
   if(!bookData.radar_llega){ delete bookData.radar_llega; delete bookData.radar_destino; }
   if(!bookData.radar_grupo) delete bookData.radar_grupo;
-  let movedFromRadar=false;
-  if(editingId){
-    const idx=books.findIndex(b=>b.id===editingId);
-    if(idx>=0){
-      // Conserva cualquier campo del libro original que este formulario no gestione
-      const extra={};
-      Object.keys(books[idx]).forEach(k=>{ if(!(k in bookData)&&k!=='radar_llega'&&k!=='radar_destino'&&k!=='radar_grupo') extra[k]=books[idx][k]; }); // los del radar los decide el formulario
-      const leavesRadar=books[idx].source==='radar'&&bookData.source!=='radar';
-      books[idx]=Object.assign(bookData,extra);
-      // Sale de «En el radar» hacia otra categoría: se mueve al final del JSON para que en la web
-      // aparezca el primero en «Recién añadidos» (ese orden es la posición en books_data.json).
-      if(leavesRadar){ books.push(books.splice(idx,1)[0]); movedFromRadar=true; }
-    }
-  } else {
-    books.push(bookData);
-  }
+  if(loteSeco){ loteSeco.dato=bookData; return; } // pegar varias fichas: solo se mira qué saldría
+  const movedFromRadar=ponLibro(bookData,editingId);
 
   mebRecuerda();
   cpFichaGuardada(saveBooks(true));
@@ -3478,6 +3858,7 @@ function previewCover(url){
 }
 
 function showToast(msg,type='success'){
+  if(loteSeco){ loteSeco.avisos.push(msg); return; }
   const t=document.getElementById('toast');
   t.textContent=msg;t.className=`toast ${type}`;
   setTimeout(()=>t.classList.add('show'),10);
@@ -4342,9 +4723,26 @@ function tpLinesToRows(text){
   }
   return out.join('\n');
 }
+/* Texto copiado como Markdown: «\| Campo | valor |\» → «| Campo | valor |» */
+function tpSinEscapes(t){return String(t||'').replace(/\\([|*_#\[\]()~`>+.!-])/g,'$1').replace(/\\[ \t]*$/gm,'');}
+/* «Familia (la historia gira alrededor de…, caps. 1–20); Coming of Age (No confirmado)» → «Familia»:
+   las explicaciones entre paréntesis no son etiquetas y lo marcado como no confirmado no se recoge */
+function tpSinExplic(v){
+  return String(v==null?'':v).split(';').filter(function(x){return !/\((?:no\s+(?:est[aá]\s+)?confirmad|sin\s+confirmar|descartad)/i.test(x);})
+    .map(function(x){return x.replace(/\(([^()]*)\)/g,function(p,d){return d.trim().split(/\s+/).length>=5||/\bcaps?\b/i.test(d)?' ':p;});}).join(';');
+}
+/* «Únicamente Marlo Bergeron e Ivy Merriweather. Eileen Drake es un personaje secundario.» → los dos nombres */
+function tpSoloProtas(v){
+  return String(v==null?'':v).replace(/\([^)]*\)/g,' ').split(/\.\s|\.$|\n|;\s*(?=[^;]*secundari)/)[0].replace(/^\s*(?:[uú]nicamente|solamente|solo|s[oó]lo)\s+/i,'')
+    .split(/\s*[,;&×]\s*|\s+[yex]\s+/).map(function(x){return x.trim();}).filter(function(x){return /^[A-ZÁÉÍÓÚÑ]/.test(x)&&x.split(/\s+/).length<=4&&!/^(dos|tres|no|ningun|las|mujer)/i.test(x);});
+}
+function tpMismoNombre(a,b){   /* «Ivy» y «Ivy Merriweather» son la misma */
+  a=tpNorm(a).split(' ');b=tpNorm(b).split(' ');if(!a[0]||!b[0]) return false;
+  var c=a.length<=b.length?a:b,l=c===a?b:a;return c.every(function(w){return l.indexOf(w)>=0;});
+}
 function tpParseRows(text){
   text=tpLinesToRows(text);
-  var rows=[],kv=[],sec='',secHash=false,pn=0,cwMode=false,skipTbl=false,cwYes=[],pcols=null,trMode=false,trYes=[];
+  var rows=[],kv=[],sec='',secHash=false,pn=0,cwMode=false,skipTbl=false,cwYes=[],pcols=null,trMode=false,trYes=[],corr=false;
   text.split(/\r?\n/).forEach(function(line){
     if(!line.trim()||/^[\s|:\-]+$/.test(line)) return;
     var hm=line.match(/^\s*#{1,6}\s*(.*)$/);
@@ -4380,7 +4778,7 @@ function tpParseRows(text){
         pcols.forEach(function(nm,i){kv.push({kind:'kv',key:'protagonista'+(i+1),raw:'Protagonista '+(i+1),value:nm,sec:sec});});
         return;
       }
-      if(k==='bloque'||k==='campo'){skipTbl=false;cwMode=false;trMode=false;pcols=null;return;}
+      if(k==='bloque'||k==='campo'){corr=/corre[cg]|revisad|actualizad/i.test(cells.slice(1).join(' '));skipTbl=false;cwMode=false;trMode=false;pcols=null;return;}
       if(pcols){
         cells.slice(1).forEach(function(c,i){if(i<pcols.length&&c) kv.push({kind:'kv',key:k+'protagonista'+(i+1),raw:rawK+' de la protagonista '+(i+1),value:c,sec:sec});});
         return;
@@ -4398,7 +4796,12 @@ function tpParseRows(text){
       if(cells.length>=3&&TP_EV_RE.test(cells[2])){
         kvVal=/^no\s+(determinable|especificad|confirmad|identificad|aplica)/i.test(cells[2])?'':cells[1];
       }
-      kv.push({kind:'kv',key:k,raw:rawK,value:kvVal,ev:cells.length>=3&&TP_EV_RE.test(cells[2]),sec:sec});
+      var fila={kind:'kv',key:k,raw:rawK,value:kvVal,ev:cells.length>=3&&TP_EV_RE.test(cells[2]),sec:sec};
+      if(corr){   /* tabla «Campo | Resultado corregido»: ocupa el sitio de la fila que corrige */
+        var ya=-1;kv.forEach(function(x,i){if(ya<0&&x.key===k) ya=i;});
+        if(ya>=0){kv[ya]=fila;return;}
+      }
+      kv.push(fila);
     }
   });
   if(trYes.length) kv.push({kind:'kv',key:'tropos',raw:'Tropos',value:trYes.join('; '),sec:''});
@@ -4413,7 +4816,7 @@ function runTablePaste(text){
   if(!res.detected) return res;
   var unknown=res.unknown;
   var city='',region='',country='',others=[],lugaresGen=[],epocaRow=null,explicitN=null,explicitTotal=null;
-  var deCiudad=[],foreignUb=[],prot=[],sagaName='',sagaNum='',isbn='',year='',pages='',seccion='',spicyKV=null,periodoTxt='',titleDone=false,origenV='',epubLang=null,noTraduccion=false;
+  var deCiudad=[],foreignUb=[],prot=[],sagaName='',sagaNum='',isbn='',year='',pages='',seccion='',spicyKV=null,periodoTxt='',titleDone=false,origenV='',epubLang=null,noTraduccion=false,tradDuda=false;
 
   function loc(t){ /* texto libre de "País y localización" */
     var m;
@@ -4452,7 +4855,7 @@ function runTablePaste(text){
      el nombre sale de las filas «Protagonista N» o, si no las hay, de la propia fila). Edad = número exacto; profesión e identidad
      se escriben tal cual si no están en las listas (quedan como chips personalizados ✎). Al final se vuelcan a protDraft
      y, de paso, a las secciones clásicas Personajes / Identidades / Edad. */
-  var pd={},pdOrder=[];
+  var pd={},pdOrder=[],soloProtas=[];
   function pdGet(id){if(!pd[id]){pd[id]={nombre:'',catBin:null,age:null,prof:[],ident:[],raw:{}};pdOrder.push(id);}return pd[id];}
   function protCleanName(v){return String(v||'').replace(/\([^)]*\)/g,' ').replace(/[\s.,;:]+$/,'').replace(/\s+/g,' ').trim();}
   function protResolve(k,raw){
@@ -4532,6 +4935,7 @@ function runTablePaste(text){
       });
       return true;
     }
+    if(k==='protagonistas'){soloProtas=tpSoloProtas(v);return soloProtas.length>0;}
     if(/^protagonista\d+$/.test(k)){
       if(!tpUnspec(v)) pdGet(k.match(/\d+$/)[0]).nombre=protCleanName(v);
       return false;                                   /* el tratamiento genérico (ship) sigue haciéndose */
@@ -4615,7 +5019,7 @@ function runTablePaste(text){
       (canon.length?canon:parts).forEach(add);  /* «Empresaria y responsable del campamento» → solo Empresaria */
     }
     var done=false,m;
-    m=String(R.main||'').match(/\bAdmin\s*:\s*([^.;(]+)/i);
+    m=String(R.main||'').match(/\b(?:Admin|Categor[ií]a)\s*:\s*([^.;(]+)/i);
     if(m){
       (tpExact(m[1],CHARACTERS)?[m[1]]:m[1].split(/,|\s+y\s+/)).forEach(function(x){var e=tpExact(x.trim(),CHARACTERS);if(e) add(e);});
       done=out.length>0;
@@ -4658,12 +5062,24 @@ function runTablePaste(text){
   }
   function protApply(){
     var names=[],any=false;
+    if(soloProtas.length){   /* fila «Protagonistas»: manda sobre «Protagonista 1, 2, 3…» */
+      pdOrder=pdOrder.filter(function(id){
+        var P=pd[id],n=P.nombre&&soloProtas.filter(function(x){return tpMismoNombre(x,P.nombre);})[0];
+        if(n&&n.length>P.nombre.length) P.nombre=n;
+        return !!n;
+      });
+      soloProtas.forEach(function(n,i){if(!pdOrder.some(function(id){return tpMismoNombre(pd[id].nombre,n);})) pdGet('s'+i).nombre=n;});
+    }
     pdOrder.slice().sort(function(a,b){var na=/^\d+$/.test(a),nb=/^\d+$/.test(b);return (na&&nb)?(a-b):(na?-1:nb?1:0);}).forEach(function(id){
       var P=pd[id],bin=P.age?tpAgeBin(P.age):(P.catBin||null);
       protProfResolve(P).concat(P.extra||[]).forEach(function(x){if(P.prof.indexOf(x)<0) P.prof.push(x);});
       if(!P.nombre&&!P.prof.length&&!P.ident.length&&!P.age&&!bin) return;
       var ex=null;
       protDraft.forEach(function(x){if(!ex&&P.nombre&&(x.nombre||'').trim().toLowerCase()===P.nombre.toLowerCase()) ex=x;});
+      if(!ex&&P.nombre){   /* ya está con el nombre más corto o más largo */
+        var pare=protDraft.filter(function(x){return (x.nombre||'').trim()&&tpMismoNombre(x.nombre,P.nombre);});
+        if(pare.length===1){ex=pare[0];if(P.nombre.length>ex.nombre.trim().length) ex.nombre=P.nombre;}
+      }
       if(!ex){ex={id:newProtId(),nombre:P.nombre,profesiones:[],identidades:[],edad:null,open:false};protDraft.push(ex);res.filled++;}
       P.prof.forEach(function(x){if(ex.profesiones.indexOf(x)<0){ex.profesiones.push(x);res.filled++;}if(sel.characters.indexOf(x)<0) sel.characters.push(x);});
       P.ident.forEach(function(x){if(ex.identidades.indexOf(x)<0){ex.identidades.push(x);res.filled++;}if(sel.identidades.indexOf(x)<0) sel.identidades.push(x);});
@@ -4679,7 +5095,7 @@ function runTablePaste(text){
     var m;
     if(protKV(k,v,curRaw)) return true;
     /* filas descartadas / no confirmadas / justificaciones / datos ajenos a la ficha: nunca se recogen */
-    if(/descartad|noconfirmad|sinconfirmar|sinequivalencia|noseleccionad|noincluid|excluid/.test(k)||k.indexOf('justificacion')===0||/^profesionessecundarias/.test(k)) return true;
+    if(/descartad|noconfirmad|sinconfirmar|sincategoria|^capitulos|^ambiguedad|^limitacion|sinequivalencia|noseleccionad|noincluid|excluid/.test(k)||k.indexOf('justificacion')===0||/^profesionessecundarias/.test(k)) return true;
     if(/^(sinopsis|sinopsiscompleta|sinopsisgeneral|resumen|argumento|descripcion|blurb)$/.test(k)){ /* solo si está vacía: no pisa una sinopsis ya escrita */
       var fs=document.getElementById('fSynopsis');if(fs&&!fs.value.trim()&&!tpUnspec(v)){fs.value=String(v).trim();res.filled++;}return true;
     }
@@ -4748,6 +5164,7 @@ function runTablePaste(text){
     if(/^(estado|region|provincia|estadoprincipal|regionprincipal|regionoestado|regionoestadoprincipal|estadoregion|estadooregion|regionestadooprovincia|regionestadooprovinciaprincipal|regionestadoprovincia|regionestadoprovinciaprincipal)$/.test(k)){if(!tpUnspec(v)){region=tpRegionClean(v);var pv=TP_REG_VAGA.test(region)&&String(v).match(/provincia\s+de\s+([^,.;(]+)/i);if(pv) region=pv[1].trim();}return true;}
     if(/^(ciudad|ciudadprincipal|ciudaddelahistoria|ciudadidentificada)$/.test(k)){if(!tpUnspec(v)) city=tpHead(v);return true;}
     if(/^otrasciudades/.test(k)&&/mencionad|novisitad/.test(k)) return true; /* «Otras ciudades mencionadas»: no transcurre allí */
+    if(/^otrasciudades/.test(k)) v=String(v).split(';').filter(function(x){return !/no\s+(?:consta|se\s+confirma)|no\s+(?:la\s+|lo\s+)?visitan/i.test(x);}).map(function(x){return x.replace(/\([^)]*\)/g,' ').trim();}).join('; ');
     if(/^(otrasciudades|ciudadadicional|ciudadesadicionales|ciudadsecundaria|ciudadessecundarias)/.test(k)){if(tpUnspec(v)) return true;tpPlaceHeads(String(v).indexOf(';')>=0?v:String(v).replace(/,\s+(?=[A-ZÁÉÍÓÚÑ])/g,';')).forEach(function(x){others.push(x);});return true;}
     if(k==='localizacionprincipal'){
       res.filled+=tpEntornos(v);
@@ -4765,7 +5182,7 @@ function runTablePaste(text){
     if(/^otras?localizacion/.test(k)){
       var semi=/;/.test(v);
       if(semi) v=String(v).split(';').filter(function(seg){
-        var q=seg.match(/^(.+,.+?)\s+en\s+([^,]+?)\.?\s*$/);
+        var q=seg.match(/^(.+?)\s+en\s+([^,]+?)\.?\s*$/);
         var c=q&&others.filter(function(o){return tpNorm(o)===tpNorm(q[2]);})[0];
         if(c) q[1].split(/,|\s+y\s+/).forEach(function(x){x=x.trim();if(x) deCiudad.push([c,tpCap(x)]);});
         return !c;
@@ -4778,7 +5195,7 @@ function runTablePaste(text){
         if(yy&&yy[1].split(/\s+/).length<=4&&yy[2].split(/\s+/).length<=4&&/^(?:el|la|los|las|un|una|[A-ZÁÉÍÓÚÑ])/.test(yy[2])) piezas.push(yy[1].replace(/^(?:el|la|los|las)\s+/i,''),yy[2].replace(/^(?:el|la|los|las)\s+/i,''));
         else piezas.push(x);
       });
-      var LUGAR=/\b(residencia|casa|hogar|vivienda|apartamento|piso|penthouse|habitaci[oó]n|dormitorio|sala|sal[oó]n|estudio|oficina|sede|edificio|empresa|hotel|hostal|restaurante|bar|caf[eé]|cafeter[ií]a|tienda|mercado|hospital|cl[ií]nica|consulta|templo|iglesia|parque|jard[ií]n|playa|puerto|muelle|almac[eé]n|escenario|teatro|recinto|complejo|puesto|instalaciones|universidad|instituto|escuela|colegio|biblioteca|librer[ií]a|museo|galer[ií]a|gimnasio|estadio|aeropuerto|estaci[oó]n|calle|avenida|plaza|club|discoteca|f[aá]brica|granja|rancho|castillo|palacio|cueva|bosque|lago|r[ií]o)\b/i;
+      var LUGAR=/\b(residencia|casa|hogar|vivienda|apartamento|piso|penthouse|habitaci[oó]n|dormitorio|sala|sal[oó]n|estudio|oficina|sede|edificio|empresa|hotel|hostal|restaurante|bar|caf[eé]|cafeter[ií]a|tienda|mercado|hospital|cl[ií]nica|consulta|templo|iglesia|parque|jard[ií]n|playa|puerto|muelle|almac[eé]n|escenario|teatro|recinto|complejo|puesto|instalaciones|universidad|instituto|escuela|colegio|biblioteca|librer[ií]a|museo|galer[ií]a|gimnasio|estadio|aeropuerto|estaci[oó]n|calle|avenida|street|avenue|road|plaza|club|discoteca|f[aá]brica|granja|rancho|castillo|palacio|cueva|bosque|lago|r[ií]o)\b/i;
       piezas.forEach(function(x){
         var ciudad=semi&&!tpIsArea(x)&&!LUGAR.test(x)&&/^[A-ZÁÉÍÓÚÑ]/.test(x)&&x.split(/\s+/).length<=3; /* «Chiang Mai; Pattaya» sí; «sede de DYN; templo tailandés» no */
         if(ciudad) others.push(x);else lugaresGen.push(tpCap(x));
@@ -4791,12 +5208,12 @@ function runTablePaste(text){
       var idm=tpSingleMatch(v,IDIOMAS_ORIGINAL);if(idm){sel.idioma_original=idm;res.filled++;}return true;
     }
     if(/^idioma(del(epub|libro|texto)|deledicion)$/.test(k)){if(!tpUnspec(v)) epubLang=tpSingleMatch(v,IDIOMAS_ORIGINAL);return true;}
-    if(k==='traduccion'){noTraduccion=/^\s*(no\b|ninguna?|sin\b)/i.test(v);return true;}
+    if(k==='traduccion'){noTraduccion=/^\s*(no\b|ninguna?|sin\b)/i.test(v);tradDuda=tpUnspec(v);return true;}
     if(k==='tipodemundo'||k==='tipomundo'){
       var mu=tpSingleMatch(v,TIPOS_MUNDO)||tpMundoKeyword(v);
       if(mu){sel.tipo_mundo=mu;res.filled++;}return true;
     }
-    if(k.indexOf('tematica')===0){res.filled+=tpScan(v,SUBGENRES,sel.subgenres);return true;}
+    if(k.indexOf('tematica')===0){res.filled+=tpScan(tpSinExplic(v),SUBGENRES,sel.subgenres);return true;}
     if(k==='entornonarrativo'||k==='entorno'){res.filled+=tpEntornos(v);return true;}
     if((k==='ambientacion'||k==='ambientacionprincipal')&&!tpUnspec(v)) res.filled+=tpEntornos(v);
     if((k==='ambientacion'||k==='ambientacionprincipal')&&!sel.tipo_mundo&&!tpUnspec(v)){   /* «Realista, con elementos sobrenaturales…» */
@@ -4858,9 +5275,9 @@ function runTablePaste(text){
       if(/^\s*no\b/i.test(v)){sel.tipo_mundo='Realista';res.filled++;}
       else if(/^\s*s[ií]\b/i.test(v)){sel.tipo_mundo='Mundo ficticio';res.filled++;}
     }
-    else if(k.indexOf('tropo')===0||k.indexOf('trope')===0){res.filled+=tpScan(tpTropeKeep(v).replace(/\b(jealous|possessive)\s+lover\b/ig,'Jealousy Trope'),TROPES,sel.tropes);}
-    else if(k.indexOf('subgenero')===0){res.filled+=tpScan(v,SUBGENRES,sel.subgenres);}
-    else if(k.indexOf('genero')===0){res.filled+=tpScan(v,GENRES,sel.genres);}
+    else if(k.indexOf('tropo')===0||k.indexOf('trope')===0){res.filled+=tpScan(tpSinExplic(tpTropeKeep(v)).replace(/\b(jealous|possessive)\s+lover\b/ig,'Jealousy Trope'),TROPES,sel.tropes);}
+    else if(k.indexOf('subgenero')===0){res.filled+=tpScan(tpSinExplic(v),SUBGENRES,sel.subgenres);}
+    else if(k.indexOf('genero')===0){res.filled+=tpScan(tpSinExplic(v),GENRES,sel.genres);}
     else if(/ambientacion|localizacion/.test(curSec)&&k.indexOf('protagonista')<0){
       /* sección de ambientación: «Escuela | Rapisut School» → lugar; «Hospital | …» → entorno */
       var en=tpExact(raw,ENTORNOS);if(en&&sel.entornos.indexOf(en)<0){sel.entornos.push(en);res.filled++;}
@@ -4994,6 +5411,8 @@ function runTablePaste(text){
     if(oc&&PAIS_ORIGEN.indexOf(oc.pais)>=0&&sel.pais_origen.indexOf(oc.pais)<0){sel.pais_origen.push(oc.pais);res.filled++;}
   }
 
+  else if(!sel.pais_origen.length) authors.forEach(autoFillPaisOrigen);   /* la ficha no lo dice: el de sus otros libros */
+
   /* Campos básicos: año, páginas, ISBN, serie */
   function setVal(id,val){var el=document.getElementById(id);if(el&&val!==''&&val!=null){el.value=val;res.filled++;return true;}return false;}
   if(year) setVal('fYear',year);
@@ -5010,7 +5429,7 @@ function runTablePaste(text){
   /* Sección: la indicada en la tabla, o la deducida del país/idioma (solo si aún está la de por defecto y no se está editando un libro) */
   var srcKey=null,srcExplicit=false;
   /* Sin idioma original en la tabla, pero el libro NO es una traducción: el original es el idioma del EPUB */
-  if(!sel.idioma_original&&epubLang&&noTraduccion){sel.idioma_original=epubLang;res.filled++;res.notes.push('Idioma original: '+epubLang+' (no es traducción)');}
+  if(!sel.idioma_original&&epubLang&&noTraduccion){sel.idioma_original=epubLang;res.filled++;res.notes.push('Idioma original: '+epubLang+(tradDuda?' (la ficha no dice si es traducción: revísalo)':' (no es traducción)'));}
   if(seccion){srcKey=tpSectionKey(seccion);srcExplicit=!!srcKey;if(!srcKey) res.notes.push('Sección no reconocida: '+String(seccion).slice(0,30));}
   else{srcKey=tpInferSource(mainPais,sel.idioma_original);}
   if(srcKey&&(srcExplicit||(!editingId&&sel.source==='thais'))){
@@ -5546,7 +5965,7 @@ function runBookPaste(){
   if(!raw){status.className='paste-bar-status err';status.textContent='Pega primero el texto.';return;}
   var web=webPasteDetect(raw);            /* página copiada de romance.io o Goodreads */
   if(web){ webPasteApply(web,status,ta); return; }
-  var text=normalizeBold(raw);
+  var text=tpSinEscapes(normalizeBold(raw));
   var filled=0,m;
 
   /* Tabla resumen (Bloque | Campo | Resultado) */
