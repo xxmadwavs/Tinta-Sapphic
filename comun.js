@@ -110,7 +110,7 @@ function pintaCuenta(){
   <div class="quien"><span aria-hidden="true">${esc(n.slice(0,2))}</span><div><strong>@${esc(n)}</strong><small>${esc(d[0].user.email||'')}</small></div></div>
   ${gru('Mi lectura',par('Mi estantería',L_('?myshelf=all','Libros'),C_('?view=shelf&tab=all','Historias'))+'<a href="'+I+'#calendario">Calendario</a><button type="button" id="wraM" data-wrapped hidden></button>'+L_('?view=anio','Mi año sapphic')+L_('?view=recorrido','Mi recorrido sapphic'))}
   ${gru('Mi progreso',par('Mis logros',L_('?view=logros','Libros'),C_('?panel=logros','Historias'))+L_('?view=stats','Mis estadísticas')+L_('?view=mundo','Mi mundo sapphic')+L_('?view=cartas','Cartas de autora'))}
-  ${faltan().map(x=>`<button type="button" data-entrar>Entrar en ${x.nombre}</button>`).join('')}${L_('?view=cuenta','Ajustes de cuenta')}<button type="button" data-salir>Cerrar sesión</button></div>`;
+  ${faltan().map(x=>`<button type="button" data-entrar>Entrar en ${x.nombre}</button>`).join('')}<button type="button" data-datos>Ajustes de cuenta</button><button type="button" data-salir>Cerrar sesión</button></div>`;
   pintaWrapped();
 }
 const faltan=()=>[cu.libro,cu.comic].filter(x=>x.sb&&!x.user), nombres=v=>v.map(x=>x.nombre).join(' y ');
@@ -164,7 +164,7 @@ const motivo=e=>/database error saving/i.test(e)?'ese email no vale; usa el tuyo
 async function envia(ev){
   ev.preventDefault();
   const fo=ev.target, bt=fo.querySelector('.cta'), crea=!!fo.dataset.crea, email=fo.correo.value.trim(), password=fo.pass.value, tg=crea?fo.tg.value.trim().replace(/^@/,''):'';
-  if(crea&&!/^\w{3,}$/.test(tg)){ $('foM').textContent='Escribe tu usuario de Telegram: mínimo 3 caracteres, sin espacios.'; fo.tg.focus(); return; }
+  if(crea&&!TG_VALE.test(tg)){ $('foM').textContent=TG_MAL; fo.tg.focus(); return; }
   const f=faltan(), tx=bt.textContent; bt.disabled=true; bt.textContent='Un momento…'; $('foM').textContent='';
   if(crea){
     const no=(await Promise.all(f.map(x=>TSCorreo(x.sb,email)))).find(Boolean);
@@ -195,6 +195,61 @@ async function envia(ev){
   else { $('foM').textContent=ma; fo.pass.select(); }
 }
 const lecturas=x=>SITIO?0:cargaLecturas(x,x===cu.libro?'libro':'comic').then(()=>{ pintaRecorrido(); pintaWrapped(); pintaCal(); });
+/* ── Ajustes de cuenta: cambia el usuario de Telegram y el correo en las dos webs a la vez ── */
+const TG_VALE=/^[A-Za-z][A-Za-z0-9_]{3,31}$/, TG_MAL='Escribe tu usuario de Telegram tal como sale en tu perfil, sin espacios ni tildes. Tiene que empezar por letra y llevar al menos 4 caracteres.';
+const dentro=()=>[cu.libro,cu.comic].filter(x=>x.user);
+function datos(){
+  const d=dentro(); if(!d.length){ entrar(); return; }
+  const f=faltan(), tg=nombre(d[0].user).replace(/^@/,'');
+  abre(`<h2 id="dlgT">Ajustes de cuenta</h2><p class="tx">${d.length>1?'Lo que cambies aquí cambia en libros y en historias gráficas.':`Cambiará solo en ${d[0].nombre}.${f.length?` Para cambiarlo también en ${nombres(f)}, entra antes en esa cuenta.`:''}`}</p>
+  <form class="fo" id="daT" style="width:100%"><label>Usuario de Telegram<input name="tg" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="33" value="${esc(tg)}"></label>
+    <p class="msg" role="alert"></p><button class="cta">Guardar usuario</button></form>
+  <form class="fo" id="daC" style="width:100%;margin-top:22px;padding-top:20px;border-top:1px solid var(--b)"><p class="tx" id="daA" style="margin:0"></p>
+    <label>Correo nuevo<input name="correo" type="email" autocomplete="email" required></label>
+    <label>Tu contraseña<input name="pass" type="password" autocomplete="current-password" required></label>
+    <p class="msg" role="alert"></p><button class="cta">Cambiar correo</button>
+    ${cu.libro.user?`<p class="ay"><a class="lk" href="${LIB}?view=cuenta">Cambiar la contraseña de libros o importar lecturas</a></p>`:''}</form>`);
+  daCorreos(); $('daT').onsubmit=daUsuario; $('daC').onsubmit=daCorreo; $('daT').tg.focus();
+  d.forEach(async x=>{ try{ const {data}=await x.sb.auth.getUser(); if(data&&data.user&&x.user){ x.user=data.user; if($('daA')) daCorreos(); } }catch(e){} }); // por si se acaba de confirmar un correo nuevo
+}
+function daCorreos(){
+  const d=dentro(), v=[...new Set(d.map(x=>x.user.email))], p=d.filter(x=>x.user.new_email);
+  $('daA').textContent=(v.length>1?d.map(x=>`Correo en ${x.nombre}: ${x.user.email}`).join('\n'):'Tu correo: '+v[0])+(p.length?`\nFalta confirmar ${p[0].user.new_email} en ${nombres(p)}: pulsa el enlace que te ha llegado.`:'');
+}
+const daBoton=(fo,si)=>{ const b=fo.querySelector('.cta'); if(si){ b.dataset.t=b.textContent; b.textContent='Un momento…'; } else b.textContent=b.dataset.t; b.disabled=si; };
+async function daUsuario(ev){
+  ev.preventDefault(); const fo=ev.target, m=fo.querySelector('.msg'), tg=fo.tg.value.trim().replace(/^(https?:\/\/)?(t\.me\/|@)/i,'');
+  if(!TG_VALE.test(tg)){ m.textContent=TG_MAL; fo.tg.focus(); return; }
+  const d=dentro().filter(x=>nombre(x.user).replace(/^@/,'')!==tg); if(!d.length){ m.textContent='Ese ya es tu usuario.'; return; }
+  m.textContent=''; daBoton(fo,true); const mal=[];
+  await Promise.all(d.map(async x=>{ try{ const q=await x.sb.auth.updateUser({data:x===cu.libro?{telegram_username:tg}:{telegram:tg}}); if(q.error) throw q.error; x.user=q.data.user; entro=true; }catch(e){ mal.push(`En ${x.nombre} no se ha podido: ${motivo(String(e&&e.message||e))}.`); } }));
+  pintaCuenta(); if(!fo.isConnected) return; daBoton(fo,false); fo.tg.value=tg;
+  m.textContent=mal.length?mal.join(' '):`Guardado. Ahora tu usuario es @${tg}.`;
+}
+async function daCorreo(ev){
+  ev.preventDefault(); const fo=ev.target, m=fo.querySelector('.msg'), nuevo=fo.correo.value.trim().toLowerCase(), password=fo.pass.value;
+  const d=dentro().filter(x=>(x.user.email||'').toLowerCase()!==nuevo&&(x.user.new_email||'').toLowerCase()!==nuevo); if(!d.length){ m.textContent='Ese ya es tu correo, o está pendiente de confirmar.'; return; }
+  m.textContent=''; daBoton(fo,true);
+  const no=(await Promise.all(d.map(x=>TSCorreo(x.sb,nuevo)))).find(Boolean);
+  if(no){ daBoton(fo,false); m.textContent=no.replace('crear la cuenta','cambiar'); fo.correo.focus(); return; }
+  const r=await Promise.all(d.map(async x=>{
+    try{
+      const q=await x.sb.auth.signInWithPassword({email:x.user.email,password}); if(q.error) return {x,clave:/invalid login/i.test(q.error.message),e:motivo(q.error.message)};
+      const u=await x.sb.auth.updateUser({email:nuevo}); if(u.error) return {x,e:/already|registered|exists/i.test(u.error.message)?'ese correo ya lo usa otra cuenta':motivo(u.error.message)};
+      x.user=u.data.user; entro=true; return {x,espera:!!u.data.user.new_email};
+    }catch(e){ return {x,e:motivo(String(e&&e.message||e))}; }
+  }));
+  pintaCuenta(); if(!fo.isConnected) return; daBoton(fo,false); daCorreos();
+  const bien=r.filter(k=>!k.e), mal=r.filter(k=>k.e), esp=dentro().filter(x=>(x.user.new_email||'').toLowerCase()===nuevo);
+  if(mal.length){
+    const c=mal.filter(k=>k.clave);
+    m.textContent=(bien.length?`En ${nombres(bien.map(k=>k.x))} ya está${esp.length?': confirma el correo que te ha llegado':''}. `:'')+(c.length?(c.length===r.length?'La contraseña no es correcta.':`En ${nombres(c.map(k=>k.x))} tienes otra contraseña: escríbela aquí y vuelve a pulsar.`):'')+mal.filter(k=>!k.clave).map(k=>` En ${k.x.nombre} no se ha podido: ${k.e}.`).join('');
+    if(c.length){ fo.pass.value=''; fo.pass.focus(); } return;
+  }
+  abre(esp.length?`<h2 id="dlgT">Revisa tu correo</h2><p class="tx">Te ${esp.length>1?'hemos mandado dos correos, uno de cada web,':'hemos mandado un correo'} a ${esc(nuevo)}. Pulsa ${esp.length>1?'el enlace de los dos':'el enlace'} para terminar el cambio. Hasta entonces sigues entrando con el de antes. Si también te llega un correo a la dirección de antes, pulsa su enlace.\n\nSi no te llega, mira en spam.</p><div class="fo"><button type="button" class="cta" data-cerrar>Entendido</button></div>`
+    :`<h2 id="dlgT">Correo cambiado</h2><p class="tx">Desde ahora entras con ${esc(nuevo)}. La contraseña es la de siempre.</p><div class="fo"><button type="button" class="cta" data-cerrar>Entendido</button></div>`);
+}
+window.TSDatos=datos;
 async function salir(){
   await Promise.all([cu.libro,cu.comic].filter(x=>x.user).map(async x=>{ try{ localStorage.removeItem('ts_rec'); }catch(e){} try{ await x.sb.auth.signOut({scope:'local'}); }catch(e){ console.warn('['+x.nombre+'] salir',e); } x.user=null; x.lec=null; }));
   if(SITIO){ location.reload(); return; }
@@ -624,6 +679,7 @@ R.addEventListener('click',e=>{
   else if(t.dataset.dia){ calD=calD===t.dataset.dia?'':t.dataset.dia; pintaCal(); const b=document.querySelector(`[data-dia="${t.dataset.dia}"]`); if(b) b.focus({preventScroll:true}); if(calD) document.querySelector('.dia-l').scrollIntoView({block:'nearest',behavior:'smooth'}); }
   else if('crea1' in t.dataset) crea1(t);
   else if('otra' in t.dataset){ paso.otro=true; entrar(false,paso.email); }
+  else if('datos' in t.dataset){ cierra(); datos(); }
   else if('wrapped' in t.dataset){ cierra(); if(SITIO) location.href=BASE+'#wrapped'; else abreWrapped(); }
   else if('salir' in t.dataset){ cierra(); salir(); }
   else if('cerrar' in t.dataset||e.target===$('dlg')) $('dlg').close();
