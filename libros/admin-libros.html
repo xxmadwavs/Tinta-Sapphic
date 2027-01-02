@@ -280,6 +280,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .admin-filter-chip{padding:5px 13px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-size:11.5px;font-family:'Instrument Sans',sans-serif;cursor:pointer;transition:all .14s;white-space:nowrap}
 .lote-cab{display:flex;justify-content:space-between;align-items:center}.lote-cab .btn{text-transform:none;letter-spacing:0}#loteT{width:100%;height:44vh;min-height:180px;padding:12px 14px;border:1px solid var(--border2);border-radius:10px;background:var(--surface2);color:var(--text);font:13px/1.5 ui-monospace,Consolas,monospace;resize:vertical}#loteM{margin-top:8px}
 .lote section{padding:14px 0;border-top:1px solid var(--border2);overflow-wrap:anywhere}#ghDlg .lote p{margin:8px 0 0 32px}.lote .lote-m{color:var(--muted);font-size:13px}#ghDlg .lote-t{display:flex;gap:12px;align-items:flex-start;font-weight:400;cursor:pointer}.lote-t input,#ghDlg .lote-t input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}.lote-t span{flex:1}.lote-t small{color:var(--muted);font-size:13px}.lote-t em{font-style:normal;font-size:12.5px;color:var(--accent2);white-space:nowrap}.lote-c,.lote details{margin:8px 0 0 32px;font-size:13.5px}.lote-c{padding:9px 12px;border-radius:10px;background:var(--gold-soft)}.lote-c s{color:var(--muted)}.lote summary{cursor:pointer;color:var(--muted)}.lote details div{margin-top:4px}.lote select{max-width:100%;padding:7px 10px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font:inherit}#loteSi:disabled{opacity:.5}
+.lote-p{display:flex;gap:12px;align-items:center;margin:10px 0 0 32px}.lote-p img{width:64px;border-radius:6px}
 .ub-rev{margin-top:12px;padding:12px 14px;border:1px solid var(--border2);border-radius:12px;font-size:12.5px;line-height:1.5}.ub-rev[hidden]{display:none}.ub-rev p{margin:2px 0 8px;color:var(--muted)}.lote details.ub-rev{padding:0;border:0}.ub-g{padding:8px 0}.ub-g+.ub-g{border-top:1px solid var(--border)}.ub-g span{font-weight:600}.ub-g>div{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 0 14px}.ub-g button{padding:5px 11px;border:1px dashed var(--border2);border-radius:16px;background:transparent;color:var(--muted);font:inherit;text-align:left;cursor:pointer}.ub-g button[aria-pressed=true]{border:1px solid var(--accent);background:var(--accent-soft);color:var(--text)}.ub-g button[aria-pressed=true]::before{content:'✓ '}.ub-g .ub-c{font-weight:600}.ub-g button:disabled{opacity:.45;cursor:default}.ub-g em{display:block;margin:4px 0 0 14px;font-style:normal;color:var(--gold)}.ub-g .ub-t{border:0;text-decoration:underline;padding:5px 4px}
 .inc-barra{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;font-size:12.5px;color:var(--muted);padding-top:4px}.inc-barra[hidden]{display:none}.inc-barra select{padding:6px 10px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font:inherit}.inc-falta{font-size:12.5px;color:var(--accent2);margin-top:2px}#incFicha{margin-right:auto;font-size:12.5px;color:var(--accent2)}#incSalta[hidden],#incSigue[hidden]{display:none}
 .admin-filter-chip:hover{border-color:var(--accent);color:var(--accent2)}
@@ -1208,6 +1209,8 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
     <option value="thai">🌸 GL Thai</option>
     <option value="otras">Otras lecturas</option>
   </select>
+  <label class="form-label" for="fSale">🗓️ Sale a la venta el… (solo si todavía no se ha publicado: va a «Próximos lanzamientos» hasta ese día)</label>
+  <input type="text" id="fSale" style="max-width:320px;margin-bottom:10px" placeholder="16/02/2027, 02/2027 o 2027" autocomplete="off">
   <label class="form-label">📡 Llega al canal el… (opcional: ese día deja el radar y pasa a la categoría elegida, el primero en «Recién añadidos»)</label>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     <input type="date" id="fRadarLlega" style="max-width:200px">
@@ -2110,11 +2113,30 @@ function loteUbPon(n,i,j){
   loteUb(x); lotePinta();
 }
 
+/* Libros del radar que aún no se han publicado: «sale» es la fecha de venta ('2027', '2027-02' o '2027-02-16') */
+const ventaFin=s=>s.length===4?s+'-12-31':s.length===7?s+'-31':s;
+const ventaProx=b=>b.source==='radar'&&!!b.sale&&ventaFin(b.sale)>=(b.sale.length===10?new Date(Date.now()+864e5):new Date()).toLocaleDateString('sv-SE');
+function ventaTxt(s,corto){
+  const [a,m,d]=s.split('-'), mes=m&&new Date(+a,+m-1,1).toLocaleDateString('es-ES',{month:corto?'short':'long'});
+  return d?'Sale el '+(+d)+(corto?' ':' de ')+mes+(corto?' ':' de ')+a:m?'Sale en '+mes+(corto?' ':' de ')+a:'Sale en '+a;
+}
+const VENTA_MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function ventaLee(t){ // «16/02/2027», «16 de febrero de 2027», «febrero de 2027», «02/2027», «2027-02-16» o «2027» → fecha; '' si no se entiende
+  t=tpNorm(String(t||'').replace(/[\/.-]/g,' ')); let m, a, me='', d='';
+  if(m=t.match(/^(20\d\d) (\d{1,2})(?: (\d{1,2}))?$/)){ a=m[1]; me=m[2]; d=m[3]||''; }
+  else if(m=t.match(/^(?:(\d{1,2}) )?(\d{1,2}) (20\d\d)$/)){ d=m[1]||''; me=m[2]; a=m[3]; }
+  else if(m=t.match(/^(?:(\d{1,2}) (?:de )?)?([a-z]+)(?: de| del)? (20\d\d)$/)){ const i=VENTA_MES.findIndex(x=>x.slice(0,3)===m[2].slice(0,3)); if(i<0) return ''; d=m[1]||''; me=i+1; a=m[3]; }
+  else if(m=t.match(/^(20\d\d)$/)) return m[1]; else return '';
+  if(+me<1||+me>12||(d&&(+d<1||+d>new Date(+a,+me,0).getDate()))) return '';
+  return a+'-'+String(+me).padStart(2,'0')+(d?'-'+String(+d).padStart(2,'0'):'');
+}
+const ventaVer=s=>s?s.split('-').reverse().join('/'):'';
+
 /* ── PEGAR VARIAS FICHAS ──
    Separa lo pegado en fichas (cada una empieza en su fila «Título»), busca cada libro en el catálogo y enseña qué cambiaría.
    Usa el mismo formulario y el mismo autocompletado que una ficha suelta, en modo prueba: no se guarda nada hasta pulsar «Guardar». */
 let loteSeco=null, loteTexto='', lote=[];
-const LOTE_CAMPOS={title:'Título',authors:'Autoras',year:'Año',pages:'Páginas',isbn:'ISBN',synopsis:'Sinopsis',genres:'Géneros',subgenres:'Subgéneros',tropes:'Tropos',dinamicas:'Dinámica',protagonistas:'Protagonistas',characters:'Profesiones',identidades:'Identidades',edad:'Edad',ubicaciones:'Ubicación',pais_cultura:'País',pais_origen:'País de origen',epoca:'Época',periodo:'Periodo',tipo_mundo:'Tipo de mundo',entornos:'Entorno',idioma_original:'Idioma original',content_warnings:'Advertencias',spicy:'Spicy',rapidez_romance:'Rapidez',formato:'Formato',sagaName:'Saga',sagaNum:'Número de saga',source:'Sección'};
+const LOTE_CAMPOS={title:'Título',authors:'Autoras',year:'Año',pages:'Páginas',isbn:'ISBN',synopsis:'Sinopsis',genres:'Géneros',subgenres:'Subgéneros',tropes:'Tropos',dinamicas:'Dinámica',protagonistas:'Protagonistas',characters:'Profesiones',identidades:'Identidades',edad:'Edad',ubicaciones:'Ubicación',pais_cultura:'País',pais_origen:'País de origen',epoca:'Época',periodo:'Periodo',tipo_mundo:'Tipo de mundo',entornos:'Entorno',idioma_original:'Idioma original',content_warnings:'Advertencias',spicy:'Spicy',rapidez_romance:'Rapidez',formato:'Formato',sagaName:'Saga',sagaNum:'Número de saga',source:'Sección',sale:'Sale a la venta'};
 function loteSepara(txt){
   const fichas=[]; let act=null, sueltas=[], corr=false;
   tpSinEscapes(normalizeBold(txt)).split(/\r?\n/).forEach((l,i,todas)=>{
@@ -2145,7 +2167,7 @@ function loteParecidos(d){ // mismo título y otra autora, o misma autora y tít
   return books.filter(b=>{ const o=normTitleCache(b.title), suya=(b.authors||[]).some(a=>au.includes(normTitle(a))); return o===t||suya&&(Math.min(o.length,t.length)>4&&(o.includes(t)||t.includes(o))||levenshtein(o,t)<=2); }).slice(0,5);
 }
 const loteVacio=v=>v==null||v===''||v===false||(Array.isArray(v)&&!v.length);
-const loteValor=(k,v)=>k==='source'?TP_SECCION_LBL[v]||v:k==='synopsis'?'«'+String(v).slice(0,60)+'…»':k==='protagonistas'?v.map(p=>[p.nombre,...(p.profesiones||[]),...(p.identidades||[])].filter(Boolean).join(', ')).join(' · '):k==='ubicaciones'?v.map(u=>[u.ciudad,u.region,u.pais].filter(Boolean).join(', ')+((u.lugares||[]).length?' ('+u.lugares.length+' lugares)':'')).join(' · '):Array.isArray(v)?v.join(', '):String(v);
+const loteValor=(k,v)=>k==='sale'?ventaVer(v):k==='source'?TP_SECCION_LBL[v]||v:k==='synopsis'?'«'+String(v).slice(0,60)+'…»':k==='protagonistas'?v.map(p=>[p.nombre,...(p.profesiones||[]),...(p.identidades||[])].filter(Boolean).join(', ')).join(' · '):k==='ubicaciones'?v.map(u=>[u.ciudad,u.region,u.pais].filter(Boolean).join(', ')+((u.lugares||[]).length?' ('+u.lugares.length+' lugares)':'')).join(' · '):Array.isArray(v)?v.join(', '):String(v);
 function loteCambios(a,b){
   const pone=[],cambia=[];
   for(const k in LOTE_CAMPOS){
@@ -2199,9 +2221,28 @@ function lotePinta(){
     const sel=x.parecidos&&x.parecidos.length?`<p>Se parece a uno que ya tienes. ¿Cuál es? <select onchange="loteElige(${i},this.value)"><option value="?"${x.duda?' selected':''}>Elige…</option>${x.parecidos.map(b=>`<option value="${b.id}"${!x.duda&&x.id===b.id?' selected':''}>${E(b.title)} (${E((b.authors||[]).join(', '))})</option>`).join('')}<option value=""${!x.duda&&!x.id?' selected':''}>Ninguno, es un libro nuevo</option></select></p>`:'';
     if(x.duda) return `<section>${cab}${sel}</section>`;
     const c=x.dif.cambia, p=x.dif.pone;
-    return `<section>${cab}${sel}${c.length?`<div class="lote-c"><b>Cambia lo que ya había</b>${c.map(([k,a,b])=>`<div>${LOTE_CAMPOS[k]}: <s>${E(a)}</s> → ${E(b)}</div>`).join('')}</div>`:''}${p.length?`<details><summary>${li?'Añade':'Lleva'} ${p.length===1?'1 dato':p.length+' datos'}: ${E(p.slice(0,6).map(([k])=>LOTE_CAMPOS[k].toLowerCase()).join(', '))}${p.length>6?'…':''}</summary>${p.map(([k,v])=>`<div><b>${LOTE_CAMPOS[k]}:</b> ${E(v)}</div>`).join('')}</details>`:''}${!c.length&&!p.length?'<p>No trae nada que no tengas ya.</p>':''}${x.ub.some(g=>g.duda&&g.si)?`<p class="lote-m" style="color:var(--gold)">Comprueba el país de: ${E(x.ub.filter(g=>g.duda&&g.si).map(g=>g.t).join(' · '))}</p>`:''}${x.ub.length?`<details class="ub-rev" ${x.abre?'open':''} ontoggle="lote[${i}].abre=this.open"><summary>Elegir ubicaciones (${x.ub.reduce((n,g)=>n+(g.si?(g.nueva?1:0)+g.l.filter(l=>l.si).length:0),0)} de ${x.ub.reduce((n,g)=>n+(g.nueva?1:0)+g.l.length,0)})</summary>${ubRevHtml(x.ub,'loteUbPon.bind(null,'+i+')')}</details>`:''}${x.nota?`<p class="lote-m">${E(x.nota)}</p>`:''}${!li&&!x.dato.cover?'<p class="lote-m">Le faltará la portada.</p>':''}</section>`;
-  }).join('')}</div><div class="pie"><button type="button" class="btn" onclick="loteAbre()">Volver al texto</button>${ghBoton('Cancelar','ghCierra()')}<button type="button" class="btn primary" id="loteSi" onclick="loteGuarda()"></button></div>`);
+    return `<section>${cab}${sel}${c.length?`<div class="lote-c"><b>Cambia lo que ya había</b>${c.map(([k,a,b])=>`<div>${LOTE_CAMPOS[k]}: <s>${E(a)}</s> → ${E(b)}</div>`).join('')}</div>`:''}${p.length?`<details><summary>${li?'Añade':'Lleva'} ${p.length===1?'1 dato':p.length+' datos'}: ${E(p.slice(0,6).map(([k])=>LOTE_CAMPOS[k].toLowerCase()).join(', '))}${p.length>6?'…':''}</summary>${p.map(([k,v])=>`<div><b>${LOTE_CAMPOS[k]}:</b> ${E(v)}</div>`).join('')}</details>`:''}${!c.length&&!p.length?'<p>No trae nada que no tengas ya.</p>':''}${x.ub.some(g=>g.duda&&g.si)?`<p class="lote-m" style="color:var(--gold)">Comprueba el país de: ${E(x.ub.filter(g=>g.duda&&g.si).map(g=>g.t).join(' · '))}</p>`:''}${x.ub.length?`<details class="ub-rev" ${x.abre?'open':''} ontoggle="lote[${i}].abre=this.open"><summary>Elegir ubicaciones (${x.ub.reduce((n,g)=>n+(g.si?(g.nueva?1:0)+g.l.filter(l=>l.si).length:0),0)} de ${x.ub.reduce((n,g)=>n+(g.nueva?1:0)+g.l.length,0)})</summary>${ubRevHtml(x.ub,'loteUbPon.bind(null,'+i+')')}</details>`:''}${x.nota?`<p class="lote-m">${E(x.nota)}</p>`:''}${!li?(x.dato.cover?`<div class="lote-p"><img src="${E(x.dato.cover).replace(/"/g,'&quot;')}" alt="Portada" referrerpolicy="no-referrer"><button type="button" class="btn small" onclick="lote[${i}].dato.cover='';lotePinta()">No es esta, quitar</button></div>`:'<p class="lote-m">Le faltará la portada.</p>'):''}</section>`;
+  }).join('')}</div><div class="pie">${lote.some(loteSinPortada)?`<button type="button" class="btn" id="lotePB" style="margin-right:auto" onclick="lotePortadas()">Buscar las ${lote.filter(loteSinPortada).length} portadas</button>`:''}<button type="button" class="btn" onclick="loteAbre()">Volver al texto</button>${ghBoton('Cancelar','ghCierra()')}<button type="button" class="btn primary" id="loteSi" onclick="loteGuarda()"></button></div>`);
   d.style.width='min(860px,calc(100vw - 32px))'; d.scrollTop=arriba; loteCuenta();
+}
+const loteSinPortada=x=>!x.error&&!x.duda&&!x.id&&x.dato&&!x.dato.cover;
+async function lotePortadas(){ // en Google Books y Open Library, solo si coinciden título y autora
+  const l=lote.filter(loteSinPortada), b=document.getElementById('lotePB'), esta=lote; let hay=0, google=true; b.disabled=true;
+  for(let i=0;i<l.length;i++){
+    if(!b.isConnected||lote!==esta) return; b.textContent='Buscando '+(i+1)+' de '+l.length+'…';
+    const d=l[i].dato, va=it=>it.cover&&ixCore(it.title)===ixCore(d.title)&&(it.authors||[]).some(a=>d.authors.some(y=>ixAuthorMatch(y,a))); let c=null;
+    if(google) try{
+      let k=''; try{ k=(localStorage.getItem('ts_gbooks_key')||'').trim(); }catch(e){}
+      const r=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent('intitle:"'+d.title.split(/[:(\[]/)[0].trim()+'" inauthor:"'+(d.authors[0]||'')+'"')+'&maxResults=8&country=US'+(k?'&key='+encodeURIComponent(k):''));
+      if(r.status===429||r.status===403) google=false; else if(r.ok) c=((await r.json()).items||[]).map(normalizeGoogleBooksItem).find(va);
+    }catch(e){}
+    if(!c) c=(await fetchFromOpenLibrary(d.title+' '+(d.authors[0]||''))).find(va);
+    if(c){ d.cover=c.cover; if(!d.pages&&c.pages) d.pages=c.pages; hay++; }
+    await new Promise(r=>setTimeout(r,250));
+  }
+  if(!b.isConnected||lote!==esta) return;
+  lotePinta(); showToast(hay?hay+' de '+l.length+' portadas encontradas':'No he encontrado ninguna'+(google?'':': Google no deja buscar más por hoy'),hay?'success':'warn');
+  const p=document.getElementById('lotePB'); if(p) p.textContent=hay+' de '+l.length+' encontradas · probar otra vez';
 }
 function loteGuarda(){
   const l=lote.filter(x=>x.si); if(!l.length) return;
@@ -2646,13 +2687,14 @@ function renderBookList() {
     const votes=vc[b.id]||0;
     const hoyISO=new Date().toLocaleDateString('sv-SE');
     const grupoBadge=(b.source==='radar'&&b.radar_grupo)?`<span class="badge" style="background:rgba(58,166,160,0.12);color:#2f8f8a;border:1px solid rgba(58,166,160,0.3)">${b.radar_grupo==='thai'?'🌸 GL Thai':'Otras lecturas'}</span>`:'';
+    const ventaBadge=(b.source==='radar'&&b.sale)?`<span class="badge" style="background:rgba(58,166,160,0.12);color:#2f8f8a;border:1px solid rgba(58,166,160,0.3)">🗓️ ${ventaProx(b)?ventaTxt(b.sale,1).toLowerCase():'ya ha salido ('+ventaVer(b.sale)+')'}</span>`:'';
     const radarBadge=(b.source==='radar'&&b.radar_llega)?`<span class="badge" style="background:rgba(58,166,160,0.12);color:#2f8f8a;border:1px solid rgba(58,166,160,0.3)">📡 llega ${b.radar_llega.split('-').reverse().join('/')} → ${TP_SECCION_LBL[b.radar_destino]||b.radar_destino}</span>`:'';
     const progBadge=(b.publicar_desde&&b.publicar_desde>hoyISO)?`<span class="badge" style="background:var(--gold-soft);color:var(--gold);border:1px solid rgba(201,151,90,0.2)">🗓️ programado ${b.publicar_desde.split('-').reverse().join('/')}</span>`:'';
     const sagaStr=b.sagaName?` · ${b.sagaName}${b.sagaNum!=null?' #'+b.sagaNum:''}`:'';
     return `<div class="book-item">
       ${cover}
       <div class="book-info">
-        <div class="book-name">${b.title} ${genreBadges}${spicyLabel}${progBadge}${grupoBadge}${radarBadge}</div>
+        <div class="book-name">${b.title} ${genreBadges}${spicyLabel}${progBadge}${grupoBadge}${ventaBadge}${radarBadge}</div>
         <div class="book-meta">${authorStr}${b.year?' · '+b.year:''}${sagaStr} · ${votes} voto${votes!==1?'s':''}</div>${adminFilterSection==='incompletos'?`<div class="inc-falta">Le falta: ${incFalta(b).map(k=>INC[k].toLowerCase()).join(', ')}</div>`:''}
       </div>
       <div class="book-actions">
@@ -2819,6 +2861,7 @@ function openEditModal(id) {
   document.getElementById('fPublicarDesde').value=b.publicar_desde||'';
   document.getElementById('fRadarLlega').value=b.radar_llega||'';
   document.getElementById('fRadarGrupo').value=b.radar_grupo||'';
+  document.getElementById('fSale').value=ventaVer(b.sale);
   document.getElementById('fRadarDestino').value=b.radar_destino||'';
   document.getElementById('fCanalRec').checked=!!b.canal_rec;
   document.getElementById('canalRecField').style.display=b.canal_rec?'block':'none';
@@ -2875,7 +2918,7 @@ function renderRecChips(){
 }
 
 function clearForm() {
-  ['fTitle','fYear','fCover','fSynopsis','fPages','fIsbn','fWattpad','fSagaName','fSagaNum','fRadarLlega','fRadarDestino','fRadarGrupo','fPublicarDesde'].forEach(id=>document.getElementById(id).value=''); // fPublicarDesde: antes se arrastraba al libro nuevo
+  ['fTitle','fYear','fCover','fSynopsis','fPages','fIsbn','fWattpad','fSagaName','fSagaNum','fRadarLlega','fRadarDestino','fRadarGrupo','fSale','fPublicarDesde'].forEach(id=>document.getElementById(id).value=''); // fPublicarDesde: antes se arrastraba al libro nuevo
   document.getElementById('dupWarning').classList.remove('show');
   document.getElementById('dupOk').classList.remove('show');
   authors=[];editions=[];
@@ -3680,7 +3723,7 @@ function ponLibro(bookData,id){
     if(idx>=0){
       // Conserva cualquier campo del libro original que este formulario no gestione
       const extra={};
-      Object.keys(books[idx]).forEach(k=>{ if(!(k in bookData)&&k!=='radar_llega'&&k!=='radar_destino'&&k!=='radar_grupo') extra[k]=books[idx][k]; }); // los del radar los decide el formulario
+      Object.keys(books[idx]).forEach(k=>{ if(!(k in bookData)&&k!=='radar_llega'&&k!=='radar_destino'&&k!=='radar_grupo'&&k!=='sale') extra[k]=books[idx][k]; }); // los del radar los decide el formulario
       const leavesRadar=books[idx].source==='radar'&&bookData.source!=='radar';
       books[idx]=Object.assign(bookData,extra);
       // Sale de «En el radar» hacia otra categoría: se mueve al final del JSON para que en la web
@@ -3778,6 +3821,8 @@ function saveBook() {
   // Los campos del radar solo se guardan en el JSON si tienen valor
   if(!bookData.radar_llega){ delete bookData.radar_llega; delete bookData.radar_destino; }
   if(!bookData.radar_grupo) delete bookData.radar_grupo;
+  const ventaT=sel.source==='radar'?document.getElementById('fSale').value.trim():'';
+  if(ventaT){ const v=ventaLee(ventaT); if(!v){openFold('sec-basic');showToast('No entiendo la fecha de salida: escríbela como 16/02/2027, 02/2027 o 2027','error');return;} bookData.sale=v; if(!bookData.year) bookData.year=+v.slice(0,4); }
   if(loteSeco){ loteSeco.dato=bookData; return; } // pegar varias fichas: solo se mira qué saldría
   const movedFromRadar=ponLibro(bookData,editingId);
 
@@ -3872,7 +3917,7 @@ function radarAplicarLlegadas(){
     .sort((a,b)=>a.radar_llega.localeCompare(b.radar_llega));
   if(!llegados.length) return 0;
   const set=new Set(llegados);
-  llegados.forEach(b=>{ b.source=b.radar_destino; delete b.radar_llega; delete b.radar_destino; delete b.radar_grupo; });
+  llegados.forEach(b=>{ b.source=b.radar_destino; delete b.radar_llega; delete b.radar_destino; delete b.radar_grupo; delete b.sale; });
   books=books.filter(b=>!set.has(b)).concat(llegados);
   return llegados.length;
 }
@@ -4880,7 +4925,7 @@ function runTablePaste(text){
   if(!res.detected) return res;
   var unknown=res.unknown;
   var city='',region='',country='',others=[],lugaresGen=[],epocaRow=null,explicitN=null,explicitTotal=null;
-  var dicho={},deCiudad=[],foreignUb=[],prot=[],sagaName='',sagaNum='',isbn='',year='',pages='',seccion='',spicyKV=null,periodoTxt='',titleDone=false,origenV='',epubLang=null,noTraduccion=false,tradDuda=false;
+  var venta='',dicho={},deCiudad=[],foreignUb=[],prot=[],sagaName='',sagaNum='',isbn='',year='',pages='',seccion='',spicyKV=null,periodoTxt='',titleDone=false,origenV='',epubLang=null,noTraduccion=false,tradDuda=false;
 
   function loc(t){ /* texto libre de "País y localización" */
     var m;
@@ -5187,6 +5232,9 @@ function runTablePaste(text){
     if(/^(numerodelibro|numerodelasaga|numerodelaserie|numeroenlaserie|numeroenlasaga|libroenlaserie|numerodeserie|libro|numerodentrodelaserie|numerodentrodelasaga|posicionenlaserie|ordenenlaserie)$/.test(k)){
       m=String(v).match(/\d+(?:[.,]\d+)?/);if(m&&sagaNum==='') sagaNum=m[0].replace(',','.');return true;
     }
+    if(/^(fechadesalida|fechadelanzamiento|fechadepublicacionprevista|fechaprevista|saleel|salealaventa|salealaventael|lanzamiento)$/.test(k)||k==='fechadepublicacion'&&ventaProx({source:'radar',sale:/^\D*\d{4}\D*$/.test(v)?'':ventaLee(v)})){
+      venta=ventaLee(v)||venta;return true;
+    }
     if(/^(anodepublicacion|anopublicacion|ano|anodeedicion|fechadepublicacion|fechadepublicacionindicada|publicacion)$/.test(k)){
       m=String(v).match(/\b(1[5-9]\d{2}|20\d{2})\b/);if(m&&!year) year=m[1];return true;
     }
@@ -5482,6 +5530,10 @@ function runTablePaste(text){
   }
 
   else if(!sel.pais_origen.length) authors.forEach(autoFillPaisOrigen);   /* la ficha no lo dice: el de sus otros libros */
+
+  /* Fecha de venta futura: un libro nuevo va al radar, a «Próximos lanzamientos» */
+  if(venta&&ventaProx({source:'radar',sale:venta})){if(!editingId) setSource('radar');if(sel.source==='radar'){{const fs=document.getElementById('fSale');if(fs.value!==ventaVer(venta)){fs.value=ventaVer(venta);res.filled++;}}if(!year) year=venta.slice(0,4);}}
+  else if(venta&&!year) year=venta.slice(0,4);
 
   /* Campos básicos: año, páginas, ISBN, serie */
   function setVal(id,val){var el=document.getElementById(id);if(el&&val!==''&&val!=null){el.value=val;res.filled++;return true;}return false;}

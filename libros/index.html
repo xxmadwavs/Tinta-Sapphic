@@ -38,7 +38,7 @@ window._libros=fetch('books_data.json',{cache:'no-cache'}); window._libros.catch
 addEventListener('error',function(e){ var l=e.target, h=document.documentElement; if(!l||l.tagName!=='LINK'||l.rel!=='stylesheet'||l.href.indexOf(location.origin)) return;
   var v=+(l.dataset.v||0)+1, n=l.cloneNode(); if(v>3){ h.style.visibility=''; return; } h.style.visibility='hidden'; n.dataset.v=v; n.href=l.href.split('&r=')[0]+'&r='+Date.now(); n.onload=function(){ h.style.visibility=''; }; setTimeout(function(){ l.replaceWith(n); },400*v); },true);</script>
 <link rel="preload" as="style" href="../estilos.css?v=10">
-<link rel="preload" as="script" href="../comun.js?v=17">
+<link rel="preload" as="script" href="../comun.js?v=18">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Instrument+Sans:wght@300;400;500;600&family=Cinzel:wght@400;500;600;700&family=Pirata+One&display=swap" rel="stylesheet">
@@ -2267,6 +2267,7 @@ body #booksContainer .book-author{font-size:11.5px;margin-bottom:0}
 #bookPage .bp-age-input::-webkit-outer-spin-button,#bookPage .bp-age-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 #bookPage .bp-age-input:focus{outline:none;border-style:solid;border-color:var(--accent2)}
 /* Ficha de un libro «En el radar» */
+.book-sale{margin-top:3px;font-size:12px;font-weight:600;color:var(--teal-text)}
 #bookPage .bp-radar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .9rem;margin:.2rem 0 .9rem;padding:.7rem .85rem;border-radius:12px;
   background:rgba(58,166,160,0.09);border:1px solid rgba(58,166,160,0.3)}
 #bookPage .bp-radar-tx{flex:1 1 240px;font-size:13px;line-height:1.45;color:var(--text)}
@@ -2541,6 +2542,7 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
         <button type="button" role="menuitem" class="categories-nav-item" data-section="wattpad" onclick="selectCatalogCategory('wattpad')">Wattpad</button>
         <button type="button" role="menuitem" class="categories-nav-item radar-parent" data-section="radar" aria-expanded="false" onclick="toggleRadarSubmenu(this,event)">En el radar <span class="radar-chev" aria-hidden="true"></span></button>
         <div class="radar-sub" hidden>
+          <button type="button" role="menuitem" class="categories-nav-item radar-subitem" data-section="radar" data-sub="proximos" onclick="selectCatalogCategory('radar','proximos')">Próximos lanzamientos <span class="radar-sub-count" data-radar-count="proximos"></span></button>
           <button type="button" role="menuitem" class="categories-nav-item radar-subitem" data-section="radar" data-sub="thai" onclick="selectCatalogCategory('radar','thai')">GL Thai <span class="radar-sub-count" data-radar-count="thai"></span></button>
           <button type="button" role="menuitem" class="categories-nav-item radar-subitem" data-section="radar" data-sub="otras" onclick="selectCatalogCategory('radar','otras')">Otras lecturas <span class="radar-sub-count" data-radar-count="otras"></span></button>
         </div>
@@ -2625,6 +2627,7 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
     <button class="mbn-category-item" type="button" onclick="selectCatalogCategory('wattpad')">Wattpad</button>
     <button class="mbn-category-item radar-parent" type="button" data-section="radar" aria-expanded="false" onclick="toggleRadarSubmenu(this,event)">En el radar <span class="radar-chev" aria-hidden="true"></span></button>
     <div class="radar-sub mbn-radar-sub" hidden>
+      <button class="mbn-category-item radar-subitem" type="button" data-section="radar" data-sub="proximos" onclick="selectCatalogCategory('radar','proximos')">Próximos lanzamientos <span class="radar-sub-count" data-radar-count="proximos"></span></button>
       <button class="mbn-category-item radar-subitem" type="button" data-section="radar" data-sub="thai" onclick="selectCatalogCategory('radar','thai')">GL Thai <span class="radar-sub-count" data-radar-count="thai"></span></button>
       <button class="mbn-category-item radar-subitem" type="button" data-section="radar" data-sub="otras" onclick="selectCatalogCategory('radar','otras')">Otras lecturas <span class="radar-sub-count" data-radar-count="otras"></span></button>
     </div>
@@ -2987,6 +2990,7 @@ try{ const o=JSON.parse(sessionStorage.getItem('ts_ir')||'null'); if(o&&new URL(
       <button class="section-select-item" data-section="african" onclick="switchSection('african')" type="button">Africanas <span class="section-select-item-count hidden" id="scountAfrican">0</span></button>
       <button class="section-select-item" data-section="wattpad" onclick="switchSection('wattpad')" type="button">Wattpad <span class="section-select-item-count hidden" id="scountWattpad">0</span></button>
       <button class="section-select-item" data-section="radar" onclick="switchSection('radar')" type="button">En el radar <span class="section-select-item-count hidden" id="scountRadar">0</span></button>
+      <button class="section-select-item radar-subitem" data-section="radar" data-sub="proximos" onclick="switchSection('radar',false,'proximos')" type="button">Próximos lanzamientos <span class="section-select-item-count" data-radar-count="proximos"></span></button>
       <button class="section-select-item radar-subitem" data-section="radar" data-sub="thai" onclick="switchSection('radar',false,'thai')" type="button">GL Thai <span class="section-select-item-count" data-radar-count="thai"></span></button>
       <button class="section-select-item radar-subitem" data-section="radar" data-sub="otras" onclick="switchSection('radar',false,'otras')" type="button">Otras lecturas <span class="section-select-item-count" data-radar-count="otras"></span></button>
     </div>
@@ -4745,8 +4749,15 @@ function sortByAddedDesc(arr){ return [...arr].sort((a,b)=>_addedPos(b.id)-_adde
 // Subapartados de «En el radar»: 'thai' (GL Thai) u 'otras' (Otras lecturas); null = todo el radar.
 // Un libro del radar es GL Thai si su país de origen es Tailandia, su idioma original el tailandés, lleva la etiqueta
 // GL Thai o va a pasar a «Libros Thais». Los que no tienen esos datos van a «Otras lecturas».
+/* Libros del radar que aún no se han publicado: «sale» es la fecha de venta ('2027', '2027-02' o '2027-02-16') */
+const ventaFin=s=>s.length===4?s+'-12-31':s.length===7?s+'-31':s;
+const ventaProx=b=>b.source==='radar'&&!!b.sale&&ventaFin(b.sale)>=(b.sale.length===10?new Date(Date.now()+864e5):new Date()).toLocaleDateString('sv-SE');
+function ventaTxt(s,corto){
+  const [a,m,d]=s.split('-'), mes=m&&new Date(+a,+m-1,1).toLocaleDateString('es-ES',{month:corto?'short':'long'});
+  return d?'Sale el '+(+d)+(corto?' ':' de ')+mes+(corto?' ':' de ')+a:m?'Sale en '+mes+(corto?' ':' de ')+a:'Sale en '+a;
+}
 let radarSub=null;
-const RADAR_SUBS={thai:'GL Thai',otras:'Otras lecturas'};
+const RADAR_SUBS={proximos:'Próximos lanzamientos',thai:'GL Thai',otras:'Otras lecturas'};
 function _radarEsThai(b){
   if(b.radar_grupo==='thai') return true;    // elegido a mano en el admin: manda
   if(b.radar_grupo==='otras') return false;
@@ -4756,13 +4767,14 @@ function _radarEsThai(b){
 function _enSeccion(b,sec){
   if(sec==='all') return b.source!=='radar';
   if(b.source!==sec) return false;
-  if(sec==='radar'&&radarSub) return radarSub==='thai'?_radarEsThai(b):!_radarEsThai(b);
+  if(sec==='radar'&&radarSub) return radarSub==='proximos'?ventaProx(b):!ventaProx(b)&&_radarEsThai(b)===(radarSub==='thai');
   return true;
 }
 // Libros de una sección de Explorar. «Todos los libros» no incluye «En el radar»: esos solo se ven en su pestaña.
 function booksOfSection(sec){ return allBooks.filter(b=>_enSeccion(b,sec)); }
 function updateRadarSubCounts(){ // contadores de los subapartados en los menús
-  const r=allBooks.filter(b=>b.source==='radar'), n={thai:r.filter(_radarEsThai).length}; n.otras=r.length-n.thai;
+  const t=allBooks.filter(b=>b.source==='radar'), r=t.filter(b=>!ventaProx(b)), n={proximos:t.length-r.length,thai:r.filter(_radarEsThai).length}; n.otras=r.length-n.thai;
+  document.querySelectorAll('[data-sub="proximos"]').forEach(el=>{ el.hidden=!n.proximos; el.style.display=n.proximos?'':'none'; });
   document.querySelectorAll('[data-radar-count]').forEach(el=>{ el.textContent=n[el.dataset.radarCount]||0; });
 }
 function toggleRadarSubmenu(btn,ev){ // abre/cierra los subapartados bajo «En el radar» (sin cerrar el menú)
@@ -6848,6 +6860,7 @@ function applyFilters(resetPage=true){
   else if(sort==='year_asc') books.sort((a,b)=>(a.year||0)-(b.year||0));
   // Filter by active section
   books=books.filter(b=>_enSeccion(b,activeSection)); // «Todos» sin radar; en el radar, su subapartado
+  if(activeSection==='radar'&&radarSub==='proximos'&&sort==='nuevo') books.sort((a,b)=>ventaFin(a.sale).localeCompare(ventaFin(b.sale))||a.title.localeCompare(b.title,'es')); // los que salen antes, primero
   _cmBooks=books; if(_cmOpen) cmPaint(); // el mapa del catálogo sigue a la sección y a los filtros
   const total=books.length;
   const secAll=booksOfSection(activeSection).length;
@@ -6907,7 +6920,7 @@ function renderGrid(books, total, totalPages, top){
       <div class="book-cover-box"><a class="book-cover-link ts-book-link" href="#libro/${encodeURIComponent(b.id)}" onclick="openBookPage('${b.id}');return false;" aria-label="Abrir ficha de ${escHtml(b.title)}"><div class="book-cover-wrap${b.cover?' cover-pending':' cover-missing'}">${spicyBadge}${coverEl}${avgBadge}</div></a>${currentUser?buildCardShelfBtnsHTML(b.id):''}</div>
       <div class="book-card-body">
         <a class="book-title ts-book-link" href="#libro/${encodeURIComponent(b.id)}" onclick="openBookPage('${b.id}');return false;">${escHtml(b.title)}</a>
-        <div class="book-author">${escHtml(authorStr)}</div>
+        <div class="book-author">${escHtml(authorStr)}</div>${ventaProx(b)?`<div class="book-sale">${ventaTxt(b.sale,1)}</div>`:''}
       </div>
     </div>${i===guestPos&&!top?guestNoteIn:''}`;
   });
@@ -8411,9 +8424,10 @@ function renderBookPage(book){
 /* «En el radar» en la ficha: explica qué es y deja pedir que entre en el canal (crea una solicitud, como el
    formulario de «Solicitudes»). La fecha de llegada (radar_llega) es interna del admin y no se muestra. */
 function bpRadarHTML(b){
+  const prox=ventaProx(b);
   return `<div class="bp-radar" id="bpRadar">
-    <div class="bp-radar-tx"><strong>📡 En el radar</strong>
-      <span>Todavía no está en el canal: lo tenemos fichado porque interesa a la comunidad. Si te gustaría leerlo, pídelo y lo tendremos en cuenta.</span></div>
+    <div class="bp-radar-tx"><strong>📡 ${prox?ventaTxt(b.sale):'En el radar'}</strong>
+      <span>${prox?'Todavía no se ha publicado. Ponlo en «Quiero leer» para no perderle la pista, o pídelo para que entre en el canal cuando salga.':'Todavía no está en el canal: lo tenemos fichado porque interesa a la comunidad. Si te gustaría leerlo, pídelo y lo tendremos en cuenta.'}</span></div>
     <button type="button" class="bp-radar-btn" id="bpRadarBtn" onclick="bpPedirRadar('${String(b.id).replace(/'/g,"\\'")}')">Pedir que entre en el canal</button>
   </div>`;
 }
@@ -8444,7 +8458,7 @@ async function bpPedirRadar(id){
     user_id:currentUser.id,
     telegram:currentUser.user_metadata?.telegram_username||currentUser.email.split('@')[0],
     safico:'SI', tipo:'Libro', titulo:b.title, autor:(b.authors||[]).join(', '),
-    idioma:_bpRadarIdioma(b), subido:'NO', fecha_disponible:null
+    idioma:_bpRadarIdioma(b), subido:'NO', fecha_disponible:ventaProx(b)&&b.sale.length===10?b.sale:null
   });
   if(error){ if(btn){ btn.disabled=false; btn.textContent='Pedir que entre en el canal'; } showToast('No se ha podido enviar: '+error.message,'error'); return; }
   _bpRadarPedidoUI();
@@ -20481,6 +20495,6 @@ body #booksContainer .book-cover-wrap,.rec-item-cover,.similar-item-cover{box-sh
 }
 </style>
 <script src="../logros.js?v=1"></script>
-<script src="../comun.js?v=17"></script>
+<script src="../comun.js?v=18"></script>
 </body>
 </html>
