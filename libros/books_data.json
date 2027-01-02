@@ -10962,7 +10962,7 @@
     ],
     "year": 2025,
     "cover": "https://cdn-local.mebmarket.com/meb/server1/376362/Thumbnail/book_detail_large.gif?2",
-    "synopsis": "En mi vida, sólo tengo una persona favorita.\nGracias a Ana Villa por la traducción",
+    "synopsis": "En mi vida, sólo tengo una persona favorita.",
     "pages": 666,
     "isbn": null,
     "wattpad": null,
@@ -11098,6 +11098,7 @@
     "sagaName": "Dangerous Queen",
     "sagaNum": 1,
     "source": "thais",
+    "traduccion": null,
     "editions": [
       {
         "lang": "EN",
@@ -11109,6 +11110,7 @@
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -13927,7 +13929,7 @@
   },
   {
     "id": "b_1777361621015_k5zt9",
-    "title": "La enemiga malvada vence al amor",
+    "title": "Evil Enemy Defeats Love (La enemiga malvada vence al amor)",
     "authors": [
       "White Fox"
     ],
@@ -13937,9 +13939,7 @@
     "pages": 493,
     "isbn": null,
     "wattpad": null,
-    "ship": [
-      "IradaThanaphitcha"
-    ],
+    "ship": [],
     "genres": [
       "Romance",
       "Drama",
@@ -14037,6 +14037,7 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "thais",
+    "traduccion": null,
     "editions": [
       {
         "lang": "TH",
@@ -14048,6 +14049,7 @@
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -183242,6 +183244,7 @@
     "sagaName": null,
     "sagaNum": null,
     "source": "radar",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -183253,6 +183256,9 @@
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
+    "radar_llega": "2027-01-11",
+    "radar_destino": "thais",
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -189569,7 +189575,7 @@
   },
   {
     "id": "b_1793444796695_ethoi",
-    "title": "Shackles",
+    "title": "Chains of Karma",
     "authors": [
       "Luxurious.W"
     ],
@@ -189677,12 +189683,15 @@
     "sagaName": "Formidable Eyes",
     "sagaNum": 3,
     "source": "radar",
-    "traduccion": "falta",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
     "thaiclub": false,
     "thai_categories": [],
+    "publicar_desde": null,
+    "radar_llega": "2027-01-15",
+    "radar_destino": "thais",
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -191260,6 +191269,8 @@
     "thaiclub": false,
     "thai_categories": [],
     "publicar_desde": null,
+    "radar_llega": "2027-01-13",
+    "radar_destino": "spanish",
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -191374,6 +191385,8 @@
     "thaiclub": false,
     "thai_categories": [],
     "publicar_desde": null,
+    "radar_llega": "2027-01-13",
+    "radar_destino": "spanish",
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -191519,6 +191532,8 @@
     "thaiclub": false,
     "thai_categories": [],
     "publicar_desde": null,
+    "radar_llega": "2027-01-13",
+    "radar_destino": "spanish",
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -191729,6 +191744,8 @@
     "thaiclub": false,
     "thai_categories": [],
     "publicar_desde": null,
+    "radar_llega": "2027-01-13",
+    "radar_destino": "spanish",
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -192659,6 +192676,8 @@
     "thaiclub": false,
     "thai_categories": [],
     "publicar_desde": null,
+    "radar_llega": "2027-01-13",
+    "radar_destino": "spanish",
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -197488,7 +197507,9 @@
     "pages": 472,
     "isbn": null,
     "wattpad": null,
-    "ship": [],
+    "ship": [
+      "JaoyingMewnich"
+    ],
     "genres": [
       "Romance",
       "Drama",
@@ -201985,6 +202006,8 @@
     "thaiclub": false,
     "thai_categories": [],
     "publicar_desde": null,
+    "radar_llega": "2027-01-13",
+    "radar_destino": "spanish",
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -211719,6 +211742,8 @@
     "thaiclub": false,
     "thai_categories": [],
     "publicar_desde": null,
+    "radar_llega": "2027-01-13",
+    "radar_destino": "other",
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -212037,6 +212062,8 @@
     "thaiclub": false,
     "thai_categories": [],
     "publicar_desde": null,
+    "radar_llega": "2027-01-13",
+    "radar_destino": "other",
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -212186,6 +212213,8 @@
     "thaiclub": false,
     "thai_categories": [],
     "publicar_desde": null,
+    "radar_llega": "2027-01-13",
+    "radar_destino": "other",
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -212351,6 +212380,8 @@
     "thaiclub": false,
     "thai_categories": [],
     "publicar_desde": null,
+    "radar_llega": "2027-01-13",
+    "radar_destino": "other",
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
@@ -215608,7 +215639,7 @@
     "rapidez_romance": 4,
     "formato": "Saga",
     "adaptacion": null,
-    "sagaName": "Midnight Manor (Mansión de Medianoche).",
+    "sagaName": "Midnight Manor",
     "sagaNum": null,
     "source": "other",
     "traduccion": null,
@@ -216438,6 +216469,142 @@
     "thaiclub": false,
     "thai_categories": [],
     "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
+  },
+  {
+    "id": "b_1798892806508_keh6w",
+    "title": "Ladies in Hating",
+    "authors": [
+      "Alexandra Vasti"
+    ],
+    "year": 2025,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1736467181i/222376849.jpg",
+    "synopsis": "Bestseller instantáneo de USA Today!\n\nGanadora del Premio Literario Lambda y nombrado Mejor Romance de 2025 por Amazon, Kirkus, la Biblioteca Pública de Chicago y más. . .\n\nUn par de novelistas góticos intercambian rivalidad por el amor en esta regencia sáfica y sáfica, de USA Today, Alexandra Vasti.\n\nLa célebre autora Lady Georgiana Cleeve ha alcanzado la fama y la fortuna. Desafortunadamente, también ha adquirido una querida Lady Lady, cuyas tramas hormigueantes parecen ser sacadas directamente de los propios manuscritos de Georgiana. ¿Qué debe hacer un escritor terco y acerado? Desenmascarar a su rival, por supuesto.\n\nPero el desenmascaramiento no va de acuerdo con el plan, porque lady Darling es en realidad Cat Lacey, la hija del mayordomo y objeto del muy secreto y vergonzoso enamoramiento adolescente de Georgiana. Cat Lacey ha pasado una década sacando a su familia de la pobreza. Lo último que necesita es que se distraiga con la deslumbrante (pretenciosa) Lady Georgiana Cleeve. Pero Cat parece que no puede escapar de su rival exasperantemente hermosa, incluso en el espeluznante Manor, donde ambos planean establecer sus próximos libros.\n\nSin embargo, la trama se engrosa inesperadamente cuando los novelistas se encuentran atrapados juntos en la mansión. Entre gemidos fantasmales y el personal espectral, Cat y Georgiana se encuentran cara a cara con la verdadera pasión abrasadora que ha estado persiguiendo a su rivalidad todo el tiempo.\n\n“Estoy obsesionada con este libro”. – Ashley Herring Blake\n\n\"Las damas de Alexandra Vasti en odiar... la marca como una estrella del romance histórico\". – Conciencia de estantería",
+    "pages": 337,
+    "isbn": "9781250910981",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Histórica",
+      "Comedia Romántica",
+      "Gótico",
+      "Misterio"
+    ],
+    "subgenres": [
+      "Queer",
+      "Familia"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana",
+      "Introvertida"
+    ],
+    "characters": [
+      "Escritora"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmyeebn22f5h",
+        "nombre": "Georgiana Cleeve",
+        "profesiones": [
+          "Escritora"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana",
+          "Introvertida"
+        ],
+        "edad": 25
+      },
+      {
+        "id": "pmyeebn22w29",
+        "nombre": "Catriona Rose Lacey",
+        "profesiones": [
+          "Escritora"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 27
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Fría × Cálida",
+      "Grumpy × Sunshine"
+    ],
+    "tropes": [
+      "Enemies to Lovers",
+      "Rivals to Lovers",
+      "Forced Proximity",
+      "Opposites Attract"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Reino Unido"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Reino Unido",
+        "region": "Wiltshire",
+        "ciudad": "Devizes",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "Reino Unido",
+        "region": null,
+        "ciudad": "Londres",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Histórica",
+    "periodo": "1822",
+    "tipo_mundo": "Realista con elementos sobrenaturales",
+    "entornos": [
+      "Campo",
+      "Ciudad",
+      "Viaje",
+      "Librería",
+      "Empresa",
+      "Oficina"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Abuso Emocional / Gaslighting",
+      "Muerte de un Ser Querido",
+      "Homofobia",
+      "Violencia sobre Personajes Secundarios",
+      "Muerte",
+      "Ansiedad / Ataques de Pánico"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 3,
+    "formato": null,
+    "adaptacion": null,
+    "sagaName": "Belvoir's Library",
+    "sagaNum": 3,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "radar_llega": "2027-01-13",
+    "radar_destino": "other",
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
