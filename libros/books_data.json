@@ -216796,7 +216796,7 @@
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "sale": "2027"
+    "sale": "2027-06-08"
   },
   {
     "id": "b_1798899897631_y1bei",
@@ -216851,7 +216851,7 @@
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "sale": "2027"
+    "sale": "2027-04-08"
   },
   {
     "id": "b_1798900086873_ame14",
@@ -216965,7 +216965,7 @@
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "sale": "2027"
+    "sale": "2027-02-16"
   },
   {
     "id": "b_1798900203875_cpddm",
@@ -217007,8 +217007,8 @@
     "rapidez_romance": null,
     "formato": null,
     "adaptacion": null,
-    "sagaName": null,
-    "sagaNum": null,
+    "sagaName": "Fableview",
+    "sagaNum": 2,
     "source": "radar",
     "traduccion": null,
     "editions": [],
@@ -217021,7 +217021,7 @@
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "sale": "2027"
+    "sale": "2027-01-12"
   },
   {
     "id": "b_1798900228835_guldc",
@@ -217077,7 +217077,7 @@
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "sale": "2027"
+    "sale": "2027-06-01"
   },
   {
     "id": "b_1798900250293_m1jip",
@@ -217117,8 +217117,8 @@
     "rapidez_romance": null,
     "formato": null,
     "adaptacion": null,
-    "sagaName": null,
-    "sagaNum": null,
+    "sagaName": "The Star Crossed",
+    "sagaNum": 1,
     "source": "radar",
     "traduccion": null,
     "editions": [],
@@ -217131,7 +217131,7 @@
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "sale": "2027"
+    "sale": "2027-01-05"
   },
   {
     "id": "b_1798900317916_e8vxx",
@@ -217192,7 +217192,7 @@
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "sale": "2027"
+    "sale": "2027-01-26"
   },
   {
     "id": "b_1798900429371_bk7cr",
@@ -217243,7 +217243,7 @@
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "sale": "2027"
+    "sale": "2027-01-26"
   },
   {
     "id": "b_1798900459704_oibq8",
@@ -217296,7 +217296,7 @@
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "sale": "2027"
+    "sale": "2027-05-26"
   },
   {
     "id": "b_1798900639651_m0jap",
@@ -217427,5 +217427,280 @@
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": []
+  },
+  {
+    "id": "b_1798900909616_lfum5",
+    "title": "The Point of It All",
+    "authors": [
+      "Laura Kay"
+    ],
+    "year": 2027,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1781623651i/253942507.jpg",
+    "synopsis": "Una historia de amor claramente divertida y profundamente tierna sobre dos mujeres cuyas vidas están profundamente entrelazadas, les guste o no.\n\nEn la mañana de su boda, Holland se encuentra en una habitación de hotel con la única persona que siempre la ha hecho sentir como ella misma. La ceremonia está por comenzar. Los invitados están esperando. Y de repente, la vida de la que ha construido cuidadosamente se siente peligrosamente fácil de salir.\n\nAños antes, Ros y Holland se encuentran como adolescentes y caen en el tipo de amor que se siente inventado solo para ellos: intenso, eléctrico, imposible de superar. A lo largo de los años que siguen, se orbitan entre ciudades y continentes, a través de otras relaciones, máximos profesionales, duelos privados y reinvenciones públicas. A veces son inseparables. A veces son extraños. Pero ninguno de ellos escapa nunca del tirón del otro.\n\nArrollando, bruscamente divertido y profundamente tierno, el punto de todo captura el dolor particular y la magia del anhelo queer a lo largo de la vida, preguntando qué le debemos a nuestro primer gran amor, y si crecer realmente significa apartarse.\n\nA la vez íntima y épica, esta es una historia de amor sobre el momento, el anhelo y la única persona que podría ser el punto de todo.",
+    "pages": 352,
+    "isbn": "9781668213483",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Contemporánea"
+    ],
+    "subgenres": [],
+    "identidades": [],
+    "characters": [],
+    "protagonistas": [],
+    "dinamicas": [],
+    "tropes": [],
+    "edad": [],
+    "pais_cultura": [],
+    "ubicaciones": [],
+    "epoca": null,
+    "periodo": null,
+    "tipo_mundo": null,
+    "entornos": [],
+    "idioma_original": null,
+    "pais_origen": null,
+    "ambientacion": [],
+    "content_warnings": [],
+    "spicy": null,
+    "rapidez_romance": null,
+    "formato": null,
+    "adaptacion": null,
+    "sagaName": null,
+    "sagaNum": null,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "sale": "2027-03-16"
+  },
+  {
+    "id": "b_1798901082517_xbgid",
+    "title": "Floralinda",
+    "authors": [
+      "Tamsyn Muir"
+    ],
+    "year": 2027,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1788457806i/256694808.jpg",
+    "synopsis": "La autora superventas del New York Times, Tamsyn Muir, regresa para mezclar una aventura subversiva de cuentos de hadas con un recorrido desesperado por mazmorras.\n\nLa única salida es abajo\n\nLa princesa de la torre es un clásico por una razón. Bruja secuestra a la princesa. La bruja pone a la princesa en la torre custodiada por monstruos. Prince mata monstruos, rescata felices para siempre, tira de créditos. La historia de la princesa Floralinda es un poco diferente.\n\nSu bruja era una artista y se dejó llevar. Después de que una docena de príncipes murieron en el primer piso, el resto decidió que había caminos más fáciles hacia la felicidad de la boda. Así que Floralinda se propone rescatarse, armada solo con una navaja, una buena educación y una hada cautiva llamada Cobweb.\n\nDesafortunadamente para Floralinda, el problema con la torre apenas comienza. En el exterior se avecina la sucesión. llaman los tribunales de hadas. Una princesa no tendría ninguna esperanza de sobrevivir a todo lo que está por venir... pero tal vez un monstruo podría hacerlo.",
+    "pages": 448,
+    "isbn": "9781250479631",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Fantasía"
+    ],
+    "subgenres": [],
+    "identidades": [],
+    "characters": [],
+    "protagonistas": [],
+    "dinamicas": [],
+    "tropes": [],
+    "edad": [],
+    "pais_cultura": [],
+    "ubicaciones": [],
+    "epoca": null,
+    "periodo": null,
+    "tipo_mundo": null,
+    "entornos": [],
+    "idioma_original": null,
+    "pais_origen": [
+      "Nueva Zelanda"
+    ],
+    "ambientacion": [],
+    "content_warnings": [],
+    "spicy": null,
+    "rapidez_romance": null,
+    "formato": null,
+    "adaptacion": null,
+    "sagaName": null,
+    "sagaNum": null,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "sale": "2027-07-27"
+  },
+  {
+    "id": "b_1798901114249_6pn94",
+    "title": "Your Lips on Mine",
+    "authors": [
+      "Emma R. Alban"
+    ],
+    "year": 2027,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1781352453i/250673322.jpg",
+    "synopsis": "Un romance sáfico de la regencia de intercambio de cuerpos en el que dos ex mejores amigos cambian vidas sin darse cuenta, luego deben navegar por el Mart Marriage y sus sentimientos cada vez más confusos el uno por el otro (y sus propios rostros) mientras intentan cambiar, de USA Today superventas autor de No quiero que seas como un mejor amigo.\n\nEs la temporada de Londres de 1835, y la ex mejor amiga Lady Isabel Warls y Miss Lila Hall no pueden soportar la vista. Desafortunadamente, sus amigos, familiares y la tonelada de chismes los unen constantemente. Y lo que es peor, cada uno debe encontrar un marido antes del final del verano, o de lo contrario.\n\nSu primer argumento explosivo en el baile de la noche de apertura envía a Isabel y Lila al jardín empapado de lluvia. Los relámpagos golpean la fuente cercana y las chicas se separan. Cuando se ponen de pie, lo que antes se complicaba se convierte en rotundamente, han intercambiado cuerpos.\n\nPara mantener las apariencias, y no terminar en un asilo, una Lila asustada se va a casa con la familia de Isabel y Isabel a casa con la de Lila. Atrapados en la vida del otro, se enfrentan lentamente a sus realidades separadas y por qué su amistad terminó tan abruptamente. La frustración, el dolor y el anhelo pronto dan paso a una intimidad que ninguno de los dos podría haber predicho.\n\nPero incluso a medida que su relación se profundiza, la temporada se precipita a su alrededor. Entonces, ¿qué haces cuando terminas en el cuerpo de tu mejor amigo de la infancia, cortejando a un hombre que ya no estás seguro de querer y te enamoras constantemente de la mujer... llevando tu propia cara?\n\nIsabel y Lila están a punto de averiguarlo, y es posible que Londres nunca sea el mismo.",
+    "pages": 352,
+    "isbn": "9780063428812",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Histórica"
+    ],
+    "subgenres": [],
+    "identidades": [],
+    "characters": [],
+    "protagonistas": [],
+    "dinamicas": [],
+    "tropes": [],
+    "edad": [],
+    "pais_cultura": [],
+    "ubicaciones": [],
+    "epoca": null,
+    "periodo": null,
+    "tipo_mundo": null,
+    "entornos": [],
+    "idioma_original": null,
+    "pais_origen": null,
+    "ambientacion": [],
+    "content_warnings": [],
+    "spicy": null,
+    "rapidez_romance": null,
+    "formato": null,
+    "adaptacion": null,
+    "sagaName": null,
+    "sagaNum": null,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "sale": "2027-01-05"
+  },
+  {
+    "id": "b_1798901133322_0z5w5",
+    "title": "The Flower Court",
+    "authors": [
+      "Kate Elliott"
+    ],
+    "year": 2027,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1777129584i/243889594.jpg",
+    "synopsis": "Romance sáfico en medio de una historia de intriga de palacio de uno de los escritores más queridos y más queridos de la fantasía.\n\nEn el patio de flores en el corazón del palacio, Dorven se embarca en una misión para descubrir la verdad sobre la desaparición de su hermana con su leal compañero, Kyuri. Con cuidado de no enfurecer al ambicioso príncipe heredero Minaylin, forman un vínculo improbable con Sulia, un encargado del palacio de lengua afilada. Las luchas de poder y la espora mortal amenazan al Imperio, desafiándolos a desentrañar los misterios y rescatar a los injustamente encarcelados.\n\nEn medio del caos, Kyuri y Sulia se acercan cada vez más, llevándolos a su propia aventura lejos de las sombras del palacio. Abrazando su nueva libertad, buscan juntos un futuro esperanzador, lejos de las conspiraciones del Imperio.\n\nA solicitud del editor, este título se vende sin el software de gestión de derechos digitales (DRM) aplicado.",
+    "pages": 560,
+    "isbn": "9781250423900",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Fantasía",
+      "Romance"
+    ],
+    "subgenres": [],
+    "identidades": [],
+    "characters": [],
+    "protagonistas": [],
+    "dinamicas": [],
+    "tropes": [],
+    "edad": [],
+    "pais_cultura": [],
+    "ubicaciones": [],
+    "epoca": null,
+    "periodo": null,
+    "tipo_mundo": null,
+    "entornos": [],
+    "idioma_original": null,
+    "pais_origen": null,
+    "ambientacion": [],
+    "content_warnings": [],
+    "spicy": null,
+    "rapidez_romance": null,
+    "formato": null,
+    "adaptacion": null,
+    "sagaName": null,
+    "sagaNum": null,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "sale": "2027-01-12"
+  },
+  {
+    "id": "b_1798901157163_kahh2",
+    "title": "Death Wish:",
+    "authors": [
+      "Lilly Lu"
+    ],
+    "year": 2027,
+    "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1782792529i/251511032.jpg",
+    "synopsis": "Un segador hastiado se enamora del alma que se escapó, un vampiro muriendo por algo nuevo, en este romance sáfico sobrenatural lleno de anhelo, amor predestinado y esperanza para el futuro.\n\nHa pasado más de un siglo desde que Amory Ng se despertó en una oficina sin recuerdo de su vida (o la muerte). Ahora ella es la mejor segadora de la costa oeste, flotando a través del velo y transportando almas a . . . Lo que sea que venga después.\n\nCuando A Amory se le conceden dos noches a la semana en el mundo mortal, decide tomar una clase de cerámica. Se siente viva estando cerca de los humanos y creando algo con sus manos, incluso si sus tazones están un poco desequilibrados.\n\nEntonces Amor se encuentra cara a cara con Clementine Lim, la única alma que no pudo cosechar y, de alguna manera, Clem puede ver a través del velo y la fachada de Amor.\n\nClem ha vivido una vida plena como vampiro, pero ahora está lista para seguir adelante. Es exactamente por eso que localizó al Reaper que no terminó el trabajo.\n\nTentado a borrar el único error que se cierne sobre su cabeza, Amory acepta ayudar, pero matar a un vampiro no es fácil, especialmente cuando comienza a disfrutar de la compañía de Clem.\n\nEl tirón entre ellos solo se fortalece cuando Clem le muestra a Amory cómo vivir su más allá al máximo mientras buscan respuestas. Pero cuando se enteran de que el fabricante de Clem, un vampiro asesino, está desenfrenado, depende de ellos detenerlo.",
+    "pages": 400,
+    "isbn": "9798217375110",
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Fantasía"
+    ],
+    "subgenres": [
+      "Sobrenatural"
+    ],
+    "identidades": [],
+    "characters": [
+      "Vampira"
+    ],
+    "protagonistas": [],
+    "dinamicas": [],
+    "tropes": [],
+    "edad": [],
+    "pais_cultura": [],
+    "ubicaciones": [],
+    "epoca": null,
+    "periodo": null,
+    "tipo_mundo": null,
+    "entornos": [],
+    "idioma_original": null,
+    "pais_origen": null,
+    "ambientacion": [],
+    "content_warnings": [],
+    "spicy": null,
+    "rapidez_romance": null,
+    "formato": null,
+    "adaptacion": null,
+    "sagaName": null,
+    "sagaNum": null,
+    "source": "radar",
+    "traduccion": null,
+    "editions": [],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": [],
+    "sale": "2027-01-26"
   }
 ]
