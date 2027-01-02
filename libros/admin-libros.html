@@ -280,7 +280,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .admin-filter-chip{padding:5px 13px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-size:11.5px;font-family:'Instrument Sans',sans-serif;cursor:pointer;transition:all .14s;white-space:nowrap}
 .lote-cab{display:flex;justify-content:space-between;align-items:center}.lote-cab .btn{text-transform:none;letter-spacing:0}#loteT{width:100%;height:44vh;min-height:180px;padding:12px 14px;border:1px solid var(--border2);border-radius:10px;background:var(--surface2);color:var(--text);font:13px/1.5 ui-monospace,Consolas,monospace;resize:vertical}#loteM{margin-top:8px}
 .lote section{padding:14px 0;border-top:1px solid var(--border2);overflow-wrap:anywhere}#ghDlg .lote p{margin:8px 0 0 32px}.lote .lote-m{color:var(--muted);font-size:13px}#ghDlg .lote-t{display:flex;gap:12px;align-items:flex-start;font-weight:400;cursor:pointer}.lote-t input,#ghDlg .lote-t input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}.lote-t span{flex:1}.lote-t small{color:var(--muted);font-size:13px}.lote-t em{font-style:normal;font-size:12.5px;color:var(--accent2);white-space:nowrap}.lote-c,.lote details{margin:8px 0 0 32px;font-size:13.5px}.lote-c{padding:9px 12px;border-radius:10px;background:var(--gold-soft)}.lote-c s{color:var(--muted)}.lote summary{cursor:pointer;color:var(--muted)}.lote details div{margin-top:4px}.lote select{max-width:100%;padding:7px 10px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font:inherit}#loteSi:disabled{opacity:.5}
-.ub-rev{margin-top:12px;padding:12px 14px;border:1px solid var(--border2);border-radius:12px;font-size:12.5px;line-height:1.5}.ub-rev[hidden]{display:none}.ub-rev p{margin:2px 0 8px;color:var(--muted)}.lote details.ub-rev{padding:0;border:0}.ub-g{padding:8px 0}.ub-g+.ub-g{border-top:1px solid var(--border)}.ub-g span{font-weight:600}.ub-g>div{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 0 14px}.ub-g button{padding:5px 11px;border:1px dashed var(--border2);border-radius:16px;background:transparent;color:var(--muted);font:inherit;text-align:left;cursor:pointer}.ub-g button[aria-pressed=true]{border:1px solid var(--accent);background:var(--accent-soft);color:var(--text)}.ub-g button[aria-pressed=true]::before{content:'✓ '}.ub-g .ub-c{font-weight:600}.ub-g button:disabled{opacity:.45;cursor:default}.ub-g .ub-t{border:0;text-decoration:underline;padding:5px 4px}
+.ub-rev{margin-top:12px;padding:12px 14px;border:1px solid var(--border2);border-radius:12px;font-size:12.5px;line-height:1.5}.ub-rev[hidden]{display:none}.ub-rev p{margin:2px 0 8px;color:var(--muted)}.lote details.ub-rev{padding:0;border:0}.ub-g{padding:8px 0}.ub-g+.ub-g{border-top:1px solid var(--border)}.ub-g span{font-weight:600}.ub-g>div{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 0 14px}.ub-g button{padding:5px 11px;border:1px dashed var(--border2);border-radius:16px;background:transparent;color:var(--muted);font:inherit;text-align:left;cursor:pointer}.ub-g button[aria-pressed=true]{border:1px solid var(--accent);background:var(--accent-soft);color:var(--text)}.ub-g button[aria-pressed=true]::before{content:'✓ '}.ub-g .ub-c{font-weight:600}.ub-g button:disabled{opacity:.45;cursor:default}.ub-g em{display:block;margin:4px 0 0 14px;font-style:normal;color:var(--gold)}.ub-g .ub-t{border:0;text-decoration:underline;padding:5px 4px}
 .inc-barra{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;font-size:12.5px;color:var(--muted);padding-top:4px}.inc-barra[hidden]{display:none}.inc-barra select{padding:6px 10px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font:inherit}.inc-falta{font-size:12.5px;color:var(--accent2);margin-top:2px}#incFicha{margin-right:auto;font-size:12.5px;color:var(--accent2)}#incSalta[hidden],#incSigue[hidden]{display:none}
 .admin-filter-chip:hover{border-color:var(--accent);color:var(--accent2)}
 .admin-filter-chip.active-thais{background:var(--accent-soft);border-color:var(--accent);color:var(--accent2)}
@@ -2049,6 +2049,29 @@ function incSiguiente(guarda){
   if(sig){ openEditModal(sig); document.querySelector('#bookModal .modal-body').scrollTop=0; } else showToast('No queda ninguno más ✓','success');
 }
 
+/* ── EN QUÉ PAÍS ESTÁ CADA CIUDAD ── antes toda ciudad sin país heredaba el principal («Berlín, España»).
+   Se mira en el mapa de la web (world_cities_data.json) y en los libros ya puestos; si no se sabe, se deja el principal y se avisa. */
+let ubMapa=null; const ubDudas=new WeakSet();
+(async()=>{ for(const u of ['world_cities_data.json','https://tintasapphic.com/libros/world_cities_data.json']) try{ const r=await fetch(u); if(!r.ok) continue; const d=await r.json(), m=new Map();
+  d.ciudades.forEach(c=>[c.ciudad,...(c.aliases||[])].forEach(a=>{ const k=cleanStr(a); m.set(k,[...(m.get(k)||[]),c]); })); ubMapa={m,alias:d.aliases_pais||{}}; return; }catch(e){} })();
+function ubPaisDe(ciudad,main){ // → {pais,seguro}
+  const k=cleanStr(ciudad), L=ubMapa&&ubMapa.m.get(k), n={};
+  books.forEach(b=>(b.ubicaciones||[]).forEach(u=>{ if(u.ciudad&&cleanStr(u.ciudad)===k) n[u.pais]=(n[u.pais]||0)+1; }));
+  if(L){
+    if(main&&L.some(c=>c.pais===main||ubMapa.alias[main]===c.pais_iso)) return {pais:main,seguro:true};
+    const ps=[...new Set(L.map(c=>c.pais))].sort((a,b)=>(n[b]||0)-(n[a]||0)); return {pais:ps[0],seguro:ps.length===1||(n[ps[0]]||0)>9*(n[ps[1]]||0)};
+  }
+  const ps=Object.keys(n); if(main&&n[main]) return {pais:main,seguro:true};
+  return ps.length===1&&n[ps[0]]>1?{pais:ps[0],seguro:true}:{pais:main||'',seguro:false};
+}
+/* «Berlín (Alemania); Lincoln, Montana» o «Berlín, Alemania, París» → {berlin:{pais},lincoln:{region}} */
+function ubDicho(v){
+  const r={}, t=String(v||''), pon=(c,x)=>{ const p=tpCountry(x), k=cleanStr(c); if(!k) return; if(p) r[k]={pais:p.pais,region:p.region}; else if(/^[A-ZÁÉÍÓÚÑ]/.test(x)&&x.split(/\s+/).length<=3) r[k]={region:x}; };
+  if(/;/.test(t)||/^[^,]*\([^)]*\)/.test(t)||!/,/.test(t)) t.split(/;|,(?![^(]*\))(?=[^;]*$)/.test(t)&&/;/.test(t)?';':/,(?![^(]*\))/).forEach(s=>{ const p=s.match(/\(([^),]+)/), c=s.replace(/\([^)]*\)/g,' ').split(','); if(c[1]) pon(c[0].trim(),c[1].replace(/\.$/,'').trim()); else if(p&&tpCountry(p[1].trim())) pon(c[0].replace(/\.$/,'').trim(),p[1].trim()); });
+  else{ const c=t.split(',').map(x=>x.replace(/\.$/,'').trim()); c.forEach((x,i)=>{ const p=i&&tpCountry(x), a=c[i-1]; if(!p||tpCountry(a)) return; const L=ubMapa&&ubMapa.m.get(cleanStr(a)); if(!L||L.some(y=>y.pais===p.pais)) r[cleanStr(a)]={pais:p.pais,region:p.region,junto:x}; }); }
+  return r;
+}
+
 /* ── ELEGIR UBICACIONES ── lo que la ficha pegada añade, para marcar qué entra. Lo que ya tenía el libro no se toca.
    Las descripciones («hospital donde ingresó…») salen sin marcar. */
 let ubRev=[]; // [{u,nueva,l:[sitios]}]; si algo está puesto o no se mira en ubicDraft, así también cuadra al quitarlo en «Ubicaciones»
@@ -2060,14 +2083,16 @@ function ubRevMira(antes){ // antes: Map(ubicación → sus sitios) de justo ant
   if(ubRev.length) renderUbicaciones(); else ubRevPinta();
 }
 function ubRevHtml(v,f){ // v: [{t,si,nueva,l:[{t,si}]}]
-  return v.map((g,i)=>`<div class="ub-g">${g.nueva?`<button type="button" class="ub-c" aria-pressed="${g.si}" onclick="${f}(${i})">${ghTexto(g.t)}</button>`:`<span>${ghTexto(g.t)}</span>`}${g.l.length?`<div>${g.l.map((l,j)=>`<button type="button" aria-pressed="${g.si&&l.si}" ${g.si?'':'disabled'} onclick="${f}(${i},${j})">${ghTexto(l.t)}</button>`).join('')}${g.si&&g.l.length>1?`<button type="button" class="ub-t" onclick="${f}(${i},-1)">${g.l.some(l=>l.si)?'Quitar todos':'Poner todos'}</button>`:''}</div>`:''}</div>`).join('');
+  return v.map((g,i)=>`<div class="ub-g">${g.nueva?`<button type="button" class="ub-c" aria-pressed="${g.si}" onclick="${f}(${i})">${ghTexto(g.t)}</button><button type="button" class="ub-t" onclick="${f}(${i},'pais')">Cambiar país</button>${g.duda?'<em>Comprueba el país: no me cuadra o no conozco esa ciudad.</em>':''}`:`<span>${ghTexto(g.t)}</span>`}${g.l.length?`<div>${g.l.map((l,j)=>`<button type="button" aria-pressed="${g.si&&l.si}" ${g.si?'':'disabled'} onclick="${f}(${i},${j})">${ghTexto(l.t)}</button>`).join('')}${g.si&&g.l.length>1?`<button type="button" class="ub-t" onclick="${f}(${i},-1)">${g.l.some(l=>l.si)?'Quitar todos':'Poner todos'}</button>`:''}</div>`:''}</div>`).join('');
 }
 function ubRevPinta(){
   const el=document.getElementById('ubRev'); if(!el) return; el.hidden=!ubRev.length; if(!ubRev.length){ el.innerHTML=''; return; }
-  el.innerHTML='<b>Ubicaciones de la ficha</b><p>Pulsa para poner o quitar. Solo se guardan las marcadas.</p>'+ubRevHtml(ubRev.map(g=>({t:ubNombre(g.u),nueva:g.nueva,si:ubicDraft.includes(g.u),l:g.l.map(t=>({t,si:g.u.lugares.includes(t)}))})),'ubRevPon');
+  el.innerHTML='<b>Ubicaciones de la ficha</b><p>Pulsa para poner o quitar. Solo se guardan las marcadas.</p>'+ubRevHtml(ubRev.map(g=>({t:ubNombre(g.u),nueva:g.nueva,duda:ubDudas.has(g.u),si:ubicDraft.includes(g.u),l:g.l.map(t=>({t,si:g.u.lugares.includes(t)}))})),'ubRevPon');
 }
+function ubPidePais(u){ const p=(prompt('¿En qué país está '+(u.ciudad||u.region||'este sitio')+'?',u.pais)||'').trim(); if(!p||p===u.pais) return p===u.pais?p:''; const c=tpCountry(p); return c?c.pais:tpCap(p); }
 function ubRevPon(i,j){
   const g=ubRev[i], u=g.u;
+  if(j==='pais'){ const p=ubPidePais(u); if(!p) return; u.pais=p; ubDudas.delete(u); renderUbicaciones(); return; }
   if(j===undefined){ if(ubicDraft.includes(u)) ubicDraft=ubicDraft.filter(x=>x!==u); else ubicDraft.push(u); }
   else{ const fuera=j<0?(g.l.some(l=>u.lugares.includes(l))?g.l:[]):u.lugares.includes(g.l[j])?[g.l[j]]:[], pone=j<0?(fuera.length?[]:g.l):fuera.length?[]:[g.l[j]]; u.lugares=[...u.lugares.filter(l=>!fuera.includes(l)),...pone]; }
   renderUbicaciones(); try{ updateFoldSummaries(); }catch(e){}
@@ -2079,7 +2104,9 @@ function loteUb(x){
   x.dato.ubicaciones=r; x.dif=loteCambios(x.base,x.dato);
 }
 function loteUbPon(n,i,j){
-  const x=lote[n], g=x.ub[i]; if(j===undefined) g.si=!g.si; else if(j<0){ const q=!g.l.some(l=>l.si); g.l.forEach(l=>l.si=q); } else g.l[j].si=!g.l[j].si;
+  const x=lote[n], g=x.ub[i];
+  if(j==='pais'){ const p=ubPidePais(g.u); if(!p) return; g.u.pais=p; g.t=ubNombre(g.u); g.duda=false; }
+  else if(j===undefined) g.si=!g.si; else if(j<0){ const q=!g.l.some(l=>l.si); g.l.forEach(l=>l.si=q); } else g.l[j].si=!g.l[j].si;
   loteUb(x); lotePinta();
 }
 
@@ -2109,7 +2136,7 @@ function lotePrueba(id,texto){
     if(id) openEditModal(id); else openAddModal();
     if(texto){ document.getElementById('pasteInput').value=texto; runBookPaste(); }
     const nota=document.getElementById('pasteStatus').textContent; saveBook();
-    return {dato:loteSeco.dato,ub:ubRev.map(g=>({t:ubNombre(g.u),nueva:g.nueva,si:true,u:{pais:g.u.pais,region:g.u.region||null,ciudad:g.u.ciudad||null,localidad:g.u.localidad||null},l:g.l.map(t=>({t,si:g.u.lugares.includes(t)}))})),nota,error:loteSeco.dato?'':loteSeco.avisos.pop()||'No se ha podido leer'};
+    return {dato:loteSeco.dato,ub:ubRev.map(g=>({t:ubNombre(g.u),duda:ubDudas.has(g.u),nueva:g.nueva,si:true,u:{pais:g.u.pais,region:g.u.region||null,ciudad:g.u.ciudad||null,localidad:g.u.localidad||null},l:g.l.map(t=>({t,si:g.u.lugares.includes(t)}))})),nota,error:loteSeco.dato?'':loteSeco.avisos.pop()||'No se ha podido leer'};
   }catch(e){ console.warn('[fichas]',e); return {error:'No se ha podido leer esta ficha'}; }
   finally{ cpFichaGuardada(); closeModal(); clearForm(); editingId=null; loteSeco=null; }
 }
@@ -2172,7 +2199,7 @@ function lotePinta(){
     const sel=x.parecidos&&x.parecidos.length?`<p>Se parece a uno que ya tienes. ¿Cuál es? <select onchange="loteElige(${i},this.value)"><option value="?"${x.duda?' selected':''}>Elige…</option>${x.parecidos.map(b=>`<option value="${b.id}"${!x.duda&&x.id===b.id?' selected':''}>${E(b.title)} (${E((b.authors||[]).join(', '))})</option>`).join('')}<option value=""${!x.duda&&!x.id?' selected':''}>Ninguno, es un libro nuevo</option></select></p>`:'';
     if(x.duda) return `<section>${cab}${sel}</section>`;
     const c=x.dif.cambia, p=x.dif.pone;
-    return `<section>${cab}${sel}${c.length?`<div class="lote-c"><b>Cambia lo que ya había</b>${c.map(([k,a,b])=>`<div>${LOTE_CAMPOS[k]}: <s>${E(a)}</s> → ${E(b)}</div>`).join('')}</div>`:''}${p.length?`<details><summary>${li?'Añade':'Lleva'} ${p.length===1?'1 dato':p.length+' datos'}: ${E(p.slice(0,6).map(([k])=>LOTE_CAMPOS[k].toLowerCase()).join(', '))}${p.length>6?'…':''}</summary>${p.map(([k,v])=>`<div><b>${LOTE_CAMPOS[k]}:</b> ${E(v)}</div>`).join('')}</details>`:''}${!c.length&&!p.length?'<p>No trae nada que no tengas ya.</p>':''}${x.ub.length?`<details class="ub-rev" ${x.abre?'open':''} ontoggle="lote[${i}].abre=this.open"><summary>Elegir ubicaciones (${x.ub.reduce((n,g)=>n+(g.si?(g.nueva?1:0)+g.l.filter(l=>l.si).length:0),0)} de ${x.ub.reduce((n,g)=>n+(g.nueva?1:0)+g.l.length,0)})</summary>${ubRevHtml(x.ub,'loteUbPon.bind(null,'+i+')')}</details>`:''}${x.nota?`<p class="lote-m">${E(x.nota)}</p>`:''}${!li&&!x.dato.cover?'<p class="lote-m">Le faltará la portada.</p>':''}</section>`;
+    return `<section>${cab}${sel}${c.length?`<div class="lote-c"><b>Cambia lo que ya había</b>${c.map(([k,a,b])=>`<div>${LOTE_CAMPOS[k]}: <s>${E(a)}</s> → ${E(b)}</div>`).join('')}</div>`:''}${p.length?`<details><summary>${li?'Añade':'Lleva'} ${p.length===1?'1 dato':p.length+' datos'}: ${E(p.slice(0,6).map(([k])=>LOTE_CAMPOS[k].toLowerCase()).join(', '))}${p.length>6?'…':''}</summary>${p.map(([k,v])=>`<div><b>${LOTE_CAMPOS[k]}:</b> ${E(v)}</div>`).join('')}</details>`:''}${!c.length&&!p.length?'<p>No trae nada que no tengas ya.</p>':''}${x.ub.some(g=>g.duda&&g.si)?`<p class="lote-m" style="color:var(--gold)">Comprueba el país de: ${E(x.ub.filter(g=>g.duda&&g.si).map(g=>g.t).join(' · '))}</p>`:''}${x.ub.length?`<details class="ub-rev" ${x.abre?'open':''} ontoggle="lote[${i}].abre=this.open"><summary>Elegir ubicaciones (${x.ub.reduce((n,g)=>n+(g.si?(g.nueva?1:0)+g.l.filter(l=>l.si).length:0),0)} de ${x.ub.reduce((n,g)=>n+(g.nueva?1:0)+g.l.length,0)})</summary>${ubRevHtml(x.ub,'loteUbPon.bind(null,'+i+')')}</details>`:''}${x.nota?`<p class="lote-m">${E(x.nota)}</p>`:''}${!li&&!x.dato.cover?'<p class="lote-m">Le faltará la portada.</p>':''}</section>`;
   }).join('')}</div><div class="pie"><button type="button" class="btn" onclick="loteAbre()">Volver al texto</button>${ghBoton('Cancelar','ghCierra()')}<button type="button" class="btn primary" id="loteSi" onclick="loteGuarda()"></button></div>`);
   d.style.width='min(860px,calc(100vw - 32px))'; d.scrollTop=arriba; loteCuenta();
 }
@@ -4853,7 +4880,7 @@ function runTablePaste(text){
   if(!res.detected) return res;
   var unknown=res.unknown;
   var city='',region='',country='',others=[],lugaresGen=[],epocaRow=null,explicitN=null,explicitTotal=null;
-  var deCiudad=[],foreignUb=[],prot=[],sagaName='',sagaNum='',isbn='',year='',pages='',seccion='',spicyKV=null,periodoTxt='',titleDone=false,origenV='',epubLang=null,noTraduccion=false,tradDuda=false;
+  var dicho={},deCiudad=[],foreignUb=[],prot=[],sagaName='',sagaNum='',isbn='',year='',pages='',seccion='',spicyKV=null,periodoTxt='',titleDone=false,origenV='',epubLang=null,noTraduccion=false,tradDuda=false;
 
   function loc(t){ /* texto libre de "País y localización" */
     var m;
@@ -5201,6 +5228,7 @@ function runTablePaste(text){
     if(/^(estado|region|provincia|estadoprincipal|regionprincipal|regionoestado|regionoestadoprincipal|estadoregion|estadooregion|regionestadooprovincia|regionestadooprovinciaprincipal|regionestadoprovincia|regionestadoprovinciaprincipal)$/.test(k)){if(!tpUnspec(v)){region=tpRegionClean(v);var pv=TP_REG_VAGA.test(region)&&String(v).match(/provincia\s+de\s+([^,.;(]+)/i);if(pv) region=pv[1].trim();}return true;}
     if(/^(ciudad|ciudadprincipal|ciudaddelahistoria|ciudadidentificada)$/.test(k)){if(!tpUnspec(v)) city=tpHead(v);return true;}
     if(/^otrasciudades/.test(k)&&/mencionad|novisitad/.test(k)) return true; /* «Otras ciudades mencionadas»: no transcurre allí */
+    if(/^(otrasciudades|ciudadadicional|ciudadesadicionales|ciudadsecundaria|ciudadessecundarias)/.test(k)&&!tpUnspec(v)){if(String(v).indexOf(';')<0) v=String(v).replace(/\s+y\s+(?=[A-ZÁÉÍÓÚÑ][^,]*$)/,', ');Object.assign(dicho,ubDicho(v));Object.keys(dicho).forEach(function(c){var j=dicho[c].junto;if(j) v=String(v).replace(new RegExp(',\\s*'+j.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=\\s*(,|\\.|$))'),'');});}
     if(/^otrasciudades/.test(k)) v=String(v).split(';').filter(function(x){return !/no\s+(?:consta|se\s+confirma)|no\s+(?:la\s+|lo\s+)?visitan/i.test(x);}).map(function(x){return x.replace(/\([^)]*\)/g,' ').trim();}).join('; ');
     if(/^(otrasciudades|ciudadadicional|ciudadesadicionales|ciudadsecundaria|ciudadessecundarias)/.test(k)){if(tpUnspec(v)) return true;tpPlaceHeads(String(v).indexOf(';')>=0?v:String(v).replace(/,\s+(?=[A-ZÁÉÍÓÚÑ])/g,';')).forEach(function(x){others.push(x);});return true;}
     if(k==='localizacionprincipal'){
@@ -5412,15 +5440,20 @@ function runTablePaste(text){
     if(mainPais) mainEntry=addUb(mainPais,region,city);
     else res.notes.push('Sin país, no se creó la ubicación: '+[city,region].filter(Boolean).join(', '));
   }
+  function donde(o){ /* la ciudad, en su país: el que dice la ficha, el que se conoce o, si no, el principal */
+    var d=dicho[cleanStr(o)]||{},q=d.pais?{pais:d.pais,seguro:true}:ubPaisDe(o,mainPais);if(!q.pais) return null;
+    var antes=ubicDraft.length,u=addUb(q.pais,d.region||'',o);if(u&&ubicDraft.length>antes&&!q.seguro&&!d.region) ubDudas.add(u);return u;
+  }
+  if(mainEntry&&city&&ubMapa&&ubMapa.m.has(cleanStr(city))&&ubPaisDe(city,mainPais).pais!==mainPais) ubDudas.add(mainEntry);
   others.forEach(function(o){
     var c=tpCountry(o);
     if(c) addUb(c.pais,c.region,'');
-    else if(mainPais) addUb(mainPais,'',o);
+    else if(donde(o)) return;
     else res.notes.push('Sin país, no se añadió: '+o);
   });
   foreignUb.forEach(function(f){addUb(f[0],'',f[1]);});
   deCiudad.forEach(function(d){
-    var u=mainPais&&addUb(mainPais,'',d[0]);
+    var u=donde(d[0]);
     if(u&&u.lugares.indexOf(d[1])<0){u.lugares.push(d[1]);res.filled++;}
   });
   (function(){ /* sin fila «Sinopsis»: se compone con las filas de la sección «Sinopsis…» hasta el desenlace (sin spoilers) */
