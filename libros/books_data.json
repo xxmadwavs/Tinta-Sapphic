@@ -36595,7 +36595,7 @@
   },
   {
     "id": "b_1778316046135_yhwlf",
-    "title": "Cómo conquistar a una bruja",
+    "title": "Cómo encantar a un aquelarre",
     "authors": [
       "Tiana Warner"
     ],
@@ -36613,24 +36613,31 @@
       "Paranormal",
       "Romance",
       "Aventura",
-      "Acción"
+      "Acción",
+      "Drama"
     ],
     "subgenres": [
-      "Sobrenatural"
+      "Sobrenatural",
+      "Magia",
+      "Autodescubrimiento",
+      "Familia"
     ],
     "identidades": [
       "Femme",
       "Masc"
     ],
     "characters": [
-      "Guardaespaldas"
+      "Guardaespaldas",
+      "Ingeniera / Informática",
+      "Bruja"
     ],
     "protagonistas": [
       {
         "id": "pmvy13yc96d4",
-        "nombre": "Katie",
+        "nombre": "Katie Alexander",
         "profesiones": [
-          "Guardaespaldas"
+          "Guardaespaldas",
+          "Ingeniera / Informática"
         ],
         "identidades": [
           "Femme"
@@ -36639,12 +36646,14 @@
       },
       {
         "id": "pmvy13yc9tyb",
-        "nombre": "Natalie",
+        "nombre": "Natalie Zacharias",
         "profesiones": [
-          "Guardaespaldas"
+          "Guardaespaldas",
+          "Bruja"
         ],
         "identidades": [
-          "Masc"
+          "Masc",
+          "Femme"
         ],
         "edad": null
       }
@@ -36652,7 +36661,8 @@
     "dinamicas": [
       "Protectora × Delicada",
       "Bruja × Mortal",
-      "Masc × Femme"
+      "Masc × Femme",
+      "Femme × Femme"
     ],
     "tropes": [
       "Forbidden Love",
@@ -36662,7 +36672,8 @@
       "Slow Burn",
       "Strangers to Lovers",
       "Secret Relationship",
-      "Workplace Romance"
+      "Workplace Romance",
+      "Hurt/Comfort"
     ],
     "edad": [
       "New Adult (18–24)"
@@ -36683,43 +36694,55 @@
           "Gastown",
           "Waterfront Station",
           "North Shore",
-          "Point Grey"
+          "Point Grey",
+          "Aeropuerto Internacional de Vancouver",
+          "Barrio de Kitsilano y apartamento de Katie",
+          "Campus de la Universidad de la Columbia Británica",
+          "Instalaciones subterráneas del C.S.A.M.M. y su aquelarre",
+          "Laboratorio de Alquimia",
+          "Sala de contención de biomagia",
+          "Playa de White Rock",
+          "Lighthouse Park y su bosque",
+          "Cala escondida",
+          "Torre Cascade y apartamento de Sophia Madsen",
+          "Casa junto al lago",
+          "Cabaña en el bosque",
+          "Sala común y dormitorios del aquelarre"
         ]
-      },
-      {
-        "pais": "Canadá",
-        "region": null,
-        "ciudad": "Fort Langley",
-        "localidad": null,
-        "lugares": []
-      },
-      {
-        "pais": "Canadá",
-        "region": null,
-        "ciudad": "donde las protagonistas visitan un cementerio durante una misión (cap. 26)",
-        "localidad": null,
-        "lugares": []
       }
     ],
     "epoca": "Contemporánea",
     "periodo": null,
-    "tipo_mundo": "Fantasía",
+    "tipo_mundo": "Realista con elementos sobrenaturales",
     "entornos": [
       "Ciudad",
-      "Universidad"
+      "Universidad",
+      "Viaje",
+      "Campo"
     ],
     "idioma_original": "Inglés",
     "pais_origen": [
       "Canadá"
     ],
     "ambientacion": [],
-    "content_warnings": [],
-    "spicy": 0,
+    "content_warnings": [
+      "Alcohol",
+      "Abuso Emocional / Gaslighting",
+      "Conflictos Familiares",
+      "Maltrato Físico",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Secuestro / Cautiverio",
+      "Contenido Adulto (R18)",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 3,
     "rapidez_romance": 2,
     "formato": "Dúo",
     "adaptacion": null,
     "sagaName": "Cómo conquistar a una bruja",
-    "sagaNum": 1,
+    "sagaNum": 2,
     "source": "spanish",
     "traduccion": null,
     "editions": [],
@@ -66230,72 +66253,311 @@
     "synopsis": "Sienna, antigua promesa del rock, ve cómo su mundo se derrumba entre escenarios vacíos y adicciones. A punto de perderlo todo, se aferra a una última gira en crucero con su banda y una nueva batería a prueba.\n\nLara, en busca de una segunda oportunidad, no esperaba reencontrarse con un pasado doloroso ni acabar compartiendo escenario —y algo más— con una cantante llena de heridas.\n\nMientras el Galaxia Azul navega entre puertos y canciones, ambas descubrirán que no hay huida posible sin redención… y que, a veces, hay que tocar fondo para alcanzar las estrellas.",
     "pages": 104,
     "isbn": null,
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
+    "subgenres": [
+      "Música",
+      "Familia"
+    ],
     "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
+    "characters": [
+      "Cantante",
+      "Música"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9m9jc141",
+        "nombre": "Sienna",
+        "profesiones": [
+          "Cantante"
+        ],
+        "identidades": [],
+        "edad": null
+      },
+      {
+        "id": "pmye9m9jc9d9",
+        "nombre": "Lara",
+        "profesiones": [
+          "Música"
+        ],
+        "identidades": [],
+        "edad": null
+      }
+    ],
+    "dinamicas": [
+      "Grumpy × Sunshine"
+    ],
+    "tropes": [
+      "Forced Proximity",
+      "Only One Bed",
+      "Strangers to Lovers",
+      "Workplace Romance"
+    ],
+    "edad": [],
+    "pais_cultura": [
+      "España"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Madrid",
+        "localidad": null,
+        "lugares": [
+          "Galaxia Azul (crucero donde transcurre gran parte de la historia)",
+          "Camarotes 215 y 220",
+          "Cubierta y salas de actuaciones del barco",
+          "Puerto de embarque no identificado",
+          "Apartamento de Sienna y su estudio musical",
+          "Apartamento de Lara",
+          "Casa de los padres de Lara",
+          "Habitación de Tato",
+          "Estudio de ensayo y grabación de Mupalae",
+          "Plaza del Plebiscito",
+          "Basílica de San Francisco",
+          "Palacio Real de Nápoles",
+          "Trattoria Da Carmela (cap. 12)"
+        ]
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Nápoles",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "Italia",
+        "region": null,
+        "ciudad": null,
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Castel Nuovo",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Quartieri Spagnoli",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Via Toledo",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Viaje",
+      "Ciudad",
+      "Palacio"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Alcohol",
+      "Drogas / Consumo de Sustancias",
+      "Ansiedad / Ataques de Pánico",
+      "Muerte de un Ser Querido",
+      "Conflictos Familiares",
+      "Distanciamiento Familiar / Rechazo",
+      "Drogado sin Consentimiento",
+      "Abuso Sexual",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 4,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#04aacf",
-    "ubicaciones": null
+    "spine_color": "#04aacf"
   },
   {
     "id": "b_1779384505652_e5mdn",
     "title": "Amelia, Emilia y su inesperado idilio",
     "authors": [
-      "Clara Ann Simons"
+      "Pintina Cuneo"
     ],
     "year": 2025,
     "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1752743275i/238965637.jpg",
     "synopsis": "Amelia, aunque no lo reconozca, vive refugiada en un cómodo caparazón del que no se anima a salir. Todo se detuvo para ella en el instante en el que perdió lo que más quería.\n\nA Emilia le gusta su vida, y tiene tantas ganas de darse que cuando conoce a Amelia cree que no puede aportar nada a esa mujer a la que prefiere no presentarse para no sufrir una decepción.\n\nDe repente, todo se acelera (una bicicleta tiene la culpa), se descubren y lo inesperado surge entre ellas.\n\nEmilia se da a manos llenas y Amelia recibe con tanta o más pasión. Pero cuando algo se resquebraja en el bien armado caparazón de Amelia, esta tendrá que decidirse a salir de la comodidad, alzar la voz, manifestar sus sentimientos de corazón y demostrar que está dispuesta a luchar por todo lo inesperado.",
-    "pages": 194,
-    "isbn": null,
+    "pages": 208,
+    "isbn": "9788410744936",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
+    "subgenres": [
+      "Familia",
+      "Autodescubrimiento"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana"
+    ],
+    "characters": [
+      "Profesora",
+      "Oficios / Mecánica"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9lxmcdpv",
+        "nombre": "Amelia",
+        "profesiones": [
+          "Profesora"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmye9lxmc8jc",
+        "nombre": "Emilia",
+        "profesiones": [
+          "Oficios / Mecánica"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 30
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme"
+    ],
+    "tropes": [
+      "Strangers to Lovers",
+      "Workplace Romance"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "España"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Pueblo español sin nombre especificado",
+        "localidad": null,
+        "lugares": [
+          "Taller de zapatería de Emilia",
+          "Casa de Maruja",
+          "Huerta y vivienda familiar de Emilia",
+          "Casa de Sole",
+          "Plaza del pueblo",
+          "Biblioteca municipal",
+          "Hogar del pensionista",
+          "Cine antiguo",
+          "Heladería",
+          "Río y caminos rurales de los alrededores"
+        ]
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Ninguna confirmada",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Bazar de Yun",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Mei",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Pueblo pequeño",
+      "Campo",
+      "Empresa",
+      "Ciudad"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Muerte de un Ser Querido",
+      "Abandono",
+      "Homofobia",
+      "Acoso / Hostigamiento",
+      "Abuso Emocional / Gaslighting",
+      "Muerte",
+      "Robo",
+      "Enfermedad Terminal",
+      "Hospitalización"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 4,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#e21e74",
-    "ubicaciones": null
+    "spine_color": "#e21e74"
   },
   {
     "id": "b_1779384535272_kf7d2",
@@ -66645,21 +66907,120 @@
     "synopsis": "Un secreto familiar.\nUna investigadora obstinada y perseguida por su propio pasado.\nIvy Merriweather ha construido su vida alrededor de murallas emocionales inquebrantables. Hace 18 años, cuando su madre las abandonó sin dejar rastro, aprendió una dolorosa lecció las personas que te quieren pueden desaparecer de tu vida y hacerla pedazos.\nCuando Marlo Bergeron llega al tranquilo pueblo de montaña fingiendo ser una escritora de viajes, Ivy sospecha que oculta algo. Lo que no espera descubrir es que esta atractiva investigadora busca respuestas sobre una mujer cuyo pasado podría estar entrelazado con Silver Peaks.\nPero cuando la investigación revela algo que nadie esperaba, ambas deberán enfrentarse a la realidad de su pasado.",
     "pages": 156,
     "isbn": "9798296411525",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Misterio",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
+    "subgenres": [
+      "Amnesia",
+      "Familia",
+      "Autodescubrimiento",
+      "Small Town"
+    ],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Investigadora"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9lq41bns",
+        "nombre": "Marlo Bergeron",
+        "profesiones": [
+          "Investigadora"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmye9lq41htj",
+        "nombre": "Ivy Merriweather",
+        "profesiones": [
+          "Investigadora"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme"
+    ],
+    "tropes": [
+      "Strangers to Lovers"
+    ],
+    "edad": [],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Montana",
+        "ciudad": "Silver Peaks",
+        "localidad": null,
+        "lugares": [
+          "Maple Street",
+          "Plaza principal de Silver Peaks",
+          "Sociedad Histórica de Silver Peaks",
+          "Resort de los Merriweather",
+          "Mirador",
+          "Antiguo emplazamiento del Festival de Verano",
+          "Zonas boscosas y montañosas",
+          "Carretera estatal 200 cerca de Lincoln",
+          "Hospital donde ingresó Eileen",
+          "Ático de Harper",
+          "Pistas de esquí",
+          "Capilla del resort"
+        ]
+      },
+      {
+        "pais": "Estados Unidos",
+        "region": null,
+        "ciudad": "Chicago",
+        "localidad": null,
+        "lugares": [
+          "Vivienda de Eileen"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Pueblo pequeño",
+      "Empresa",
+      "Ciudad",
+      "Campo",
+      "Hospital"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Amnesia",
+      "Muerte de un Ser Querido",
+      "Conflictos Familiares",
+      "Hospitalización",
+      "Contenido Adulto (R18)"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 4,
     "formato": "Saga",
     "adaptacion": null,
     "sagaName": "Hermanas Merriweather",
     "sagaNum": 4,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -66670,15 +67031,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#fb0404",
-    "ubicaciones": null
+    "spine_color": "#fb0404"
   },
   {
     "id": "b_1779385246652_ilqnn",
@@ -66807,33 +67167,159 @@
     "synopsis": "Mónica y Carol, dos jóvenes brillantes, hermosas y unidas por una amistad aparentemente indestructible, viven el último año de universidad entre libros, risas, fiestas y enredos amorosos con miembros del género masculino. Todo parece perfecto, pero Mónica guarda un secreto que nunca se ha atrevido a está enamorada de su amiga. Se trata de un amor imposible, silencioso, sin salida, y cuando el curso termina, también lo hace su cercanía, pues la vida las lleva por caminos distintos, separándolas.\nDiez años después, vuelven a encontrarse. Ambas son mujeres exitosas, con relaciones estables y una vida construida a base de decisiones firmes. Pero el reencuentro remueve viejas emociones, sacude certezas y abre una grieta por donde el pasado se cuela con fuerza inesperada.",
     "pages": 304,
     "isbn": null,
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Familia",
+      "Música",
+      "Viaje en el Tiempo"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana"
+    ],
+    "characters": [
+      "Ejecutiva / Directiva",
+      "Empleada"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9lq61kkt",
+        "nombre": "Mónica",
+        "profesiones": [
+          "Ejecutiva / Directiva"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 33
+      },
+      {
+        "id": "pmye9lq61rut",
+        "nombre": "Carol",
+        "profesiones": [
+          "Empleada"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Grumpy × Sunshine",
+      "Introvertida × Extrovertida"
+    ],
+    "tropes": [
+      "Friends to Lovers",
+      "Lesbian Awakening",
+      "Second Chance Romance",
+      "Workplace Romance"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "España"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "España",
+        "region": "Comunidad de Madrid",
+        "ciudad": "Madrid",
+        "localidad": null,
+        "lugares": [
+          "Milla de Oro de Madrid",
+          "Vivienda de Mónica",
+          "Antiguo piso universitario compartido",
+          "Universidad",
+          "Discoteca de la graduación",
+          "Calle Princesa",
+          "Carretera de La Coruña",
+          "Calle Ponzano",
+          "Gimnasio",
+          "Hammam Al Ándalus Madrid",
+          "Plaza Mayor",
+          "Estación de Atocha",
+          "Casa rural",
+          "Piscina",
+          "Jardín",
+          "Hotel Ritz de Madrid"
+        ]
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Marbella",
+        "localidad": null,
+        "lugares": [
+          "Casa de Victoria"
+        ]
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Málaga",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Aravaca",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Ciudad",
+      "Oficina",
+      "Empresa",
+      "Universidad",
+      "Viaje",
+      "Campo"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Alcohol",
+      "Infidelidad",
+      "Conflictos Familiares",
+      "Vergüenza Sexual"
+    ],
+    "spicy": 5,
+    "rapidez_romance": 3,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#105faa",
-    "ubicaciones": null
+    "spine_color": "#105faa"
   },
   {
     "id": "b_1779385388787_bxrcj",
@@ -67725,38 +68211,149 @@
     "authors": [
       "Cassidy Langue"
     ],
-    "year": 2025,
+    "year": 2024,
     "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1756334979i/240726314.jpg",
     "synopsis": "Sarah Reynolds, madre soltera y la mejor arquitecta de Delmont, vive agotada y mal pagada. Cuando su jefe le pide que lo acompañe a la gala anual de arquitectura, teme que haya segundas intenciones y busca excusas para librarse.\n\nLa solución inesperada llega en forma de Carmen Tomsen, hija de Richard y exitosa empresaria de relaciones públicas, que esa noche se ofrece a cuidar de la hija de Sarah. El encuentro entre ambas despierta una atracción inmediata y peligrosa.\n\nAhora, Sarah deberá encontrar el equilibrio entre mantener las distancias con su jefe y enfrentar unos sentimientos cada vez más intensos hacia la mujer que podría cambiarlo todo.",
     "pages": 347,
     "isbn": null,
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
+    "subgenres": [
+      "Familia",
+      "Queer",
+      "Autodescubrimiento",
+      "Feminismo",
+      "Coming Out"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana"
+    ],
+    "characters": [
+      "Diseñadora / Arquitecta",
+      "Ejecutiva / Directiva"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9p3rs768",
+        "nombre": "Sarah Reynolds",
+        "profesiones": [
+          "Diseñadora / Arquitecta"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 40
+      },
+      {
+        "id": "pmye9p3rsga1",
+        "nombre": "Carmen Tomsen",
+        "profesiones": [
+          "Ejecutiva / Directiva"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 30
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Seria × Divertida",
+      "Feroz × Tierna"
+    ],
     "tropes": [
       "Age Gap",
-      "Workplace Romance"
+      "Workplace Romance",
+      "Strangers to Lovers"
     ],
+    "edad": [
+      "+40",
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Illinois",
+        "ciudad": "Delmont",
+        "localidad": null,
+        "lugares": [
+          "Vivienda de Sarah",
+          "Apartamento de Sarah",
+          "Casa de Richard Tomsen",
+          "Residencia familiar de Carmen",
+          "Despacho y oficinas de Tomsen Media",
+          "Empresa de arquitectura donde trabaja Sarah",
+          "Gala de arquitectura de Delmont",
+          "Centro comercial donde se celebra la concentración",
+          "Instituto de Lily",
+          "Casa de Olivia",
+          "Finca y vivienda familiar de los Tomsen",
+          "Sala de baile del sótano de Carmen",
+          "Estudio de ballet de Lily",
+          "Restaurante Mama Rosie’s",
+          "Centro cultural de Delmont",
+          "Instalaciones y espacios de la comunidad donde se celebra la inauguración del centro cultural"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Ciudad",
+      "Oficina",
+      "Empresa",
+      "Restaurante",
+      "Hospital",
+      "Instituto",
+      "Campo"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": null,
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Alcohol",
+      "Acoso Sexual",
+      "Bullying",
+      "Conflictos Familiares",
+      "Distanciamiento Familiar / Rechazo",
+      "Homofobia",
+      "Muerte de un Ser Querido",
+      "Misoginia",
+      "Racismo",
+      "Violencia sobre Personajes Secundarios",
+      "Contenido Adulto (R18)"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 3,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "spine_color": "#a5c8ef",
-    "ubicaciones": null
+    "spine_color": "#a5c8ef"
   },
   {
     "id": "b_1779386841483_f6eb4",
@@ -87197,23 +87794,127 @@
     "synopsis": "Mi nombre es Hannah, tengo veinticinco años, me gusta el chocolate, montar en moto y las mujeres. Soy amante de los animales, disfruto de la familia… y soy una de las Mistress de La Mazmorra, el club BDSM más famoso de la ciudad.\n\nNunca imaginé dedicarme a esto, ni que me gustase tanto, pero aquí encontré mi lugar y mi segundo hogar. Entre mis compañeras —algunas amigas, otras algo más— aprendí a conocerme, a disfrutar del control y a dejarme llevar.\n\nEsta es la historia de cómo pasé de recién graduada perdida a mujer que sabe lo que quiere, y de cómo L, Lore y Lorena cambiaron mi vida, enseñándome que el placer, el deseo y la amistad pueden mezclarse de maneras inesperadas.",
     "pages": 138,
     "isbn": "9798561180897",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea"
     ],
-    "subgenres": [],
-    "identidades": [],
+    "subgenres": [
+      "BDSM",
+      "Autodescubrimiento"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana"
+    ],
     "characters": [],
-    "dinamicas": [],
-    "tropes": [],
-    "edad": [],
-    "pais_cultura": [],
+    "protagonistas": [
+      {
+        "id": "pmye9oxm5mcf",
+        "nombre": "Hannah",
+        "profesiones": [],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 25
+      },
+      {
+        "id": "pmye9oxm60id",
+        "nombre": "Lorena, también llamada Lore o L",
+        "profesiones": [],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Dominante × Sumisa"
+    ],
+    "tropes": [
+      "Workplace Romance",
+      "Sex Toys / Juguetes Sexuales"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "España"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": null,
+        "localidad": null,
+        "lugares": [
+          "Cinco salas de sesiones BDSM del local",
+          "Vestuario y taquillas",
+          "Despachos de administración",
+          "Barra de bar del club",
+          "Apartamento de Hannah",
+          "Apartamento de Lorena",
+          "Bar donde quedan para tomar algo",
+          "Casa rural en el pueblo donde Hannah pasa un fin de semana con sus amigas",
+          "Ruta de montaña",
+          "Bosque y zona de terreno arenoso",
+          "Refugio de animales",
+          "Local de Elsa",
+          "Restaurante chino",
+          "Garaje de La Mazmorra"
+        ]
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "pero no aporta nombres de otras ciudades visitadas",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Mazmorra",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Risco",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Ciudad",
+      "Campo",
+      "Empresa",
+      "Restaurante",
+      "Pueblo pequeño"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": null,
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Alcohol",
+      "Contenido Adulto (R18)",
+      "Transfobia"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 3,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -87224,16 +87925,18 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "spine_color": "#f9cbd6",
-    "ubicaciones": null
+    "spine_color": "#f9cbd6"
   },
   {
     "id": "b_1779826490485_utv7a",
-    "title": "The lucky ones",
+    "title": "The Lucky Ones: fama, rumores y demás",
     "authors": [
       "Clara Cortés",
       "Paula Peralta"
@@ -87243,23 +87946,182 @@
     "synopsis": "Cuando los rumores de que la princesa del pop Billie Grace está saliendo con el cantante indie Matt Berry empiezan a circular, ambos acaban siendo el centro de atención. Ni los fans ni los mediosde comunicación pueden apartar los ojos de ellos y, de pronto, todo el mundo está pendiente de sus canciones, que parecen complementarse y hablar de algo más, de una historia de amor escrita en música.\n\nLo que las mentes curiosas ignoran es que sus encuentros siempre están programados y que cada roce forma parte de una coreografía cuidadosamente elaborada para mantener sus secretos bajo tierra. Eso Amber y Charlie lo saben bien; no por nada son las artífices detrás de todos los rumores, parte de los equipos encargados de organizar esta farsa... aunque ellas ya tienen sus propios secretos que ocultar.",
     "pages": null,
     "isbn": "9789877478372",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
-    "edad": [],
-    "pais_cultura": [],
+    "subgenres": [
+      "Música",
+      "Celebridad",
+      "Autodescubrimiento",
+      "Coming Out",
+      "Familia"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana"
+    ],
+    "characters": [
+      "Asistente / Secretaria"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9pgr68gv",
+        "nombre": "Amber",
+        "profesiones": [
+          "Asistente / Secretaria"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 26
+      },
+      {
+        "id": "pmye9pgr6lbh",
+        "nombre": "Charlie Green",
+        "profesiones": [
+          "Asistente / Secretaria"
+        ],
+        "identidades": [
+          "Lesbiana"
+        ],
+        "edad": 26
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme"
+    ],
+    "tropes": [
+      "Strangers to Lovers",
+      "Workplace Romance",
+      "Lesbian Awakening"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "California",
+        "ciudad": "Los Ángeles",
+        "localidad": null,
+        "lugares": [
+          "Apartamento de Matthew Berry en Los Ángeles",
+          "Casa de Billie Grace y su piscina",
+          "Oficinas y espacios de trabajo de los equipos de representación",
+          "Hotel de Londres",
+          "Ascensor y recepción del hotel donde se conocen",
+          "Cafeterías y restaurantes de Londres",
+          "Museo de arte de Londres",
+          "Parque londinense",
+          "Playas y costa de Gales",
+          "Alojamiento compartido durante el viaje a Gales",
+          "Fiesta de Vanity Fair de los Óscar",
+          "Apartamento de Charlie en Los Ángeles",
+          "Apartamento compartido de Charlie",
+          "Casa de los padres de Charlie en Wisconsin",
+          "Casa del padre de Amber",
+          "Estudios y espacios de grabación",
+          "Camerinos y escenarios de conciertos",
+          "Espacios de promoción y eventos de la industria musical"
+        ]
+      },
+      {
+        "pais": "Estados Unidos",
+        "region": null,
+        "ciudad": "Londres",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "Estados Unidos",
+        "region": null,
+        "ciudad": "Nueva York",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "Estados Unidos",
+        "region": null,
+        "ciudad": "Santa Mónica",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "Estados Unidos",
+        "region": null,
+        "ciudad": "Milán",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "Estados Unidos",
+        "region": null,
+        "ciudad": "Camden",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "Estados Unidos",
+        "region": null,
+        "ciudad": "Trafalgar Square",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "Estados Unidos",
+        "region": null,
+        "ciudad": "Trent",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Ciudad",
+      "Oficina",
+      "Empresa",
+      "Viaje",
+      "Estudio artístico",
+      "Restaurante",
+      "Cafetería"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España",
+      "Argentina"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Conflictos Familiares",
+      "Distanciamiento Familiar / Rechazo",
+      "Homofobia",
+      "Infidelidad",
+      "Misoginia",
+      "Outing (revelar orientación sin consentimiento)",
+      "Disociación",
+      "Abuso Emocional / Gaslighting",
+      "Trauma Mental"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 3,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -87270,15 +88132,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#524d54",
-    "ubicaciones": null
+    "spine_color": "#524d54"
   },
   {
     "id": "b_1779826518205_io28p",
@@ -88851,24 +89712,133 @@
     "synopsis": "Ambientada en Canarias en 1984, \"La siesta del carnero\" narra el intenso idilio entre dos mujeres a través de su correspondencia a lo largo de un año.\n\nEn sus cartas, las amantes se desnudan, compartiendo sin filtros su devenir amoroso, encuentros afectivos y sexuales, dudas y certezas, desde la primera cita previa al almuerzo.\n\nEsta novela epistolar, escrita en primera persona, es un viaje que vibra entre la ternura y la pasión, la sensualidad y el erotismo, abordando la realidad de las relaciones lésbicas en la España de los ochenta, una época donde el deseo y el placer de las mujeres apenas comenzaban a atisbarse.",
     "pages": 161,
     "isbn": "9788419728678",
+    "wattpad": null,
+    "ship": [],
     "genres": [
       "Histórica",
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
+    "subgenres": [
+      "Erótica",
+      "Queer",
+      "Autodescubrimiento",
+      "Familia",
+      "Feminismo",
+      "Coming Out"
+    ],
+    "identidades": [
+      "Lesbiana"
+    ],
+    "characters": [
+      "Doctora / Médica",
+      "Trabaja en un geriátrico",
+      "Atiende a personas mayores"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9oxppo18",
+        "nombre": "Leo",
+        "profesiones": [
+          "Doctora / Médica"
+        ],
+        "identidades": [
+          "Lesbiana"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmye9oxpp15s",
+        "nombre": "Sara",
+        "profesiones": [
+          "Trabaja en un geriátrico",
+          "Atiende a personas mayores"
+        ],
+        "identidades": [
+          "Lesbiana"
+        ],
+        "edad": null
+      }
+    ],
     "dinamicas": [],
-    "tropes": [],
-    "edad": [],
-    "pais_cultura": [],
+    "tropes": [
+      "Strangers to Lovers",
+      "Vacation Romance",
+      "Forced Proximity"
+    ],
+    "edad": [
+      "+40"
+    ],
+    "pais_cultura": [
+      "España"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "España",
+        "region": "Canarias",
+        "ciudad": null,
+        "localidad": null,
+        "lugares": [
+          "Dos islas canarias enfrentadas",
+          "Casa de Leo",
+          "Casa de Sara",
+          "Huerto de Leo",
+          "Casa de la madre de Leo",
+          "Laboratorio",
+          "Mataderos",
+          "Granjas",
+          "Geriátrico donde trabaja Sara",
+          "Congreso sanitario",
+          "Hotel donde se alojan durante el encuentro de diciembre",
+          "Restaurante del hotel",
+          "Muelle y puerto",
+          "Coche de Leo",
+          "Playa",
+          "Cafetería junto a la carretera",
+          "Casa preparada"
+        ]
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Montaña Bermeja",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Años 80",
+    "periodo": "1984",
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Ciudad",
+      "Campo",
+      "Viaje",
+      "Hospital",
+      "Empresa",
+      "Cafetería",
+      "Restaurante"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España"
+    ],
     "ambientacion": [],
-    "spicy": 1,
+    "content_warnings": [
+      "Alcohol",
+      "Contenido Adulto (R18)",
+      "Misoginia",
+      "Prostitución / Trabajo Sexual",
+      "Vergüenza Sexual (Slut Shaming)"
+    ],
+    "spicy": 5,
+    "rapidez_romance": 4,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -88879,15 +89849,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#87ab9a",
-    "ubicaciones": null
+    "spine_color": "#87ab9a"
   },
   {
     "id": "b_1779882672960_a5esr",
@@ -90858,23 +91827,103 @@
     "synopsis": "Su amiga Fernanda le advirtió que mantuviera las distancias con Gala. Y Noa lo intentó, ella jura que lo intentó.\n\nPero es que entre golpes, magdalenas y una insubordinación cardíaca, esta rubia mindundi no pudo menos que acercarse a los labios de Gala Sagasti.\n\nY todo hubiese ido bien, pero ya se sabe, cuando hace pop, ya no hay stop.\n\n«Tan torpe que me enamoré» es la segunda novela de romance lésbico de la psicóloga Mar Rodríguez, una obra desenfadada y llena de personajes particulares.\n\nConocerás a Fer, la mosca cojonera y amiga del alma. A Ana, friqui y fan de Noa. A Marta, amante entrada en años y en sabiduría. A Rocío, otra amante. A La Flaca, también amante (Noa es muy suya en eso de coleccionar amantes).\n\nY por si fuera poco, una nueva mujer cuya sola presencia amenaza con llevar a Noa al hospital.",
     "pages": 144,
     "isbn": "9798647499813",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama",
+      "Comedia Romántica"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
-    "edad": [],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Familia",
+      "Coming Out"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana"
+    ],
+    "characters": [
+      "Consultora",
+      "Ejecutiva / Directiva"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9piddicz",
+        "nombre": "Noa García",
+        "profesiones": [
+          "Consultora"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 28
+      },
+      {
+        "id": "pmye9piddexd",
+        "nombre": "Gala Sagasti",
+        "profesiones": [
+          "Ejecutiva / Directiva"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme",
+      "Caos × Control"
+    ],
+    "tropes": [
+      "Strangers to Lovers",
+      "Lesbian Awakening",
+      "Workplace Romance",
+      "Forbidden Love",
+      "Secret Relationship",
+      "Love Triangle",
+      "Jealousy Trope",
+      "Opposites Attract"
+    ],
+    "edad": [
+      "25–39"
+    ],
     "pais_cultura": [],
+    "ubicaciones": [],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Ciudad",
+      "Oficina",
+      "Empresa",
+      "Restaurante",
+      "Viaje",
+      "Hospital",
+      "Campo"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Drogas / Consumo de Sustancias",
+      "Infidelidad",
+      "Contenido Adulto (R18)"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 3,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -90885,15 +91934,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#050728",
-    "ubicaciones": null
+    "spine_color": "#050728"
   },
   {
     "id": "b_1779994773314_wvh9y",
