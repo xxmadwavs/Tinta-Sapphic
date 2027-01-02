@@ -2121,6 +2121,7 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
     <a href="index.html" class="tb-btn"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Catálogo</a>
     <label class="tb-btn" title="Sustituye el catálogo por el del archivo"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg> Importar JSON<input type="file" accept=".json" id="importFile" hidden></label>
     <button class="tb-btn tb-neon" id="exportBtn"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg> Exportar JSON</button>
+    <button class="tb-btn tb-neon" onclick="publicar()"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg> Publicar</button>
     <button class="theme-btn" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema"></button>
     <button class="tb-btn" id="adminUserChip" onclick="doAdminLogout()" style="display:none">Salir</button>
     <button class="tb-btn tb-pink" id="addBtn"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Nueva historia</button>
@@ -2130,7 +2131,7 @@ body.light :is(.sel,.fsel){background-image:url("data:image/svg+xml,%3Csvg xmlns
 <div class="page">
   <div id="cpAvisos"></div>
   <h1 class="adm-h1">Panel de <em>administración</em></h1>
-  <p class="adm-sub">Los cambios se guardan en este navegador mientras trabajas. Para publicarlos, exporta el JSON y súbelo a GitHub.</p>
+  <p class="adm-sub">Los cambios se guardan en este navegador mientras trabajas. Cuando termines, pulsa «Publicar».</p>
 
   <div class="stats-row" id="statsRow"></div>
 
@@ -3099,10 +3100,12 @@ async function loadShelfCount() {
 }
 
 async function initApp(){
+  if(!await ghCarga()){
   try{const r=await fetch(DATA_URL);allData=await r.json();}
   catch{allData=[];toast('No se pudo cargar manga_data.json','err');}
   try{const r=await fetch(LINKS_URL);const d=await r.json();officialLinks=Array.isArray(d)&&d.length?d:DEFAULT_LINKS.slice();}
   catch{officialLinks=DEFAULT_LINKS.slice();}
+  }
   normalizeAllTags();
   await Promise.all([loadRatingsCount(), loadShelfCount()]);
   buildStats();updateIncompleteCount();updateDupCount();applyFilters();renderInkAdmin();renderLinksAdmin();bindEvents();tgPinta();
@@ -3182,6 +3185,7 @@ function renderTable(){
       <div class="adm-badges">${badges}</div>
       <div class="adm-acts">
         <button class="tb-btn" onclick="openEdit(${jsArg(e.id)})">Editar</button>
+        <button class="tb-btn" onclick="tfHistoria(${jsArg(e.id)})">Telegram</button>
         <button class="tb-btn adm-del" onclick="openDel(${jsArg(e.id)})">Borrar</button>
       </div>
     </article>`;
@@ -3679,6 +3683,196 @@ function toggleDupFilter(){
 
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function jsArg(s){return esc(JSON.stringify(String(s??'')));}
+/* ── PUBLICAR ──
+   Sube el catálogo a GitHub sin pasar por la web de GitHub. Hace falta una clave que se crea una vez y se queda solo en este navegador.
+   Con la clave puesta, el admin abre siempre lo que hay publicado, no el archivo de la carpeta: así nunca se publica encima una versión vieja.
+   Antes de subir se compara con lo publicado y se enseña qué cambia. Va en una sola subida: o entra todo o no entra nada. */
+const GH={api:'https://api.github.com',repo:'xxmadwavs/Tinta-Sapphic',rama:'main',carpeta:'mangas',que:'Historias'};
+let ghBase=null; // versión publicada de la que parte lo que hay en pantalla (null = viene de un archivo, no se sabe)
+const ghLocal=()=>/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const ghClave=()=>{ try{ return ghLocal()?localStorage.getItem('ts_github')||'':''; }catch(e){ return ''; } };
+const ghTexto=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+async function ghPide(ruta,cuerpo,metodo,clave){
+  const crudo=/^\/git\/blobs\/\w/.test(ruta); let r;
+  try{ r=await fetch(GH.api+'/repos/'+GH.repo+ruta,{method:metodo||(cuerpo?'POST':'GET'),cache:'no-store',headers:{Authorization:'Bearer '+(clave||ghClave()),Accept:crudo?'application/vnd.github.raw+json':'application/vnd.github+json'},body:cuerpo?JSON.stringify(cuerpo):undefined}); }
+  catch(e){ throw new Error('No hay conexión con GitHub. Comprueba internet y vuelve a probar.'); }
+  if(r.ok) return crudo?r.text():r.json();
+  const e=new Error(r.status===401?'GitHub no acepta la clave: está mal copiada o ha caducado. Crea otra y ponla aquí.'
+    :r.status===403||r.status===404?'La clave no tiene permiso. Al crearla hay que elegir el repositorio Tinta-Sapphic y, en «Contents», «Read and write».'
+    :r.status===409||r.status===422?'Mientras publicabas ha cambiado algo en GitHub. Vuelve a pulsar «Publicar».'
+    :'GitHub no responde bien ahora mismo ('+r.status+'). Prueba dentro de un rato.');
+  e.clave=[401,403,404].includes(r.status); throw e;
+}
+async function ghMira(clave){ // cómo está GitHub ahora mismo
+  const commit=(await ghPide('/git/ref/heads/'+GH.rama,null,'GET',clave)).object.sha;
+  const [c,l]=await Promise.all([ghPide('/git/commits/'+commit,null,'GET',clave),ghPide('/contents/'+GH.carpeta+'?ref='+commit,null,'GET',clave)]);
+  return {commit,arbol:c.tree.sha,sha:Object.fromEntries(l.map(x=>[x.name,x.sha]))};
+}
+const ghLee=sha=>ghPide('/git/blobs/'+sha).then(t=>JSON.parse(t.replace(/^\uFEFF/,'')));
+async function ghSube(est,archivos,mensaje){
+  const sha=await Promise.all(archivos.map(a=>ghPide('/git/blobs',{content:a.texto,encoding:'utf-8'}).then(b=>b.sha)));
+  const arbol=await ghPide('/git/trees',{base_tree:est.arbol,tree:archivos.map((a,i)=>({path:GH.carpeta+'/'+a.nombre,mode:'100644',type:'blob',sha:sha[i]}))});
+  const c=await ghPide('/git/commits',{message:mensaje,tree:arbol.sha,parents:[est.commit]});
+  await ghPide('/git/refs/heads/'+GH.rama,{sha:c.sha,force:false},'PATCH');
+  return Object.fromEntries(archivos.map((a,i)=>[a.nombre,sha[i]]));
+}
+const ghOrden=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,c)=>(o[c]=x[c],o),{}):x);
+function ghCompara(antes,ahora){
+  const a=new Map(antes.map(x=>[x.id,x])), b=new Map(ahora.map(x=>[x.id,x])), nom=x=>x.title||x.titulo||'sin título';
+  const nuevos=ahora.filter(x=>!a.has(x.id)).map(nom), quitados=antes.filter(x=>!b.has(x.id)).map(nom), cambiados=ahora.filter(x=>a.has(x.id)&&ghOrden(a.get(x.id))!==ghOrden(x)).map(nom);
+  return {nuevos,quitados,cambiados,orden:!nuevos.length&&!quitados.length&&antes.some((x,i)=>x.id!==ahora[i].id)};
+}
+function ghVentana(h){
+  let d=document.getElementById('ghDlg');
+  if(!d){
+    d=document.createElement('dialog'); d.id='ghDlg'; d.setAttribute('aria-labelledby','ghT'); document.body.append(d);
+    d.addEventListener('cancel',e=>{ if(d.dataset.ocupado) e.preventDefault(); });
+    const s=document.createElement('style'); s.textContent=`#ghDlg{margin:auto;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px 28px;border:1px solid var(--border2);border-radius:4px;background:var(--surface);color:var(--paper);font:14.5px/1.6 inherit;font-family:inherit}
+#ghDlg::backdrop{background:rgba(0,0,0,.62)}#ghDlg h2{font-size:21px;line-height:1.25;margin:0 0 10px;font-weight:600}#ghDlg p{margin:0 0 12px}#ghDlg ol{margin:0 0 14px;padding-left:22px}#ghDlg li{margin:5px 0}#ghDlg a{color:inherit;text-decoration:underline}
+#ghDlg input{width:100%;box-sizing:border-box;padding:11px 13px;margin:4px 0 12px;border:1px solid var(--border2);border-radius:2px;background:var(--surface2);color:inherit;font:inherit}#ghDlg label{font-weight:600}
+#ghDlg ul{list-style:none;margin:0 0 14px;padding:0}#ghDlg ul li{padding:10px 0;border-top:1px solid var(--border);margin:0}#ghDlg ul small{display:block;font-size:13px;opacity:.75}#ghDlg .ojo{padding:11px 13px;border:1px solid #d4607a;border-radius:2px;background:rgba(212,96,122,.13)}
+#ghDlg .pie{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}#ghDlg .pie button{min-height:42px;padding:9px 18px}#ghDlg .quita{background:none;border:0;padding:0;margin-right:auto;color:inherit;opacity:.75;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}`; document.head.append(s);
+  }
+  d.innerHTML=h; delete d.dataset.ocupado; if(!d.open) d.showModal(); return d;
+}
+const ghCierra=()=>document.getElementById('ghDlg').close();
+const ghBoton=(t,f,si)=>`<button type="button" class="${si?'tb-btn tb-pink':'tb-btn'}" onclick="${f}">${t}</button>`;
+function ghError(e){
+  ghVentana(`<h2 id="ghT">No se ha publicado</h2><p role="alert">${ghTexto(e.message)}</p><p>Tus cambios siguen aquí, no se ha perdido nada.</p><div class="pie">${ghBoton('Cerrar','ghCierra()')}${e.clave?ghBoton('Poner otra clave','ghPonClave()',1):ghBoton('Probar otra vez','publicar()',1)}</div>`);
+}
+function ghPonClave(){
+  const d=ghVentana(`<h2 id="ghT">Conectar con GitHub</h2><p>Solo hay que hacerlo una vez en cada admin. Después, publicar es pulsar un botón.</p>
+    <ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=Admin+Tinta+Sapphic&description=Publicar+desde+el+admin&target_name=xxmadwavs&expires_in=365&contents=write" target="_blank" rel="noopener">Abre esta página de GitHub</a> y entra con tu cuenta.</li>
+    <li>En <b>Repository access</b>, marca <b>Only select repositories</b> y elige <b>Tinta-Sapphic</b>.</li>
+    <li>En <b>Permissions</b>, comprueba que <b>Contents</b> está en <b>Read and write</b>.</li>
+    <li>Pulsa <b>Generate token</b>, copia la clave (empieza por «github_pat_») y pégala aquí.</li></ol>
+    <form id="ghF"><label for="ghK">Clave</label><input id="ghK" type="password" autocomplete="off" spellcheck="false" required><p id="ghM" role="alert"></p>
+    <p style="font-size:13px;opacity:.8">Se guarda solo en este navegador. No se la pases a nadie ni la subas a GitHub: con ella se puede cambiar tu web.</p>
+    <div class="pie">${ghBoton('Ahora no','ghCierra()')}<button class="tb-btn tb-pink">Guardar la clave</button></div></form>`);
+  const f=d.querySelector('#ghF'), m=d.querySelector('#ghM'); d.querySelector('#ghK').focus();
+  f.onsubmit=async e=>{
+    e.preventDefault(); const k=d.querySelector('#ghK').value.trim(), b=f.querySelector('.pie button:last-child'); if(!k) return;
+    b.disabled=true; m.textContent='Comprobando…';
+    try{ await ghMira(k); localStorage.setItem('ts_github',k); publicar(); }catch(x){ m.textContent=x.message; b.disabled=false; }
+  };
+}
+function ghOlvida(){ if(!confirm('¿Quitar la clave de este navegador? Para volver a publicar desde aquí tendrás que poner una.')) return; try{ localStorage.removeItem('ts_github'); }catch(e){} ghCierra(); }
+let ghListo=null; // lo que se ha enseñado y está pendiente de tu sí
+async function publicar(){
+  if(!ghLocal()){ ghVentana(`<h2 id="ghT">Publica desde tu ordenador</h2><p>Por seguridad, este botón solo funciona al abrir el admin con <b>iniciar-admin-mangas.bat</b>.</p><div class="pie">${ghBoton('Cerrar','ghCierra()')}</div>`); return; }
+  if(!ghClave()){ ghPonClave(); return; }
+  ghVentana('<h2 id="ghT">Comparando con la web…</h2><p>Tarda unos segundos.</p>').dataset.ocupado='1';
+  try{
+    const arch=ghArchivos(); if(arch.error) throw new Error(arch.error);
+    const est=await ghMira(), subir=[]; let dif=null;
+    for(const a of arch){
+      const hay=est.sha[a.nombre]?await ghLee(est.sha[a.nombre]):null, ahora=JSON.parse(a.texto);
+      if(a.catalogo) dif=ghCompara(hay||[],ahora);
+      if(!hay||JSON.stringify(hay)!==JSON.stringify(ahora)) subir.push(a);
+    }
+    const cat=arch.find(a=>a.catalogo);
+    if(!subir.length){ ghBase=est.sha[cat.nombre]; ghHecho(); ghVentana(`<h2 id="ghT">No hay nada nuevo que publicar</h2><p>La web ya tiene exactamente lo mismo que ves aquí.</p><div class="pie"><button type="button" class="quita" onclick="ghOlvida()">Quitar la clave</button>${ghBoton('Cerrar','ghCierra()',1)}</div>`); return; }
+    ghListo={est,subir,dif,cat:cat.nombre};
+    const otra=ghBase&&ghBase!==est.sha[cat.nombre], lista=(n,t,v)=>v.length?`<li><b>${v.length} ${v.length===1?n:t}</b><small>${ghTexto(v.slice(0,8).join(' · '))}${v.length>8?' y '+(v.length-8)+' más':''}</small></li>`:'';
+    const extra=subir.filter(a=>!a.catalogo).map(a=>`<li><b>${a.que}</b></li>`).join('');
+    const avisos=(otra?'<p class="ojo"><b>En GitHub hay una versión más nueva que la que abriste aquí.</b> Si publicas, se perderá lo que se cambió allí. Si no sabes qué es, pulsa «Abrir lo publicado»: lo tuyo queda guardado y podrás recuperarlo.</p>':'')
+      +(!ghBase?'<p class="ojo"><b>Mira bien esta lista.</b> Lo que tienes abierto viene de un archivo o de una copia guardada. Si ves cambios que no has hecho tú, es que es más viejo que lo publicado: pulsa «Abrir lo publicado».</p>':'')
+      +(dif.quitados.length?`<p class="ojo"><b>Se ${dif.quitados.length===1?'va a quitar 1':'van a quitar '+dif.quitados.length} de la web.</b> Publica solo si ${dif.quitados.length===1?'lo':'los'} has borrado tú.</p>`:'');
+    ghVentana(`<h2 id="ghT">Esto es lo que cambia en la web</h2>${avisos}<ul>${lista('nuevo','nuevos',dif.nuevos)}${lista('cambiado','cambiados',dif.cambiados)}${lista('quitado','quitados',dif.quitados)}${dif.orden?'<li><b>Cambia el orden</b></li>':''}${extra}</ul>
+      <div class="pie"><button type="button" class="quita" onclick="ghOlvida()">Quitar la clave</button>${ghBoton('Cancelar','ghCierra()')}${otra||!ghBase?ghBoton('Abrir lo publicado','location.reload()'):''}${ghBoton(otra?'Publicar de todas formas':'Publicar','ghPublica()',1)}</div>`);
+  }catch(e){ ghError(e); }
+}
+async function ghPublica(){
+  const p=ghListo; ghListo=null; if(!p) return;
+  ghVentana('<h2 id="ghT">Publicando…</h2><p>No cierres esta pestaña.</p>').dataset.ocupado='1';
+  try{
+    const n=p.dif, m=[[n.nuevos,'nuevo'],[n.cambiados,'cambiado'],[n.quitados,'quitado']].filter(x=>x[0].length).map(x=>x[0].length+' '+x[1]+(x[0].length===1?'':'s')).join(', ');
+    const sha=await ghSube(p.est,p.subir,GH.que+': '+(m||'cambios')+' (desde el admin)');
+    ghBase=sha[p.cat]||p.est.sha[p.cat]; ghHecho();
+    ghVentana(`<h2 id="ghT">Publicado</h2><p>En uno o dos minutos se verá en <a href="https://tintasapphic.com" target="_blank" rel="noopener">tintasapphic.com</a>.</p><div class="pie">${ghBoton('Seguir trabajando','ghCierra()',1)}</div>`);
+  }catch(e){ ghError(e); }
+}
+function ghArchivos(){
+  if(!allData.length)return {error:'No hay historias cargadas, así que no se publica nada.'};
+  const r=[{nombre:'manga_data.json',texto:JSON.stringify(allData,null,2),catalogo:true}];
+  if(pendingChanges.enlaces)r.push({nombre:'official_links.json',texto:JSON.stringify(officialLinks,null,2),que:'Enlaces oficiales'});
+  return r;
+}
+function ghHecho(){pendingChanges.catalogo=pendingChanges.enlaces=false;cpExportado();updatePendingBadge();}
+/* Abre lo publicado en vez del archivo de la carpeta. Devuelve false si no se ha podido, y entonces se usa el de la carpeta */
+async function ghCarga(){
+  if(!ghClave())return false;
+  try{
+    const est=await ghMira(),[d,l]=await Promise.all([ghLee(est.sha['manga_data.json']),est.sha['official_links.json']?ghLee(est.sha['official_links.json']):[]]);
+    if(!Array.isArray(d))throw new Error('el archivo publicado no es el de las historias');
+    allData=d;officialLinks=Array.isArray(l)&&l.length?l:DEFAULT_LINKS.slice();ghBase=est.sha['manga_data.json'];return true;
+  }catch(e){console.warn('[github]',e);toast('No se han podido abrir las historias publicadas, se usan las de la carpeta. '+e.message,'err',9000);return false;}
+}
+
+/* ── POST DE TELEGRAM ──
+   Monta la ficha del canal con los datos que ya hay y la copia con sus enlaces escondidos, lista para pegar debajo de la portada.
+   Telegram admite 1.024 caracteres en el texto de una foto: si no cabe, se acorta la sinopsis por el final de una frase. */
+const TG_MAX=1024;
+let tg=null; // {grupos:[{n,et,v:[{h,si}]}], sin, url, pinta}
+const tfSinTilde=s=>String(s).normalize('NFD').replace(/(?!\u0303)[\u0300-\u036f]/g,'').normalize('NFC');
+const tfHash=t=>{ const p=tfSinTilde(t).replace(/['’´]/g,'').split(/[^A-Za-zñÑ0-9]+/).filter(Boolean); return p.length?'#'+p.map(x=>x==='to'?x:x[0].toUpperCase()+x.slice(1)).join(''):''; };
+const tfUnico=v=>[...new Set(v.filter(Boolean))];
+const tfLink=(t,u)=>`<a href="${ghTexto(u).replace(/"/g,'&quot;')}">${t}</a>`;
+const tfLargo=h=>{ const d=document.createElement('div'); d.innerHTML=h; return d.textContent.length+(h.match(/<br>/g)||[]).length; };
+const tfPuestos=n=>{ const g=tg.grupos.find(x=>x.n===n); return g?g.v.filter(x=>x.si).map(x=>x.h).join(' '):''; };
+function tfLimpia(s){ const d=document.createElement('div'); d.innerHTML=String(s||'').replace(/<br\s*\/?>/gi,'\n').replace(/<(?![a-z/])/gi,'&lt;'); return d.textContent.replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
+function tfFrases(s){ return s.match(/[\s\S]+?(?:[.!?…]+[»”"')\]]*(?=\s|$)|$)\s*/g)||[]; }
+function tfCorta(s,min,max){ // frases enteras; al menos una
+  if(s.length<=max) return s;
+  let r=''; for(const f of tfFrases(s)){ if(r&&(r.length>=min||(r+f).trim().length>max)) break; r+=f; }
+  r=r.trim(); if(r.length>max) r=r.slice(0,max).replace(/\s+\S*$/,''); // una sola frase larguísima: se corta por palabra
+  return r===s?s:r+' [...]';
+}
+function tfAbre(titulo,portada,aviso){
+  const d=ghVentana(`<h2 id="ghT">${ghTexto(titulo)}</h2>${aviso?`<p class="ojo">${aviso}</p>`:''}<div id="tfOp"></div>
+    <label for="tfS">Sinopsis</label><textarea id="tfS" rows="5"></textarea><p id="tfN" role="status"></p><div id="tfV"></div>
+    <div class="pie">${portada?`<a class="tb-btn tg-por" href="${ghTexto(portada).replace(/"/g,'&quot;')}" target="_blank" rel="noopener"${/^data:/.test(portada)?' download="portada"':''}>${/^data:/.test(portada)?'Descargar':'Abrir'} la portada</a>`:''}${ghBoton('Cerrar','ghCierra()')}${ghBoton('Copiar el post','tfCopia()',1)}</div>`);
+  d.style.width='min(720px,calc(100vw - 32px))';
+  if(!document.getElementById('tfCss')){ const s=document.createElement('style'); s.id='tfCss'; s.textContent=`#tfS{width:100%;box-sizing:border-box;margin:4px 0 8px;padding:11px 13px;border:1px solid var(--border2);border-radius:2px;background:var(--surface2);color:inherit;font:inherit;font-size:13.5px;resize:vertical}#tfN{font-size:13px;opacity:.8}#tfN.mal{opacity:1;color:#e8899f;font-weight:600}
+#tfV{padding:16px 18px;border:1px solid var(--border2);border-radius:2px;background:var(--surface2);overflow-wrap:anywhere;white-space:normal}#tfV blockquote{margin:0;padding:2px 0 2px 12px;border-left:3px solid var(--neon2)}#tfOp>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:13px}#tfOp b{min-width:92px;font-weight:600}
+#tfOp button{padding:6px 11px;border:1px solid var(--border2);border-radius:20px;background:transparent;color:inherit;opacity:.6;font:inherit;cursor:pointer}#tfOp button[aria-pressed=true]{opacity:1;border-color:var(--neon2);background:rgba(255,71,163,.12)}#tfOp input{width:auto;flex:1;min-width:180px;margin:0;padding:8px 11px}#tfOp select{padding:7px 10px;border:1px solid var(--border2);border-radius:2px;background:var(--surface2);color:inherit;font:inherit}#ghDlg:has(#tfV) .pie{position:sticky;bottom:-26px;margin:18px -28px -26px;padding:14px 28px;background:var(--surface);border-top:1px solid var(--border2)}#ghDlg .tg-por{display:inline-flex;align-items:center;text-decoration:none}`; document.head.append(s); }
+  const t=d.querySelector('#tfS'); t.value=tg.sin; t.oninput=()=>{ tg.sin=t.value.trim(); tfVista(); };
+  if(tg.sinopsis===false){ t.hidden=true; d.querySelector('[for=tfS]').hidden=true; }
+  tfOpciones(); tfVista(); d.scrollTop=0;
+}
+function tfOpciones(){
+  document.getElementById('tfOp').innerHTML=tg.grupos.filter(g=>g.v.length).map(g=>`<div><b>${g.et}</b>${g.v.map((x,i)=>`<button type="button" aria-pressed="${!!x.si}" onclick="tfPon('${g.n}',${i})">${ghTexto(x.h)}</button>`).join('')}</div>`).join('')+(tg.extra||'');
+}
+function tfPon(n,i){ const g=tg.grupos.find(x=>x.n===n); if(g.uno) g.v.forEach((x,j)=>x.si=j===i); else g.v[i].si=!g.v[i].si; tfOpciones(); tfVista(); }
+function tfVista(){
+  const h=tg.pinta(), n=tfLargo(h), m=document.getElementById('tfN'), v=document.getElementById('tfV');
+  v.innerHTML=h; m.classList.toggle('mal',n>TG_MAX); m.textContent=n+' de '+TG_MAX.toLocaleString('es-ES',{useGrouping:'always'})+' caracteres'+(n>TG_MAX?': sobran '+(n-TG_MAX)+', acorta la sinopsis':'');
+}
+function tfCopia(){ // se copia lo que se ve, seleccionado: así Telegram conserva los enlaces y la cita
+  const v=document.getElementById('tfV'), b=[...document.querySelectorAll('#ghDlg .pie button')].pop(), s=getSelection(), r=document.createRange();
+  document.activeElement.blur(); r.selectNodeContents(v); s.removeAllRanges(); s.addRange(r); let ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+  if(ok) s.removeAllRanges(); b.textContent=ok?'Copiado ✓':'Pulsa Ctrl + C'; setTimeout(()=>{ if(b.isConnected) b.textContent='Copiar el post'; },2200);
+}
+const tfAjusta=(s,min,max)=>{ // la sinopsis más larga que quepa
+  tg.sin=tfCorta(s,min,max); let m=max; while(tfLargo(tg.pinta())>TG_MAX&&m>80){ m-=40; tg.sin=tfCorta(s,Math.min(min,m),m); }
+};
+const TG_GEN={'Vida Escolar':'#Escolar','Ciencia Ficción':'#SciFi','Histórica':'#Historico','Viaje en el Tiempo':'#ViajeTiempo','Deporte':'#Deportes','Comedia Romántica':'#Comedia'};
+const TG_CANAL=new Set('Accion Apocalipsis ArtesMarciales Aventura Biografia Comedia Crimen Deportes Drama Erotica Escolar Familia Fantasia Historico Horror Isekai Militar Misterio Mitologia Musica Oficina Psicologico Reencarnacion Romance SciFi SliceOfLife Sobrenatural Supervivencia Thriller Tragedia Venganza ViajeTiempo Zombie'.split(' ')); // los que ya se usan en el canal
+function tfHistoria(id){
+  const e=allData.find(x=>x.id===id);if(!e)return;
+  const gen=tfUnico([...(e.tags||[]),...(e.subgeneros||[])].map(t=>TG_GEN[t]||tfHash(t))).sort(),w=tfLink('WEB','https://tintasapphic.com/mangas/?manga='+encodeURIComponent(e.id));
+  tg={grupos:[{n:'gen',et:'Género',v:gen.map(h=>({h,si:TG_CANAL.has(h.slice(1))}))}],en:{Esp:'',Eng:'',FILES:''},
+    extra:[['Esp','Enlace en español'],['Eng','Enlace en inglés'],['FILES','Enlace de FILES']].map(([k,t])=>`<div><b>${k}</b><input type="url" aria-label="${t}" placeholder="${t}" oninput="tfEnlace('${k}',this)"></div>`).join(''),
+    pinta(){
+      const en=(k,t)=>`[${t}] `+(tg.en[k]?tfLink('Link',tg.en[k]):'Link');
+      return ['🌿 '+ghTexto(e.titulo),tfHash(e.titulo),'','📖𝐓𝐢𝐩𝐨: '+ghTexto(e.seccion),'🔄𝐄𝐬𝐭𝐚𝐭𝐮𝐬: #'+ghTexto(e.estado),'📑𝐂𝐚𝐩í𝐭𝐮𝐥𝐨𝐬: '+(e.capitulos_totales||''),'🎭𝐆é𝐧𝐞𝐫𝐨: '+tfPuestos('gen'),'🪢𝐓𝐫𝐨𝐩𝐞𝐬: '+w,'🦋𝐏𝐞𝐫𝐬𝐨𝐧𝐚𝐣𝐞𝐬: '+w,'','✦𝐒𝐢𝐧𝐨𝐩𝐬𝐢𝐬:',ghTexto(tg.sin).replace(/\n/g,'<br>'),'','🔗𝐄𝐧𝐥𝐚𝐜𝐞:',en('Esp','𝐄𝐬𝐩'),en('Eng','𝐄𝐧𝐠'),en('FILES','𝐅𝐈𝐋𝐄𝐒')].join('<br>');
+    }};
+  tfAjusta(tfLimpia(e.desc),250,2000);
+  const f=[!e.desc&&'la sinopsis',!e.capitulos_totales&&'los capítulos'].filter(Boolean);
+  tfAbre(e.titulo,/^portadas\//.test(e.imagen||'')?'https://tintasapphic.com/mangas/'+e.imagen:e.imagen,[pendingChanges.catalogo?'Tienes cambios sin publicar. Publica antes de mandar el post: si la historia es nueva, el enlace aún no la abriría.':'',f.length?'A esta historia le falta: '+f.join(', ')+'.':''].filter(Boolean).join(' '));
+}
+function tfEnlace(k,i){const u=i.value.trim();tg.en[k]=/^https?:\/\/\S+$/i.test(u)?u:/^t\.me\/\S+$/i.test(u)?'https://'+u:'';tfVista();}
+
 /* ── COPIA AUTOMÁTICA (como en el admin de La Estantería) ──
    El catálogo vive en memoria hasta que se exporta. Cada cambio se copia en este navegador (IndexedDB) y la ficha abierta se guarda
    mientras se escribe. Cada carga de la página o importación usa su propia copia, así que no pisa la de otra pestaña.
@@ -3708,8 +3902,9 @@ async function cpTodo(store){
 function cpPrograma(){clearTimeout(cpT);cpT=setTimeout(cpEscribe,600);}
 async function cpEscribe(){
   clearTimeout(cpT);cpT=null;
+  const id=cpId,copia={t:Date.now(),cambios:cpCambios,pend:{...pendingChanges},datos:allData,enlaces:officialLinks,gh:ghBase}; // se fija aquí: al importar, allData pasa a ser otra lista
   try{
-    await cpTx('copias','readwrite',o=>o.put({t:Date.now(),cambios:cpCambios,pend:{...pendingChanges},datos:allData,enlaces:officialLinks},cpId));
+    await cpTx('copias','readwrite',o=>o.put(copia,id));
     cpFallo=false;cpUltima=Date.now();
   }catch(e){cpFallo=true;console.warn('[copia]',e);}
   updatePendingBadge();
@@ -3718,7 +3913,7 @@ async function cpEscribe(){
 function cpExportado(){clearTimeout(cpT);cpT=null;cpCambios=0;cpUltima=0;cpBorra('copias',cpId);}
 function cpNuevaSesion(){
   if(hasPendingChanges()){cpEscribe();setTimeout(cpAvisos,500);}
-  cpId=cpNuevoId();cpCambios=0;cpUltima=0;
+  cpId=cpNuevoId();cpCambios=0;cpUltima=0;ghBase=null;
 }
 /* Ficha abierta */
 const CP_LISTAS={tags:[()=>tagsList,v=>tagsList=v],alt:[()=>altList,v=>altList=v],autor:[()=>autorList,v=>autorList=v],tropos:[()=>tropesList,v=>tropesList=v],personajes:[()=>personajesList,v=>personajesList=v],advertencias:[()=>advertenciasList,v=>advertenciasList=v],subgeneros:[()=>subgenerosList,v=>subgenerosList=v],dinamica:[()=>dinamicaList,v=>dinamicaList=v],identidad:[()=>identidadList,v=>identidadList=v],edad:[()=>edadList,v=>edadList=v],pais:[()=>paisList,v=>paisList=v],lectura:[()=>lecturaLinksList,v=>lecturaLinksList=v]};
@@ -3769,7 +3964,7 @@ async function cpRecuperar(id){
   if(hasPendingChanges()&&!confirm('Tienes cambios sin exportar ahora mismo. Se guardará una copia y verás la que recuperas. ¿Seguir?'))return;
   const c=await cpTx('copias','readonly',o=>o.get(id));
   if(!c||!Array.isArray(c.datos)){toast('No se ha podido leer esa copia','err');return;}
-  cpNuevaSesion();
+  cpNuevaSesion();ghBase=c.gh||null;
   allData=c.datos;if(Array.isArray(c.enlaces))officialLinks=c.enlaces;
   Object.assign(pendingChanges,c.pend);cpCambios=c.cambios;
   if(await cpEscribe())await cpBorra('copias',id); // la vieja se borra cuando la nueva ya está escrita
@@ -4193,7 +4388,7 @@ function updatePendingBadge(){
   const parts=[];
   if(pendingChanges.catalogo)parts.push('catálogo');
   if(pendingChanges.enlaces)parts.push('enlaces oficiales');
-  el.textContent=cpFallo?'Sin copia automática: exporta a menudo':parts.length?'Sin exportar: '+parts.join(' y ')+(cpUltima?' · copia '+new Date(cpUltima).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):''):'';
+  el.textContent=cpFallo?'Sin copia automática: exporta a menudo':parts.length?(ghClave()?'Sin publicar: ':'Sin exportar: ')+parts.join(' y ')+(cpUltima?' · copia '+new Date(cpUltima).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):''):'';
   el.classList.toggle('show',cpFallo||parts.length>0);
   el.classList.toggle('mal',cpFallo);
 }
