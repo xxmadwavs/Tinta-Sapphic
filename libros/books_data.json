@@ -216322,5 +216322,125 @@
     "my_rec": false,
     "my_rec_categories": [],
     "spine_color": "#a5cdc8"
+  },
+  {
+    "id": "b_1798888347094_ezz56",
+    "title": "Drunk on You This Christmas",
+    "authors": [
+      "Sawitchaya"
+    ],
+    "year": 2024,
+    "cover": "https://cdn-local.mebmarket.com/meb/server1/340880/Thumbnail/book_detail_large.gif?12",
+    "synopsis": "Como el alcohol fue el culpable, acabé en la cama con la jefa. No recuerdo casi nada, solo que le invité a «probar mi *nám ji*». ¡¡¡Ay!!! Se me va a reventar el corazón. ¡Qué emoción! ¡Qué emoción!\n.\n.\n.\nNo tiene sentido. Solo es diversión y emoción, me pone los pelos de punta.\nFeliz Navidad y próspero Año Nuevo. Espero que disfrutéis leyendo esta historia.",
+    "pages": 53,
+    "isbn": null,
+    "wattpad": null,
+    "ship": [],
+    "genres": [
+      "Romance",
+      "Contemporánea",
+      "Comedia Romántica"
+    ],
+    "subgenres": [
+      "Navidad",
+      "GL Thai 🇹🇭"
+    ],
+    "identidades": [
+      "Femme",
+      "Introvertida"
+    ],
+    "characters": [
+      "Empleada",
+      "Ejecutiva / Directiva"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmyeboc0ihzm",
+        "nombre": "Tharnam",
+        "profesiones": [
+          "Empleada"
+        ],
+        "identidades": [
+          "Femme",
+          "Introvertida"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmyeboc0izyc",
+        "nombre": "Piangfah",
+        "profesiones": [
+          "Ejecutiva / Directiva"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      }
+    ],
+    "dinamicas": [
+      "Jefa × Subordinada",
+      "Femme × Femme"
+    ],
+    "tropes": [
+      "Workplace Romance",
+      "One Night Stand → More"
+    ],
+    "edad": [],
+    "pais_cultura": [
+      "Tailandia"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Tailandia",
+        "region": null,
+        "ciudad": null,
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Oficina",
+      "Empresa",
+      "Ciudad"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "Tailandia"
+    ],
+    "ambientacion": [],
+    "content_warnings": [
+      "Alcohol",
+      "Abuso de Poder",
+      "Consentimiento Dudoso (Dub-Con)",
+      "Contenido Adulto (R18)"
+    ],
+    "spicy": 5,
+    "rapidez_romance": 5,
+    "formato": null,
+    "adaptacion": null,
+    "sagaName": null,
+    "sagaNum": null,
+    "source": "thais",
+    "traduccion": null,
+    "editions": [
+      {
+        "lang": "TH",
+        "store": "MEB",
+        "url": "https://www.mebmarket.com/?action=book_details&book_id=340880"
+      }
+    ],
+    "saficlub": false,
+    "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
+    "canal_rec": false,
+    "canal_month": null,
+    "my_rec": false,
+    "my_rec_categories": []
   }
 ]
