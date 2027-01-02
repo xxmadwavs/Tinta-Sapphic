@@ -147,6 +147,9 @@ async function crea1(b){
   else if(r.ya){ paso.otro=false; entrar(false,email,`Sí tenías cuenta en ${x.nombre} con este correo, pero con otra contraseña. Escríbela aquí.`); }
   else pon('No se ha podido crear: '+r.e+'.');
 }
+/* ¿Se puede crear una cuenta con ese correo? Lo decide la lista de Supabase. Si no contesta, se sigue: la base de datos lo vuelve a mirar */
+const NOCORREO='Con ese email no se puede crear la cuenta. Usa el tuyo de siempre (Gmail, Outlook, Hotmail, iCloud, Yahoo…). Si es tu email de verdad y no te deja, escríbenos por Telegram.';
+window.TSCorreo=async(sb,email)=>{ try{ const {data,error}=await sb.rpc('correo_permitido',{p_correo:email}); return !error&&data===false?NOCORREO:''; }catch(e){ return ''; } };
 async function alta(x,email,password,tg){ // crea la cuenta en una web; si ese correo ya la tenía, prueba a entrar
   try{
     let q=await x.sb.auth.signUp({email,password,options:{data:x===cu.libro?{telegram_username:tg}:{telegram:tg}}});
@@ -157,12 +160,16 @@ async function alta(x,email,password,tg){ // crea la cuenta en una web; si ese c
     x.user=q.data.user; entro=true; return {x};
   }catch(e){ return {x,e:motivo(String(e&&e.message||e))}; }
 }
-const motivo=e=>/not confirmed/i.test(e)?'falta confirmar el correo: pulsa el enlace que te llegó al registrarte':/rate|too many|security purposes/i.test(e)?'demasiados intentos seguidos; espera un minuto':/fetch|network|load failed/i.test(e)?'no hay conexión con la web':/invalid login/i.test(e)?'el correo o la contraseña no coinciden, o no tienes cuenta ahí':/password/i.test(e)?'no ha aceptado esa contraseña; prueba una más larga':'ha dado un error ('+e+')';
+const motivo=e=>/database error saving/i.test(e)?'ese email no vale; usa el tuyo de siempre':/not confirmed/i.test(e)?'falta confirmar el correo: pulsa el enlace que te llegó al registrarte':/rate|too many|security purposes/i.test(e)?'demasiados intentos seguidos; espera un minuto':/fetch|network|load failed/i.test(e)?'no hay conexión con la web':/invalid login/i.test(e)?'el correo o la contraseña no coinciden, o no tienes cuenta ahí':/password/i.test(e)?'no ha aceptado esa contraseña; prueba una más larga':'ha dado un error ('+e+')';
 async function envia(ev){
   ev.preventDefault();
   const fo=ev.target, bt=fo.querySelector('.cta'), crea=!!fo.dataset.crea, email=fo.correo.value.trim(), password=fo.pass.value, tg=crea?fo.tg.value.trim().replace(/^@/,''):'';
   if(crea&&!/^\w{3,}$/.test(tg)){ $('foM').textContent='Escribe tu usuario de Telegram: mínimo 3 caracteres, sin espacios.'; fo.tg.focus(); return; }
   const f=faltan(), tx=bt.textContent; bt.disabled=true; bt.textContent='Un momento…'; $('foM').textContent='';
+  if(crea){
+    const no=(await Promise.all(f.map(x=>TSCorreo(x.sb,email)))).find(Boolean);
+    if(no){ bt.disabled=false; bt.textContent=tx; $('foM').textContent=no; fo.correo.focus(); return; }
+  }
   const una=f.length===1, igualar=!!(fo.igual&&fo.igual.checked);
   const r=await Promise.all(f.map(async x=>{
     if(crea) return alta(x,email,password,tg);
