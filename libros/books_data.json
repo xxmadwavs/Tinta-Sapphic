@@ -88549,23 +88549,146 @@
     "synopsis": "Un amor prohibido.\nUn crimen envuelto en seda.\nUn secreto capaz de cambiar el destino de Siam.\n\nBangkok, 1924. Bajo las linternas rojas de Sampeng, Li Mei, hija de una poderosa familia china, ve su vida tambalear cuando un abanico bordado y una flor maldita despiertan viejos fantasmas y un amor imposible.\n\nMientras tanto, Chanoon, un joven noble siamés, conoce a Somchai, un luchador de muay que lo enfrenta a su propio corazón y a una conspiración que podría destruir la corona.\n\nEntre traiciones, pasiones y el perfume del frangipani, cuatro destinos se entrelazan en una historia de deseo, lealtad y muerte.",
     "pages": 276,
     "isbn": "9788410341906",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Histórica",
+      "Aventura",
+      "Misterio",
+      "Thriller",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
+    "subgenres": [
+      "Familia",
+      "Coming Out",
+      "Queer",
+      "Música"
+    ],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Comerciante",
+      "Negociadora vinculada al negocio familiar",
+      "Noble siamés",
+      "Miembro de la familia Varadhep",
+      "Luchador de muay",
+      "Combatiente de peleas en cuadriláteros improvisados",
+      "Líder de la ang-yi"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9yc2tqd0",
+        "nombre": "Li Mei",
+        "profesiones": [
+          "Comerciante",
+          "Negociadora vinculada al negocio familiar"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmye9yc2u1gz",
+        "nombre": "Chanoon Varadhep",
+        "profesiones": [
+          "Noble siamés",
+          "Miembro de la familia Varadhep"
+        ],
+        "identidades": [],
+        "edad": null
+      },
+      {
+        "id": "pmye9yc2u6id",
+        "nombre": "Somchai",
+        "profesiones": [
+          "Luchador de muay",
+          "Combatiente de peleas en cuadriláteros improvisados"
+        ],
+        "identidades": [],
+        "edad": null
+      },
+      {
+        "id": "pmye9yc2uri8",
+        "nombre": "Hui Zhang",
+        "profesiones": [
+          "Líder de la ang-yi"
+        ],
+        "identidades": [],
+        "edad": null
+      }
+    ],
     "dinamicas": [],
-    "tropes": [],
+    "tropes": [
+      "Enemies to Lovers",
+      "Forbidden Love",
+      "Hurt/Comfort",
+      "Secret Relationship",
+      "Strangers to Lovers",
+      "Workplace Romance"
+    ],
     "edad": [],
-    "pais_cultura": [],
+    "pais_cultura": [
+      "Tailandia"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Tailandia",
+        "region": "Bangkok y sus distritos históricos",
+        "ciudad": "Bangkok",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "Tailandia",
+        "region": null,
+        "ciudad": "Sampeng",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Histórica",
+    "periodo": "1924",
+    "tipo_mundo": "Realista con elementos sobrenaturales",
+    "entornos": [
+      "Ciudad",
+      "Palacio",
+      "Empresa",
+      "Pueblo pequeño"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Abandono",
+      "Abuso de Poder",
+      "Alcohol",
+      "Conflictos Familiares",
+      "Consentimiento Dudoso (Dub-Con)",
+      "Distanciamiento Familiar / Rechazo",
+      "Drogas / Consumo de Sustancias",
+      "Maltrato Físico",
+      "Manipulación Psicológica",
+      "Matrimonio Forzado",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Suicidio / Intento de Suicidio",
+      "Trauma Mental",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 3,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -88576,15 +88699,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#080201",
-    "ubicaciones": null
+    "spine_color": "#080201"
   },
   {
     "id": "b_1779826881205_uchnf",
@@ -88975,34 +89097,99 @@
     "synopsis": "En TechNova, una start-up donde la ambición se mezcla con noches sin dormir, Irene Salvat y Elena Ríos compiten por destacar. Irene es brillante y meticulosa; Elena, carismática e impredecible. Cada una quiere ganar, y ninguna está dispuesta a ceder.\n\nLo que empieza como rivalidad profesional pronto se convierte en un juego de miradas, provocaciones y deseo contenido. En un entorno donde todo se mide en resultados, Irene y Elena descubrirán que la lucha más intensa no está en los números… sino en resistirse la una a la otra.\n\nUna historia de competencia, pasión y amor entre dos mujeres que se enfrentan al mayor reto de todos: rendirse al corazón.",
     "pages": 149,
     "isbn": null,
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
     "subgenres": [],
-    "identidades": [],
-    "characters": [],
+    "identidades": [
+      "Femme"
+    ],
+    "characters": [
+      "Responsable del área técnica",
+      "Ejecutiva / Directiva"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9yc0cx82",
+        "nombre": "Irene",
+        "profesiones": [
+          "Responsable del área técnica"
+        ],
+        "identidades": [],
+        "edad": null
+      },
+      {
+        "id": "pmye9yc0cdue",
+        "nombre": "Elena Ríos",
+        "profesiones": [
+          "Ejecutiva / Directiva"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": null
+      }
+    ],
     "dinamicas": [],
     "tropes": [
-      "Workplace Romance"
+      "Workplace Romance",
+      "Enemies to Lovers"
     ],
     "edad": [],
-    "pais_cultura": [],
+    "pais_cultura": [
+      "España"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "España",
+        "region": "Comunidad de Madrid",
+        "ciudad": "Madrid",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Oficina",
+      "Empresa",
+      "Ciudad",
+      "Viaje",
+      "Cafetería",
+      "Restaurante"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": null,
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Alcohol",
+      "Consentimiento Dudoso (Dub-Con)",
+      "Muerte de un Ser Querido"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 3,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "spine_color": "#332829",
-    "ubicaciones": null
+    "spine_color": "#332829"
   },
   {
     "id": "b_1779827025928_ag0eo",
@@ -89208,36 +89395,237 @@
     "synopsis": "Leo es una adolescente apática. Que está a punto de reprobar la ESO y es vigilada de cerca por los servicios sociales de su barrio ya que sus faltas en el instituto son excesivas. Para poder recuperar algunas calificaciones es obligada a pertenecer al equipo de Voleyball. Ahí conoce a Lucía. Su primer amor.\nMientras ríe, llora y sufre por Lu también encuentra a sus primeros mejores amigos que la acompañaran mientras descubre su primer amor y su primer corazón herido e intenta mejorar todos los aspectos de su cambiar de insti, mejorar sus notas, ser buena en el deporte.",
     "pages": 113,
     "isbn": null,
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Juvenil",
+      "Drama"
     ],
     "subgenres": [
-      "Deporte"
+      "Deporte",
+      "Autodescubrimiento",
+      "Coming of Age",
+      "Familia",
+      "Bullying"
     ],
-    "identidades": [],
+    "identidades": [
+      "Femme",
+      "Lesbiana"
+    ],
     "characters": [
-      "Deportista"
+      "Deportista",
+      "Estudiante"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9yc51mul",
+        "nombre": "Leonor, conocida como Leo",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [],
+        "edad": 15
+      },
+      {
+        "id": "pmye9yc51ljh",
+        "nombre": "Lucía Martín",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 15
+      }
     ],
     "dinamicas": [],
-    "tropes": [],
-    "edad": [],
-    "pais_cultura": [],
+    "tropes": [
+      "Forbidden Love",
+      "Secret Relationship",
+      "Strangers to Lovers"
+    ],
+    "edad": [
+      "Young Adult (15–18)"
+    ],
+    "pais_cultura": [
+      "España"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "España",
+        "region": "Comunidad de Madrid",
+        "ciudad": "Madrid",
+        "localidad": null,
+        "lugares": [
+          "Barrio de Salamanca",
+          "Calle Altamirano",
+          "Calle Guzmán el Bueno",
+          "Calle Princesa",
+          "Calle Fernández de los Ríos",
+          "Calle Fernando el Católico",
+          "Instalaciones y campo de voleibol",
+          "Vestuarios del equipo",
+          "Cafetería del centro deportivo",
+          "Instituto de Leo",
+          "Instituto de Lucía",
+          "Instituto Beatriz Galindo",
+          "Casa de Leo",
+          "Antiguo apartamento familiar de Leo",
+          "Nuevo apartamento de Leo y su familia",
+          "Casa de Lucía",
+          "Habitación de Lucía",
+          "Casa de la tía de Leo en México",
+          "Teleférico de Madrid",
+          "Parque y zonas verdes de Chamberí",
+          "Papelería de barrio",
+          "Telepizza de Francos Rodríguez"
+        ]
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Chamberí",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Jerónimos",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Retiro",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Moncloa",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Vallehermoso",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Argüelles",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Gran Vía",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Cibeles",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Alberto Bosch",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Canal",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Faro de Moncloa",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "McDonald's",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "McCafé de Moncloa",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "España",
+        "region": null,
+        "ciudad": "Jorge",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Instituto",
+      "Ciudad",
+      "Cafetería"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": null,
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Abuso de Poder",
+      "Abuso Emocional / Gaslighting",
+      "Acoso / Hostigamiento",
+      "Alcohol",
+      "Bullying",
+      "Conflictos Familiares",
+      "Depresión",
+      "Homofobia",
+      "Lesbofobia",
+      "Maltrato Físico",
+      "Queerofobia / LGTBfobia"
+    ],
+    "spicy": 1,
+    "rapidez_romance": 4,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "spine_color": "#fe95c3",
-    "ubicaciones": null
+    "spine_color": "#fe95c3"
   },
   {
     "id": "b_1779827139851_94srt",
@@ -89864,28 +90252,133 @@
     "authors": [
       "Ashley Herring Blake"
     ],
-    "year": 2018,
+    "year": 2019,
     "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1559012473i/46029196.jpg",
     "synopsis": "Mara y Owen son los gemelos más cercanos del mundo. Así que cuando él es acusado de violación, ella no sabe qué pensar. ¿Puede su hermano ser culpable de algo tan atroz? Dividida entre el amor por su familia y su sentido de la justicia, Mara deberá hacerle frente a un trauma del pasado que le impide ser libre y ser fuerte para enfrentar la realidad de su presente. Con sensibilidad y franqueza, esta novela encara el abuso sexual, la culpa que enfrentan las víctimas y los límites del consentimiento.",
     "pages": 313,
     "isbn": "9789877475142",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "YA",
+      "Juvenil",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Bisexual",
+      "No Binarie",
+      "Feminismo",
+      "Queer",
+      "Familia",
+      "Coming Out",
+      "Bullying",
+      "Música"
+    ],
+    "identidades": [
+      "Femme",
+      "Bisexual",
+      "No Binarie",
+      "Queer"
+    ],
+    "characters": [
+      "Estudiante"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9wjqmrue",
+        "nombre": "Mara McHale",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [
+          "Femme",
+          "Bisexual"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmye9wjqmjpj",
+        "nombre": "Charlie Koenig",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [
+          "No Binarie",
+          "Queer"
+        ],
+        "edad": null
+      }
+    ],
     "dinamicas": [],
-    "tropes": [],
-    "edad": [],
-    "pais_cultura": [],
+    "tropes": [
+      "Friends to Lovers",
+      "Second Chance Romance",
+      "Hurt/Comfort"
+    ],
+    "edad": [
+      "Young Adult (15–18)"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Tennessee",
+        "ciudad": "Frederick",
+        "localidad": null,
+        "lugares": []
+      },
+      {
+        "pais": "Estados Unidos",
+        "region": null,
+        "ciudad": "Nashville",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Instituto",
+      "Ciudad",
+      "Viaje",
+      "Estudio artístico",
+      "Cafetería",
+      "Oficina"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Abuso de Poder",
+      "Abuso Sexual",
+      "Acoso / Hostigamiento",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Bullying",
+      "Conflictos Familiares",
+      "Misoginia",
+      "PTSD / Trauma",
+      "Racismo",
+      "Sin Consentimiento (Non-Con)",
+      "Trauma Mental",
+      "Violación"
+    ],
+    "spicy": 1,
+    "rapidez_romance": 3,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -89896,15 +90389,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "Estados Unidos"
-    ],
-    "spine_color": "#0e0f0e",
-    "ubicaciones": null
+    "spine_color": "#0e0f0e"
   },
   {
     "id": "b_1779882753101_x8mxt",
@@ -90105,35 +90597,145 @@
     "synopsis": "Dos chicas jóvenes, impulsivas y apasionadas están dispuestas a tomar de la vida justo lo que quieren. Creen tener todo lo necesario para alcanzar el éxito en cada uno de sus proyectos y caprichos, sin embargo, la vida está a punto de darles una importante lección.\n\nMientras un enigmático auto amarillo aparece y desaparece por el campus de la universidad, estas jóvenes rebeldes irán descubriendo, poco a poco y paso a paso, que hay que pensárselo dos veces antes de formular un deseo, sin importar cuál sea.\n\n¿Podrán tener el coraje suficiente para entender las insospechadas consecuencias de sus acciones? ¿Podrán confiar en sus instintos y corazonadas?\n\n¿Podrán, finalmente, entender los alcances del amor y contar con la valentía suficiente para rendirse a una pasión que surgió de una travesura aparentemente inofensiva?",
     "pages": 377,
     "isbn": null,
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
-    "edad": [],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Bisexual",
+      "Coming of Age",
+      "Familia",
+      "Música",
+      "Queer",
+      "Universidad",
+      "Coming Out",
+      "Segunda Oportunidad",
+      "Feminismo"
+    ],
+    "identidades": [
+      "Butch",
+      "Bisexual",
+      "Femme"
+    ],
+    "characters": [
+      "Estudiante"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9ybvusnc",
+        "nombre": "Yael Kaneti",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [
+          "Butch",
+          "Bisexual"
+        ],
+        "edad": 21
+      },
+      {
+        "id": "pmye9ybvupv9",
+        "nombre": "Camila Vecchio",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [
+          "Femme",
+          "Bisexual"
+        ],
+        "edad": 21
+      }
+    ],
+    "dinamicas": [
+      "Butch × Femme"
+    ],
+    "tropes": [
+      "Friends to Lovers",
+      "Hurt/Comfort",
+      "Forced Proximity",
+      "Workplace Romance"
+    ],
+    "edad": [
+      "New Adult (18–24)"
+    ],
     "pais_cultura": [],
+    "ubicaciones": [
+      {
+        "pais": "Venezuela",
+        "region": "Distrito Capital",
+        "ciudad": "Caracas",
+        "localidad": null,
+        "lugares": [
+          "Universidad Católica Andrés Bello",
+          "Biblioteca universitaria",
+          "Parque Social",
+          "Cafetines universitarios",
+          "Mirador de Valle Arriba",
+          "Casa de Yael y su familia",
+          "Casa de Camila",
+          "Casa de Laura",
+          "Estudio de grabación de Iván",
+          "Cabaña 13",
+          "Emisora de radio",
+          "Consultorio de Laura",
+          "Plaza Venezuela",
+          "Vivienda compartida"
+        ]
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": "2012",
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Universidad",
+      "Ciudad",
+      "Estudio artístico",
+      "Viaje",
+      "Oficina"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España"
+    ],
     "ambientacion": [],
-    "spicy": null,
-    "formato": null,
+    "content_warnings": [
+      "Abuso Emocional / Gaslighting",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Conflictos Familiares",
+      "Distanciamiento Familiar / Rechazo",
+      "Homofobia",
+      "Lesbofobia",
+      "Manipulación Psicológica",
+      "Misoginia",
+      "Relación Tóxica",
+      "Sin Consentimiento (Non-Con)",
+      "Trauma Mental",
+      "Vergüenza Sexual (Slut Shaming)"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 3,
+    "formato": "Saga",
     "adaptacion": null,
-    "sagaName": null,
-    "sagaNum": null,
+    "sagaName": "Rozando labios",
+    "sagaNum": 2,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#eecb0b",
-    "ubicaciones": null
+    "spine_color": "#eecb0b"
   },
   {
     "id": "b_1779882912069_qo3sw",
@@ -90242,23 +90844,160 @@
     "synopsis": "Mundos paralelos que convergen en una emoción.Una venganza inesperada servirá de pretexto para que los destinos de cuatro desconocidos, se entrelacen movidos por una emoción.Las apariencias, el deseo de huir y construir un universo de espejismos, tejerá una red de coincidencias de las cuales no hay una salida aparente, a menos que recurran a la cordura, la honestidad y el amor.¡El amor en su expresión más genuina!Cada figura de la baraja en esta historia tendrá que demostrar de qué fibra están tejidos sus sentimientos para salir airosos de esta cínica mascarada y comprender, de qué forma las honestas emociones, siempre se imponen sobre la falsedad.¿Conseguirán derrotar a las apariencias?",
     "pages": 459,
     "isbn": "9798564695268",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Bisexual",
+      "Familia",
+      "Erótica",
+      "Música",
+      "Queer",
+      "Coming Out",
+      "Segunda Oportunidad"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana",
+      "Bisexual"
+    ],
+    "characters": [
+      "Estudiante",
+      "Doctora / Médica"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9ybu8ka1",
+        "nombre": "Zoe Zabaleta",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 23
+      },
+      {
+        "id": "pmye9ybu8cx5",
+        "nombre": "Aitana",
+        "profesiones": [
+          "Doctora / Médica"
+        ],
+        "identidades": [
+          "Lesbiana"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmye9ybu8spy",
+        "nombre": "Desireé Fernández",
+        "profesiones": [
+          "Estudiante"
+        ],
+        "identidades": [
+          "Femme",
+          "Bisexual"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmye9ybu81xd",
+        "nombre": "Verónica",
+        "profesiones": [
+          "Doctora / Médica"
+        ],
+        "identidades": [
+          "Lesbiana"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmye9ybu8acz",
+        "nombre": "Maya Espínola",
+        "profesiones": [
+          "Doctora / Médica"
+        ],
+        "identidades": [
+          "Lesbiana"
+        ],
+        "edad": null
+      },
+      {
+        "id": "pmye9ybu8qm8",
+        "nombre": "Ximena",
+        "profesiones": [],
+        "identidades": [
+          "Lesbiana"
+        ],
+        "edad": null
+      }
+    ],
     "dinamicas": [],
-    "tropes": [],
-    "edad": [],
-    "pais_cultura": [],
+    "tropes": [
+      "Friends to Lovers",
+      "Second Chance Romance",
+      "Hurt/Comfort",
+      "Workplace Romance"
+    ],
+    "edad": [
+      "New Adult (18–24)",
+      "Young Adult (15–18)"
+    ],
+    "pais_cultura": [
+      "México"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "México",
+        "region": "Yucatán",
+        "ciudad": "Mérida",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Universidad",
+      "Hospital",
+      "Ciudad",
+      "Viaje",
+      "Estudio artístico",
+      "Isla"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España"
+    ],
     "ambientacion": [],
-    "spicy": null,
-    "formato": null,
+    "content_warnings": [
+      "Abandono",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Conflictos Familiares",
+      "Depresión",
+      "Enfermedad Mental",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "PTSD / Trauma",
+      "Relación Tóxica",
+      "Trauma Mental"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 3,
+    "formato": "Saga",
     "adaptacion": null,
-    "sagaName": null,
+    "sagaName": "Rozando Labios",
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -90269,15 +91008,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#28376c",
-    "ubicaciones": null
+    "spine_color": "#28376c"
   },
   {
     "id": "b_1779883008754_df58q",
@@ -90285,28 +91023,130 @@
     "authors": [
       "Ángela León Cervera"
     ],
-    "year": 2020,
+    "year": 2022,
     "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1582407689i/51573559.jpg",
     "synopsis": "Una historia de amor. Dos corazones valientes.\n\n¿Crees en las causalidades? Una mirada fugaz y la calidez de una sonrisa, puede cambiar el sentido y la dirección de nuestras vidas y un par de mujeres están a punto de descubrir las certezas que se ocultan detrás de los mágicos encuentros.",
     "pages": 408,
     "isbn": "9798615869044",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
-    "edad": [],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Coming of Age",
+      "Coming Out",
+      "Familia",
+      "Queer",
+      "Música",
+      "Segunda Oportunidad",
+      "Feminismo",
+      "Bisexual",
+      "Erótica"
+    ],
+    "identidades": [
+      "Femme",
+      "Lesbiana"
+    ],
+    "characters": [
+      "Chef",
+      "Empleada"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9yqjlpzv",
+        "nombre": "Daniella Russo",
+        "profesiones": [
+          "Chef"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 29
+      },
+      {
+        "id": "pmye9yqjmvqi",
+        "nombre": "Alejandra Barahona",
+        "profesiones": [
+          "Empleada"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 28
+      }
+    ],
+    "dinamicas": [
+      "Femme × Femme"
+    ],
+    "tropes": [
+      "Friends to Lovers",
+      "Forbidden Love",
+      "Hurt/Comfort",
+      "Workplace Romance",
+      "Strangers to Lovers"
+    ],
+    "edad": [
+      "25–39"
+    ],
     "pais_cultura": [],
+    "ubicaciones": [
+      {
+        "pais": "Venezuela",
+        "region": "Distrito Capital",
+        "ciudad": "Caracas",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": "2013",
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Oficina",
+      "Restaurante",
+      "Cafetería",
+      "Ciudad",
+      "Viaje",
+      "Instituto"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España",
+      "Estados Unidos"
+    ],
     "ambientacion": [],
-    "spicy": null,
-    "formato": null,
+    "content_warnings": [
+      "Abandono",
+      "Abuso Emocional / Gaslighting",
+      "Alcohol",
+      "Conflictos Familiares",
+      "Distanciamiento Familiar / Rechazo",
+      "Homofobia",
+      "Lesbofobia",
+      "Manipulación Psicológica",
+      "Maltrato Físico",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Misoginia",
+      "Sin Consentimiento (Non-Con)",
+      "Suicidio / Intento de Suicidio",
+      "Trauma Mental",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 4,
+    "rapidez_romance": 3,
+    "formato": "Saga",
     "adaptacion": null,
-    "sagaName": null,
-    "sagaNum": null,
+    "sagaName": "Rozando labios",
+    "sagaNum": 11,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -90317,15 +91157,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#89b8c9",
-    "ubicaciones": null
+    "spine_color": "#89b8c9"
   },
   {
     "id": "b_1779883030100_cs46d",
@@ -90476,23 +91315,103 @@
     "synopsis": "Willa Lucero fue una leyenda del rodeo, hasta que una tragedia la apartó para siempre de las pistas. Ahora, madre soltera y dueña de un rancho en crisis, solo busca sobrevivir en silencio.\n\nCuando T-Lee, una creadora de contenido, le propone grabar una serie de vídeos para salvar el rancho, ambas ponen reglas claras: nada de pasado, nada de enamorarse.\n\nPero entre el entrenamiento de una yegua herida, las risas y las noches compartidas, las reglas empiezan a romperse. Y cuando un vídeo viral amenaza con arruinarlo todo, Willa deberá elegir entre seguir huyendo o apostar por una nueva oportunidad.\nHistoria independiente, aunque se disfruta más tras leer “Heredarás la tormenta”, primer libro de la serie Senderos de Tularosa.",
     "pages": 150,
     "isbn": "9798273486355",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
+    "subgenres": [
+      "Deporte",
+      "Familia",
+      "Celebridad",
+      "Autodescubrimiento"
+    ],
     "identidades": [],
-    "characters": [],
+    "characters": [
+      "Entrenadora"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9yc7a099",
+        "nombre": "Willa Lucero",
+        "profesiones": [
+          "Entrenadora"
+        ],
+        "identidades": [],
+        "edad": 39
+      },
+      {
+        "id": "pmye9yc7a89d",
+        "nombre": "T-Lee Harper",
+        "profesiones": [],
+        "identidades": [],
+        "edad": 27
+      }
+    ],
     "dinamicas": [],
-    "tropes": [],
-    "edad": [],
-    "pais_cultura": [],
+    "tropes": [
+      "Age Gap",
+      "Strangers to Lovers",
+      "Workplace Romance"
+    ],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Nuevo México",
+        "ciudad": "Tularosa",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Campo",
+      "Ciudad",
+      "Viaje",
+      "Cafetería"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Abuso de Poder",
+      "Abuso Emocional / Gaslighting",
+      "Acoso / Hostigamiento",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Bullying",
+      "Conflictos Familiares",
+      "Crueldad Animal",
+      "Depresión",
+      "Distanciamiento Familiar / Rechazo",
+      "Homofobia",
+      "Lesbofobia",
+      "Manipulación Psicológica",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Queerofobia / LGTBfobia",
+      "Trauma Mental"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 4,
     "formato": "Trilogía",
     "adaptacion": null,
-    "sagaName": "Tularosa",
+    "sagaName": "Senderos de Tularosa",
     "sagaNum": 2,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -90503,15 +91422,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#15040a",
-    "ubicaciones": null
+    "spine_color": "#15040a"
   },
   {
     "id": "b_1779883193217_dg15r",
@@ -90569,36 +91487,123 @@
     "synopsis": "Ángela Lasalle, banquera decidida a descubrir qué ocurrió con su hermana desaparecida hace dos años, contrata a la investigadora privada Eva Rojas cuando el caso está a punto de ser archivado.\n\nEva, expolicía experta en casos sin resolver, sigue una nueva pista que apunta a un albañil con un pasado turbio, el último en ver a Adriana con vida. Su investigación destapa secretos que muchos preferían mantener ocultos.\n\nMientras la verdad sale a la luz, entre Eva y Ángela nace una conexión que va más allá de lo profesional. Pero nada detendrá a Eva en su misión: averiguar, cueste lo que cueste, qué le pasó a Adriana Lasalle.",
     "pages": 161,
     "isbn": null,
+    "wattpad": null,
+    "ship": [],
     "genres": [
       "Misterio",
-      "Romance"
+      "Romance",
+      "Thriller",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
-    "characters": [],
+    "subgenres": [
+      "Crimen",
+      "Familia",
+      "Autodescubrimiento"
+    ],
+    "identidades": [
+      "Lesbiana",
+      "Femme"
+    ],
+    "characters": [
+      "Detective",
+      "Contable / Financiera"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmye9yc8xa84",
+        "nombre": "Eva Rojas",
+        "profesiones": [
+          "Detective"
+        ],
+        "identidades": [
+          "Lesbiana"
+        ],
+        "edad": 49
+      },
+      {
+        "id": "pmye9yc8xvxv",
+        "nombre": "Ángela Lasalle",
+        "profesiones": [
+          "Contable / Financiera"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 50
+      }
+    ],
     "dinamicas": [],
-    "tropes": [],
-    "edad": [],
-    "pais_cultura": [],
+    "tropes": [
+      "Strangers to Lovers",
+      "Workplace Romance"
+    ],
+    "edad": [
+      "+40"
+    ],
+    "pais_cultura": [
+      "España"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "España",
+        "region": "Comunidad de Madrid",
+        "ciudad": "Madrid",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Ciudad",
+      "Pueblo pequeño",
+      "Oficina",
+      "Campo",
+      "Viaje"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": [
+      "España"
+    ],
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Abandono",
+      "Abuso de Poder",
+      "Abuso Sexual",
+      "Acoso / Hostigamiento",
+      "Alcohol",
+      "Conflictos Familiares",
+      "Crueldad Animal",
+      "Distanciamiento Familiar / Rechazo",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "PTSD / Trauma",
+      "Trauma Mental",
+      "Violencia Gráfica",
+      "Violencia sobre Personajes Secundarios"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 4,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "pais_origen": [
-      "España"
-    ],
-    "spine_color": "#01020c",
-    "ubicaciones": null
+    "spine_color": "#01020c"
   },
   {
     "id": "b_1779883246704_vvdtj",
@@ -92280,39 +93285,126 @@
     "authors": [
       "Eva Bennett"
     ],
-    "year": 2025,
+    "year": 2024,
     "cover": "portada:b_1779996753837_zcg2f",
     "synopsis": "La joven escritora Ellie se enfrenta a los escombros de su su novio la ha dejado, tiene que criar sola al bebé que tenían en común y su editorial rechaza la publicación de su nuevo libro. Completamente sola, intenta encontrarse a sí misma. Para ello, viaja en su furgoneta desde Boston hacia el norte en la época prenavideña. En la tranquila Mable Pine se ve envuelta en una tormenta de nieve y se queda atrapada, precisamente, frente a la propiedad de la inaccesible Liz. La distancia inicial se va transformando poco a poco en un tierno afecto.",
     "pages": 117,
     "isbn": null,
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
     "subgenres": [
-      "Navidad"
+      "Navidad",
+      "Small Town",
+      "Familia",
+      "Autodescubrimiento",
+      "Coming of Age",
+      "Erótica"
     ],
-    "identidades": [],
-    "characters": [],
-    "dinamicas": [],
-    "tropes": [],
-    "edad": [],
-    "pais_cultura": [],
+    "identidades": [
+      "Femme",
+      "Lesbiana"
+    ],
+    "characters": [
+      "Escritora",
+      "Empresaria"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmyea2mn6acn",
+        "nombre": "Ellie Higgins",
+        "profesiones": [
+          "Escritora"
+        ],
+        "identidades": [
+          "Femme"
+        ],
+        "edad": 28
+      },
+      {
+        "id": "pmyea2mn64n4",
+        "nombre": "Liz",
+        "profesiones": [
+          "Empresaria"
+        ],
+        "identidades": [
+          "Femme",
+          "Lesbiana"
+        ],
+        "edad": 40
+      }
+    ],
+    "dinamicas": [
+      "Grumpy × Sunshine"
+    ],
+    "tropes": [
+      "Age Gap",
+      "Forced Proximity",
+      "Lesbian Awakening",
+      "Strangers to Lovers"
+    ],
+    "edad": [
+      "25–39",
+      "+40"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Costa este de Estados Unidos",
+        "ciudad": "Mable Pine",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Pueblo pequeño",
+      "Viaje",
+      "Ciudad"
+    ],
+    "idioma_original": "Español",
+    "pais_origen": null,
     "ambientacion": [],
-    "spicy": null,
+    "content_warnings": [
+      "Abandono",
+      "Alcohol",
+      "Autolesión",
+      "Depresión",
+      "Enfermedad Terminal",
+      "Infidelidad",
+      "Muerte",
+      "Muerte de un Ser Querido",
+      "Trauma Mental",
+      "Contenido Adulto (R18)"
+    ],
+    "spicy": 3,
+    "rapidez_romance": 3,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "spine_color": "#0e3672",
-    "ubicaciones": null
+    "spine_color": "#0e3672"
   },
   {
     "id": "b_1779996815017_umc61",
@@ -102482,13 +103574,60 @@
     "synopsis": "Una comedia romántica llena de amor, personajes LGBTIQ+ y estrellas del pop.\n\nCon su vida patas arriba, Renee Feldman no necesitaba reencontrarse con Lola Gray, la superestrella, la novia de América, la mismísima industria musical, siempre perfecta en todos los sentidos sin esforzarse y su vecina de la infancia.\n\nLola Gray no es la mujer que el mundo conoce. Ya ha pasado un año desde que su relación secreta colapsó, rompiéndole el corazón y cancelando su álbum. Tras reencontrarse con Renee en una boda, Lola tiene la esperanza de que una noche con ella le devuelva la creatividad que ha perdido. Al fin y al cabo, fue quien inspiró su primer álbum y jamás ha podido olvidarla. Pero todo se complica cuando su equipo necesita una directora para su documental y Renee es la única disponible. Pronto les será imposible fingir que no quedan sentimientos entre ambas y cuando Renee le sugiera incluir esa historia en el documental, Lola acepta, incluso si eso significa salir del armario y destrozar su reputación.",
     "pages": 422,
     "isbn": "9791387629373",
+    "wattpad": null,
+    "ship": [],
     "genres": [
-      "Romance"
+      "Romance",
+      "Contemporánea",
+      "Drama"
     ],
-    "subgenres": [],
-    "identidades": [],
+    "subgenres": [
+      "Autodescubrimiento",
+      "Bisexual",
+      "Celebridad",
+      "Coming Out",
+      "Música",
+      "Queer",
+      "Familia",
+      "Coming of Age",
+      "Feminismo",
+      "Universidad"
+    ],
+    "identidades": [
+      "Queer",
+      "Femme",
+      "Bisexual"
+    ],
     "characters": [
-      "Famosa"
+      "Famosa",
+      "Ejecutiva / Directiva",
+      "Cantante"
+    ],
+    "protagonistas": [
+      {
+        "id": "pmyea6iq2ksc",
+        "nombre": "Renée Feldman",
+        "profesiones": [
+          "Ejecutiva / Directiva"
+        ],
+        "identidades": [
+          "Queer"
+        ],
+        "edad": 27
+      },
+      {
+        "id": "pmyea6iq2sxl",
+        "nombre": "Lola Gray",
+        "profesiones": [
+          "Cantante"
+        ],
+        "identidades": [
+          "Femme",
+          "Queer",
+          "Bisexual"
+        ],
+        "edad": 27
+      }
     ],
     "dinamicas": [],
     "tropes": [
@@ -102496,17 +103635,63 @@
       "Workplace Romance",
       "Friends to Lovers",
       "Friends with Benefits",
-      "Secret Relationship"
+      "Secret Relationship",
+      "Childhood Friends",
+      "One Night Stand → More"
     ],
-    "edad": [],
-    "pais_cultura": [],
+    "edad": [
+      "25–39"
+    ],
+    "pais_cultura": [
+      "Estados Unidos"
+    ],
+    "ubicaciones": [
+      {
+        "pais": "Estados Unidos",
+        "region": "Michigan y California",
+        "ciudad": "Fellows",
+        "localidad": null,
+        "lugares": []
+      }
+    ],
+    "epoca": "Contemporánea",
+    "periodo": null,
+    "tipo_mundo": "Realista",
+    "entornos": [
+      "Ciudad",
+      "Oficina",
+      "Estudio artístico",
+      "Cafetería",
+      "Restaurante",
+      "Viaje",
+      "Instituto",
+      "Librería"
+    ],
+    "idioma_original": "Inglés",
+    "pais_origen": [
+      "Estados Unidos"
+    ],
     "ambientacion": [],
+    "content_warnings": [
+      "Abandono",
+      "Alcohol",
+      "Ansiedad / Ataques de Pánico",
+      "Conflictos Familiares",
+      "Distanciamiento Familiar / Rechazo",
+      "Homofobia",
+      "Lesbofobia",
+      "Manipulación Psicológica",
+      "Queerofobia / LGTBfobia",
+      "Relación Tóxica"
+    ],
     "spicy": 4,
+    "rapidez_romance": 3,
     "formato": null,
     "adaptacion": null,
     "sagaName": null,
     "sagaNum": null,
     "source": "spanish",
+    "traduccion": null,
     "editions": [
       {
         "lang": "ES",
@@ -102517,12 +103702,14 @@
     ],
     "saficlub": false,
     "safi_categories": [],
+    "thaiclub": false,
+    "thai_categories": [],
+    "publicar_desde": null,
     "canal_rec": false,
     "canal_month": null,
     "my_rec": false,
     "my_rec_categories": [],
-    "spine_color": "#d2585a",
-    "ubicaciones": null
+    "spine_color": "#d2585a"
   },
   {
     "id": "b_1780601041154_2eif5",
